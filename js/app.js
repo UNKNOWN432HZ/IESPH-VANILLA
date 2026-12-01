@@ -53,6 +53,8 @@ window.switchTab = function (tabId) {
         target.classList.remove('hidden');
     }
 
+    document.querySelectorAll('.ct-tab-title').forEach(btn => btn.classList.remove('active'));
+
     document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.classList.remove('shadow-brand', 'bg-gradient-brand', 'text-white');
         btn.classList.add('bg-slate-100', 'text-slate-700');
@@ -60,8 +62,12 @@ window.switchTab = function (tabId) {
 
     const activeBtn = document.getElementById('tab-btn-' + tabId);
     if (activeBtn) {
-        activeBtn.classList.remove('bg-slate-100', 'text-slate-700');
-        activeBtn.classList.add('shadow-brand', 'bg-gradient-brand', 'text-white');
+        if (activeBtn.classList.contains('ct-tab-title')) {
+            activeBtn.classList.add('active');
+        } else {
+            activeBtn.classList.remove('bg-slate-100', 'text-slate-700');
+            activeBtn.classList.add('shadow-brand', 'bg-gradient-brand', 'text-white');
+        }
     }
 };
 
@@ -159,12 +165,14 @@ function initVideoModal() {
     if (openBtn) {
         openBtn.addEventListener('click', () => {
             modal.classList.remove('hidden');
+            modal.classList.add('flex');
             if (video) video.play().catch(() => { });
         });
     }
 
     function closeModal() {
         modal.classList.add('hidden');
+        modal.classList.remove('flex');
         if (video) {
             video.pause();
             video.currentTime = 0;
@@ -227,45 +235,284 @@ function initLightbox() {
 // ==========================================
 // 6. CONTADORES NUMÉRICOS ANIMADOS
 // ==========================================
+function animateSingleCounter(counter, duration = 2000) {
+    if (counter.dataset.animated === 'true') return;
+    counter.dataset.animated = 'true';
+
+    const target = parseInt(counter.getAttribute('data-target'), 10);
+    if (isNaN(target)) return;
+
+    const startTime = performance.now();
+
+    function update(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const value = Math.round(target * eased);
+        counter.textContent = progress >= 1 ? target : value;
+
+        if (progress < 1) {
+            requestAnimationFrame(update);
+        }
+    }
+
+    requestAnimationFrame(update);
+}
+
 function initCounters() {
     const counters = document.querySelectorAll('.counter-val');
     if (!counters.length) return;
 
-    let hasAnimated = false;
+    if (!('IntersectionObserver' in window)) {
+        counters.forEach(c => animateSingleCounter(c));
+        return;
+    }
 
-    const observer = new IntersectionObserver((entries) => {
+    const observer = new IntersectionObserver((entries, obs) => {
         entries.forEach(entry => {
-            if (entry.isIntersecting && !hasAnimated) {
-                hasAnimated = true;
-                counters.forEach(counter => {
-                    const target = parseInt(counter.getAttribute('data-target'), 10);
-                    if (isNaN(target)) return;
-
-                    let current = 0;
-                    const duration = 2000;
-                    const stepTime = Math.max(Math.floor(duration / target), 10);
-                    const increment = Math.max(Math.ceil(target / (duration / stepTime)), 1);
-
-                    const timer = setInterval(() => {
-                        current += increment;
-                        if (current >= target) {
-                            counter.textContent = target;
-                            clearInterval(timer);
-                        } else {
-                            counter.textContent = current;
-                        }
-                    }, stepTime);
-                });
+            if (entry.isIntersecting) {
+                animateSingleCounter(entry.target);
+                obs.unobserve(entry.target);
             }
         });
-    }, { threshold: 0.3 });
+    }, { threshold: 0.2 });
 
-    const statsSection = document.getElementById('estadisticas');
-    if (statsSection) observer.observe(statsSection);
+    counters.forEach(counter => observer.observe(counter));
 }
 
 // ==========================================
-// 7. FORMULARIO DE CONTACTO
+// 7. CARRUSEL DE TESTIMONIOS
+// ==========================================
+function initTestimonialsCarousel() {
+    const container = document.getElementById('testimonial-carousel');
+    if (!container) return;
+
+    const pages = container.querySelectorAll('.testimonial-page');
+    const dots = container.querySelectorAll('.ct-testimonial-dot');
+    if (!pages.length || !dots.length) return;
+
+    let currentPage = 1;
+    let timer = null;
+
+    function goToPage(pageNum) {
+        pages.forEach(p => {
+            const isActive = p.getAttribute('data-page') === String(pageNum);
+            p.classList.toggle('is-active', isActive);
+            p.classList.toggle('is-hidden', !isActive);
+        });
+        dots.forEach(d => {
+            d.classList.toggle('active', d.getAttribute('data-target-page') === String(pageNum));
+        });
+        currentPage = pageNum;
+    }
+
+    dots.forEach(dot => {
+        dot.addEventListener('click', () => {
+            const target = parseInt(dot.getAttribute('data-target-page'), 10);
+            if (!isNaN(target)) {
+                goToPage(target);
+                resetTimer();
+            }
+        });
+    });
+
+    function startTimer() {
+        timer = setInterval(() => {
+            const next = currentPage >= pages.length ? 1 : currentPage + 1;
+            goToPage(next);
+        }, 6500);
+    }
+
+    function resetTimer() {
+        clearInterval(timer);
+        startTimer();
+    }
+
+    container.addEventListener('mouseenter', () => clearInterval(timer));
+    container.addEventListener('mouseleave', startTimer);
+
+    // Soporte real de arrastre (drag/swipe) acorde al cursor DRAG
+    let dragStartX = null;
+    container.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button')) return;
+        dragStartX = e.clientX;
+    });
+    container.addEventListener('pointerup', (e) => {
+        if (dragStartX === null) return;
+        const deltaX = e.clientX - dragStartX;
+        dragStartX = null;
+        if (Math.abs(deltaX) > 45) {
+            const next = currentPage >= pages.length ? 1 : currentPage + 1;
+            goToPage(next);
+            resetTimer();
+        }
+    });
+    container.addEventListener('pointercancel', () => {
+        dragStartX = null;
+    });
+
+    startTimer();
+}
+
+// ==========================================
+// 7A. CARRUSEL DE GALERÍA EN PÁGINA LOCAL
+// ==========================================
+function initLocalCarousel() {
+    const container = document.getElementById('local-gallery-carousel');
+    if (!container) return;
+
+    const slides = container.querySelectorAll('.local-slide');
+    const dots = container.querySelectorAll('.local-dot');
+    if (!slides.length || !dots.length) return;
+
+    let currentSlide = 1;
+    let timer = null;
+
+    function goToSlide(num) {
+        slides.forEach(s => {
+            const isActive = s.getAttribute('data-slide') === String(num);
+            s.classList.toggle('is-active', isActive);
+            s.classList.toggle('is-hidden', !isActive);
+        });
+        dots.forEach(d => {
+            d.classList.toggle('active', d.getAttribute('data-target-slide') === String(num));
+        });
+        currentSlide = num;
+    }
+
+    dots.forEach(dot => {
+        dot.addEventListener('click', () => {
+            const target = parseInt(dot.getAttribute('data-target-slide'), 10);
+            if (!isNaN(target)) {
+                goToSlide(target);
+                resetTimer();
+            }
+        });
+    });
+
+    function startTimer() {
+        timer = setInterval(() => {
+            const next = currentSlide >= slides.length ? 1 : currentSlide + 1;
+            goToSlide(next);
+        }, 5500);
+    }
+
+    function resetTimer() {
+        clearInterval(timer);
+        startTimer();
+    }
+
+    let dragStartX = null;
+    container.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button')) return;
+        dragStartX = e.clientX;
+    });
+    container.addEventListener('pointerup', (e) => {
+        if (dragStartX === null) return;
+        const deltaX = e.clientX - dragStartX;
+        dragStartX = null;
+        if (Math.abs(deltaX) > 40) {
+            const next = currentSlide >= slides.length ? 1 : currentSlide + 1;
+            goToSlide(next);
+            resetTimer();
+        }
+    });
+
+    container.addEventListener('mouseenter', () => clearInterval(timer));
+    container.addEventListener('mouseleave', startTimer);
+    startTimer();
+}
+
+// ==========================================
+// 7B. CURSOR SEGUIDOR OFICIAL (.ct-cursor)
+// ==========================================
+function initCustomCursor() {
+    if (window.matchMedia('(pointer: coarse)').matches) return;
+
+    let cursor = document.querySelector('.ct-js-cursor');
+    if (!cursor) {
+        cursor = document.createElement('div');
+        cursor.className = 'ct-cursor ct-js-cursor';
+        cursor.innerHTML = `
+            <div class="ct-cursor-wrapper">
+                <div class="ct-cursor--follower ct-js-follower"></div>
+                <div class="ct-cursor--label ct-js-label"></div>
+            </div>
+        `;
+        document.body.appendChild(cursor);
+    }
+
+    const labelEl = cursor.querySelector('.ct-js-label');
+    let targetX = -100;
+    let targetY = -100;
+    let currentX = -100;
+    let currentY = -100;
+    let enabled = window.innerWidth >= 992;
+
+    function syncBreakpoint() {
+        enabled = window.innerWidth >= 992;
+        cursor.classList.toggle('is-enabled', enabled);
+    }
+
+    function updateStateFromTarget(el) {
+        if (!enabled || !el || !(el instanceof Element)) {
+            cursor.classList.remove('is-active', 'has-label');
+            if (labelEl) labelEl.textContent = '';
+            return;
+        }
+
+        // Si pasa por un botón o enlace (ej. las 2 bolitas de paginación), desactiva DRAG sin romper al salir
+        const interactive = el.closest('a, button, input, textarea, select, [role="button"]');
+        if (interactive) {
+            cursor.classList.add('is-active');
+            cursor.classList.remove('has-label');
+            if (labelEl) labelEl.textContent = '';
+            return;
+        }
+
+        const labelZone = el.closest('[data-cursor-label]');
+        if (labelZone) {
+            cursor.classList.add('is-active', 'has-label');
+            if (labelEl) labelEl.textContent = labelZone.getAttribute('data-cursor-label') || '';
+            return;
+        }
+
+        cursor.classList.remove('is-active', 'has-label');
+        if (labelEl) labelEl.textContent = '';
+    }
+
+    document.addEventListener('mousemove', (e) => {
+        targetX = e.clientX;
+        targetY = e.clientY;
+        cursor.classList.remove('is-hidden');
+    });
+
+    document.addEventListener('mouseover', (e) => {
+        updateStateFromTarget(e.target);
+    });
+
+    document.addEventListener('mouseleave', () => {
+        cursor.classList.add('is-hidden');
+    });
+
+    document.addEventListener('mousedown', () => cursor.classList.add('is-mouse-down'));
+    document.addEventListener('mouseup', () => cursor.classList.remove('is-mouse-down'));
+    window.addEventListener('resize', syncBreakpoint);
+
+    syncBreakpoint();
+
+    function render() {
+        currentX += (targetX - currentX) * 0.25;
+        currentY += (targetY - currentY) * 0.25;
+        cursor.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+        requestAnimationFrame(render);
+    }
+
+    requestAnimationFrame(render);
+}
+
+// ==========================================
+// 8. FORMULARIO DE CONTACTO
 // ==========================================
 window.handleContactSubmit = function (param) {
     let form = param;
@@ -349,17 +596,39 @@ function initInteractions() {
         });
     }
 
-    // Efecto de Navbar Sticky con Sombra Dinámica
-    window.addEventListener('scroll', () => {
-        const header = document.getElementById('main-header');
-        if (header) {
-            if (window.scrollY > 40) {
-                header.classList.add('shadow-md');
+    // Efecto de Navbar Fixed al deslizar hacia abajo (evita el bloqueo de sticky dentro de data-include)
+    const header = document.getElementById('main-header');
+    if (header) {
+        const topBar = header.previousElementSibling;
+        let spacer = document.getElementById('header-spacer');
+        if (!spacer) {
+            spacer = document.createElement('div');
+            spacer.id = 'header-spacer';
+            spacer.style.height = '0px';
+            header.parentNode.insertBefore(spacer, header.nextSibling);
+        }
+
+        function updateStickyHeader() {
+            const threshold = topBar ? topBar.offsetHeight : 0;
+            if (window.scrollY > threshold) {
+                if (!header.classList.contains('fixed')) {
+                    spacer.style.height = header.offsetHeight + 'px';
+                    header.classList.remove('sticky');
+                    header.classList.add('fixed', 'top-0', 'left-0', 'right-0', 'shadow-lg');
+                }
             } else {
-                header.classList.remove('shadow-md');
+                if (header.classList.contains('fixed')) {
+                    spacer.style.height = '0px';
+                    header.classList.remove('fixed', 'top-0', 'left-0', 'right-0', 'shadow-lg');
+                    header.classList.add('sticky');
+                }
             }
         }
-    });
+
+        window.addEventListener('scroll', updateStickyHeader, { passive: true });
+        window.addEventListener('resize', updateStickyHeader);
+        updateStickyHeader();
+    }
 }
 
 // ==========================================
@@ -375,6 +644,9 @@ async function loadAllComponents() {
     initVideoModal();
     initLightbox();
     initCounters();
+    initTestimonialsCarousel();
+    initLocalCarousel();
+    initCustomCursor();
 }
 
 document.addEventListener('DOMContentLoaded', loadAllComponents);

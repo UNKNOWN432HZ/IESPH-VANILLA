@@ -79,97 +79,154 @@ Extraída de las declaraciones `:root` e `itfirm-theme-inline-css`:
 ```
 
 ### C. Tipografía y Escala de Jerarquía Visual
-Fuentes Google Fonts enlazadas en el sitio original:
-1. **Nunito** (`weights: 300, 400, 600, 700, 800, 900`): Utilizada para títulos amigables y redondeados, botones de acción y badges institucionales.
-2. **Poppins / Roboto**: Utilizadas para texto corrido, tablas de información y subtítulos (`line-height: 1.625`).
+Fuentes Google Fonts enlazadas en el proyecto (según el sitio oficial):
+1. **Fira Sans** (`weights: 400, 500, 600, 700, 800`): Títulos principales del Hero Slider (`72px–74px`, peso `700`) y contadores numéricos destacados (`60px` en `ct-banner1`).
+2. **Roboto** (`weights: 400, 500, 700`): Pastillas y párrafos descriptivos del Hero Slider.
+3. **Poppins** (`weights: 300, 400, 500, 600, 700`): Títulos de sección (`h2`–`h4`), tarjetas y encabezados (`.font-heading`).
+4. **Nunito** (`weights: 300, 400, 600, 700, 800, 900`): Tipografía base de lectura (`body`) y texto general.
 
-**Escala Visual para Desktop / Mobile**:
-* **Hero H1 / Gran Impacto**: `42px` a `52px` (Desktop) / `32px` a `36px` (Mobile), peso `700` o `800` (Bold / Extrabold), `line-height: 1.15` a `1.2`.
-* **Badge / Pre-título**: `13px` a `14px`, mayúsculas (`uppercase`), tracking amplio (`letter-spacing: 1.5px - 2px`), peso `700`, color `#7114EF`.
-* **H2 (Títulos de sección)**: `32px` a `38px`, `font-weight: 700`.
-* **H3 / H4 (Tarjetas y servicios)**: `18px` a `24px`, `font-weight: 600`.
-* **Párrafo base (Body)**: `15px` a `16px`, `line-height: 1.625` (26px), color `#383838`.
-* **Botones de acción**: Forma de píldora completa (`rounded-full`), `font-weight: 700`, texto blanco centrado con sombra suave.
+**Escala Visual de Referencia**:
+* **Hero H1 / H2 (Slider Revolution)**: `72px–74px` (Desktop) / `50px` (Tablet) / `32px` (Mobile), `Fira Sans` peso `700`, `line-height: 1.08`.
+* **Badge / Pre-título**: Píldora blanca `.ct-service-sub-pill` (`border-radius: 46px`, `line-height: 46px`) o subtítulo con línea lateral (`.ct-sub-line-right` / `.ct-sub-line-right-blue`).
+* **H2 (Títulos de sección)**: `32px` a `36px`, `Poppins` `font-weight: 700–800`.
+* **H3 / H4 (Tarjetas y servicios)**: `18px` a `24px`, `font-weight: 700`.
+* **Párrafo base (Body)**: `15px` a `17px`, `line-height: 1.6`–`1.75`, color `#383838` / `#666666`.
+* **Botones de acción**: Píldora completa (`rounded-full`) o rectangular (`rounded-[5px]` en Video CTA) con gradiente institucional.
 
 ### D. Iconografía
 * En el sitio original se cargan bibliotecas como FontAwesome, Flaticon y Caseicon.
-* En **IESPH-VANILLA** se utiliza **Font Awesome 6.5.1** vía CDN y SVGs limpios en línea para garantizar máxima ligereza y carga sin bloqueos.
+* En **IESPH-VANILLA** se utilizan los archivos locales `css/flaticon.css`, `css/flaticon2.css` + `fonts/flaticon*` junto con **Font Awesome 6.5.1** vía CDN y SVGs limpios en línea.
 
 ---
 
-## 4. Secuencia Estructural de Secciones de la Landing Page
+## 4. Estado Actual de Secciones y Páginas Replicadas
 
-Para mantener la consistencia visual, la página principal sigue estrictamente el orden del sitio original:
+### A. Landing Page (`index.html`) — Orden Oficial Completado
+La página principal replica exactamente las secciones de `https://iesphuanta.edu.pe/` en este orden:
+1. **Header & Topbar Institucional** (`components/navbar.html`): Barra superior de contacto + header con logo sesgado y fijación automática en scroll (`fixed top-0`).
+2. **Hero Slider + 5 Tarjetas + Enlaces de Interés** (`components/hero.html`): Slider de 2 diapositivas (`Fira Sans` + `Roboto`), 5 tarjetas `.ct-fancy-box-layout5` centradas sobre la línea divisoria (`flow-root` + `lg:-mt-[118px]`) y fila de logos oficiales (MINEDU, Titula, Registra, Avanza).
+3. **Sobre Nuestro Instituto** (`components/nosotros.html`): Reseña institucional, `.ct-fancy-box-layout1.style2`, `.ct-info-box2.style1` y banner circular `.ct-banner3` con contador dinámico `39 Años`.
+4. **Banner Video CTA & 4 Contadores** (`components/estadisticas.html`): Fondo `Mesa-de-trabajo-1-4.png`, botón play `.ct-video-button.style1` (modal `#video-modal`) y caja flotante `-mt-[75px]` con 4 contadores hexagonales animados (`3000+`, `50+`, `5`, `3`).
+5. **Nuestros Servicios Destacados** (`components/servicios.html`): 4 tarjetas `.ct-service-external1` sobre `h2-bg-section-02.jpg` con expansión superior, onda SVG curva y rotación/inversión de ícono en hover.
+6. **¿Por qué elegirnos? — Misión, Visión y Valores** (`components/mision-vision.html`): Pestañas horizontales `.ct-tabs3` + banner `.ct-banner2` con puntos flotantes sobre `h2-bg-section-04.jpg`.
+7. **Académicos Internos** (`components/servicios-internos.html`): 3 columnas `.ct-pricing-layout1` alineadas por la base (`Laboratorios`, `Biblioteca`, `Red Telemática`) con franja gradiente y filas alternadas sobre `h2-bg-section-06.jpg`.
+8. **Acontecimientos Resaltantes** (`components/galeria.html`): Galería `.ct-gallery-carousel1.style1` con marcos blancos, lightbox `#gallery-lightbox` y cursor `DRAG` sobre `h3-bg-section-04.jpg`.
+9. **Testimonios** (`components/testimonios.html`): Carrusel `.ct-testimonial-carousel5` de altura fija (`.ct-testimonial-stage` sin parpadeos), hover en comillas, paginación `slick-dots-style2` y arrastre real (`DRAG`) sobre `h3-bg-section-05.jpg`.
+10. **Footer Institucional** (`components/footer.html`): 4 columnas sobre `bg-footer1.jpg`, copyright y botón flotante `#scroll-to-top`.
 
-1. **Header & Topbar Institucional** (`components/navbar.html`):
-   * Barra superior oscura con teléfonos, correo y redes.
-   * Barra de navegación con logo del IESPH, menú multinivel desplegable y botón de postulación.
-2. **Hero Section** (`components/hero.html`):
-   * Slider / banner con pre-badge `"FORMACIÓN CON LIDERAZGO"`, título de impacto, descripción institucional y botones gemelos tipo píldora (*"Sobre Nosotros"* y *"Ver Plana Docente"* o *"Postula"*).
-3. **Presentación Institucional** (`components/nosotros.html`):
-   * Misión, visión y propuesta formativa (*"Comprometidos con la Excelencia en Educación — ¡Transforma tu Futuro en 3 solo Años!"*).
-4. **Franja de Estadísticas** (`components/estadisticas.html`):
-   * Indicadores clave (40+ años de trayectoria, 5 programas licenciados, 100% gratuidad).
-5. **Servicios Destacados** (`components/servicios.html`):
-   * Formación técnica de alta calidad, asesoría personalizada, experiencias en situaciones reales de trabajo.
-6. **Bloque de Video / Llamado a la Acción** (`components/mision-vision.html` o banner dedicado):
-   * *"Preparándote para tu Éxito - Ofrecemos las Mejores Soluciones Educativas"* con botón interactivo play de video con pulso de onda.
-7. **Programas de Estudio Licenciados** (`components/carreras.html`):
-   * Grid con los 5 programas oficiales:
-     1. Diseño y Programación Web
-     2. Enfermería Técnica
-     3. Mecatrónica Automotriz
-     4. Industrias de Alimentos y Bebidas
-     5. Producción Agropecuaria
-8. **Infraestructura y Laboratorios** (`components/galeria.html`):
-   * Instalaciones, biblioteca, red telemática y talleres.
-9. **Testimonios de Estudiantes y Egresados** (`components/testimonios.html`):
-   * Casos de éxito y citas de egresados titulados.
-10. **Acontecimientos y Noticias** (`components/noticias.html`):
-    * Resultados de admisión, notas de prensa y convocatorias oficiales.
-11. **Contacto y Canales de Atención** (`components/contacto.html`):
-    * Formulario, ubicación del campus y enlaces directos a WhatsApp institucional.
-12. **Footer Institucional** (`components/footer.html`):
-    * Enlaces institucionales, accesos directos al MINEDU y enlace formal al Libro de Reclamaciones.
+### B. Páginas Internas (`pages/`) — Estado de Avance
+* **Completadas con fidelidad oficial (Menú *Nosotros*)**:
+  * `pages/nosotros.html` — *Presentación* (`#ct-pagetitle`, `.ct-banner1` con círculo azul animado `el-bounce`, contador `39` dinámico y botón `.ct-button-video1`).
+  * `pages/vision-mision-valores.html` — *Visión, Misión y Valores* (reutiliza `components/mision-vision.html` mediante clase `body.page-mision-vision`).
+  * `pages/organizacion-institucional.html` — *Organización Institucional* (organigrama oficial `organigrama-iesph.png`).
+  * `pages/plana-jerarquica.html` — *Plana jerárquica* (Director General `director-esau.png` + directorio de 12 autoridades y coordinadores).
+  * `pages/plana-docente.html` — *Plana docente* (6 tablas zebra por programa/área con colores oficiales y enlaces `Ver` a CVs).
+  * `pages/local.html` — *Locales* (`h3-bg-slider1.jpg`, subrayado ondulado `.ct-highlight-wave` y carrusel `#local-gallery-carousel`).
+* **Pendientes / Por alinear con el sitio oficial** (siguiente fase para continuar):
+  * *Programas de estudios* (`pages/carreras.html` o páginas individuales por carrera)
+  * *Admisión y Matrícula* (`pages/admision.html`, `pages/matricula.html`)
+  * *Transparencia* (`pages/transparencia.html`)
+  * *Trámite* (`pages/tramites.html`)
+  * *Contáctanos* (`pages/contacto.html`)
+  * *Servicios* (`pages/servicios.html`)
+  * *Otras páginas* (`pages/noticias.html`, `pages/eventos.html`, `pages/galeria.html`)
 
 ---
 
-## 5. Estructura de Carpetas del Repositorio Vanilla
+## 5. Metodología de Réplica Visual de Alta Fidelidad (Guía de Handoff para Agentes)
+
+Esta sección documenta el flujo exacto utilizado para replicar cada módulo o página sin improvisar medidas ni perder fidelidad, pensado para continuar el desarrollo en otro equipo con Antigravity (AG):
+
+### Flujo de Trabajo Paso a Paso
+
+1. **Captura de Referencia Full-Size (lado del usuario)**:
+   * En Chrome sobre `https://iesphuanta.edu.pe/<ruta>/`, abrir DevTools (`F12`) → paleta de comandos (`Ctrl + Shift + P`) → ejecutar **`Capture full size screenshot`**.
+   * Enviar la captura completa (y capturas adicionales de estados `:hover` o interactivos si aplican). Esto fija la referencia visual exacta de espaciados, proporciones, alineación y colores.
+
+2. **Inspección y Extracción del Sitio Oficial (lado del agente)**:
+   * **Si Chrome DevTools MCP está conectado**: inspeccionar estilos computados (`getComputedStyle`), dimensiones y estados en vivo.
+   * **Si DevTools MCP no está disponible (extracción directa por CLI/PowerShell)**:
+     * Descargar el HTML de la página oficial (`Invoke-WebRequest -Uri "https://iesphuanta.edu.pe/<ruta>/" -UseBasicParsing`) para obtener la estructura exacta, textos, URLs de imágenes/PDFs y los IDs de clases `ct-*` / `elementor-element-*`.
+     * Descargar las hojas de estilo reales:
+       * `https://iesphuanta.edu.pe/wp-content/themes/itfirm/assets/css/theme.css` (para estilos de widgets `.ct-fancy-box-*`, `.ct-banner*`, `.ct-tabs*`, `.ct-pricing-*`, `.ct-gallery-*`, `.ct-testimonial-*`, `#ct-pagetitle`, `.ct-contact-info*`).
+       * `https://iesphuanta.edu.pe/wp-content/uploads/elementor/css/post-<ID>.css` (referenciado en el HTML de la página; contiene márgenes negativos exactos, paddings, tamaños de fuente por breakpoint, anchos de columna y URLs de fondos).
+     * **Decodificación de correos protegidos por Cloudflare**: si el HTML contiene `<a class="__cf_email__" data-cfemail="<hex>">`, decodificar con XOR tomando el primer byte hexadecimal como clave para recuperar los correos institucionales reales.
+     * **Descarga local de recursos clave**: guardar fondos de sección, overlays (`overlay-shape*.png`), tramas (`h2-shape2.png`, `counter-dots.png`), fotos institucionales y organigramas en `assets/images/`, manteniendo siempre un atributo `onerror` o ruta de respaldo limpia.
+
+3. **Implementación Modular y Reutilización en `IESPH-VANILLA`**:
+   * **Reutilizar clases existentes en `src/input.css`** antes de crear nuevas:
+     * `#ct-pagetitle` y `.ct-breadcrumb` para cabeceras de páginas internas.
+     * `.ct-sub-line-right` / `.ct-sub-line-right-blue` para subtítulos con línea lateral.
+     * `.ct-service-sub-pill` para píldoras blancas con sombra.
+     * `.ct-info-box2.style1` y `.ct-contact-info1.style2` para bloques de teléfono/correo/dirección.
+     * `.ct-gallery-carousel1.style1` para tarjetas de galería con marco blanco.
+   * **Reutilizar componentes HTML** mediante `<div data-include="/components/<nombre>.html"></div>` (usando rutas raíz `/assets/...` y `/components/...` para que funcionen desde `/` y desde `/pages/*.html`). Si una página interna requiere ocultar solo el encabezado del componente (como en `pages/vision-mision-valores.html`), usar una clase modificadora en `<body>` (ej. `body.page-mision-vision`).
+   * **Actualizar `components/navbar.html`** (tanto en el menú de escritorio como en el menú móvil) cada vez que se cree una página nueva en `pages/`.
+   * **Regla Canónica Obligatoria**: reemplazar cualquier ocurrencia heredada de `"Tecnológico"` o `"IESTP"` en los textos del WordPress original por **"Instituto de Educación Superior Público “Huanta” (IESPH)"**.
+
+4. **Reglas Técnicas Críticas (Soluciones a Problemas ya Resueltos)**:
+   * **Evitar colapso de márgenes (`margin collapsing`)**: cuando una tarjeta o contenedor use margen negativo superior (`-mt-[118px]`, `-mt-[75px]`) para montarse sobre la sección anterior, la `<section>` contenedora DEBE tener `flow-root` (`display: flow-root`), de lo contrario arrastrará su propio fondo hacia arriba.
+   * **Header fijo al hacer scroll**: `<div data-include="components/navbar.html"></div>` rompe `position: sticky` de `<header id="main-header">`. Por ello `js/app.js` conmuta `#main-header` a `fixed top-0 left-0 right-0 shadow-lg` usando `#header-spacer` al superar la altura de la barra superior.
+   * **Carruseles sin parpadeos ni saltos de altura**: nunca alternar `display: none` (`hidden`) entre slides de distinta altura. Usar un contenedor Grid (`display: grid; grid-template-columns: 1fr;`) donde todos los slides compartan `grid-area: 1 / 1` y alternen `opacity` + `visibility` (`.is-active` / `.is-hidden`), como en `.ct-testimonial-stage` y `.local-gallery-stage`.
+   * **Contadores numéricos animados**: todo número animado (`39`, `3000`, `50`, `5`, `3`) debe iniciar en `0` con clase `counter-val` y atributo `data-target="<valor>"`; `initCounters()` en `js/app.js` observa cada elemento individualmente con `IntersectionObserver` usando `requestAnimationFrame` (`easeOutCubic`).
+   * **Cursor seguidor `.ct-cursor` (`DRAG`)**: para habilitar el círculo `DRAG` en un carrusel, basta añadir `data-cursor-label="DRAG"` al contenedor. `initCustomCursor()` en `js/app.js` ya resuelve mediante delegación (`el.closest(...)`) el bug del sitio oficial donde el puntero perdía el estado al pasar por los puntos de paginación.
+
+5. **Compilación y Verificación Obligatoria**:
+   * Ejecutar **`npm run build:css`** después de cualquier edición en HTML o `src/input.css` para compilar `css/styles.css` con Tailwind CSS v4.
+   * Verificar que los nuevos selectores/utilidades estén presentes en `css/styles.css`.
+   * Probar localmente con `npm start` (`http://localhost:3000`) usando recarga forzada (`Ctrl + Shift + R`) para evitar caché del navegador.
+   * Para generar el paquete final de producción en `/dist` (con `data-include` inyectado estáticamente), ejecutar `npm run build` y probar con `npm run serve:dist`.
+
+---
+
+## 6. Estructura de Carpetas del Repositorio Vanilla
 
 ```text
 IESPH-VANILLA/
-├── assets/                  # Logotipos, imágenes y recursos multimedia
-├── components/              # Fragmentos HTML modulares (Navbar, Hero, Carreras, etc.)
+├── assets/                  # Logotipos e imágenes oficiales descargadas localmente
+│   ├── logo.png
+│   └── images/              # Fondos (h2-bg-*, h3-bg-*, pagetitle-bg), overlays, fotos
+├── components/              # Fragmentos HTML modulares (Navbar, Hero, Nosotros, etc.)
 │   ├── navbar.html
 │   ├── hero.html
 │   ├── nosotros.html
 │   ├── estadisticas.html
 │   ├── servicios.html
-│   ├── carreras.html
+│   ├── mision-vision.html
+│   ├── servicios-internos.html
 │   ├── galeria.html
 │   ├── testimonios.html
-│   ├── noticias.html
-│   ├── contacto.html
-│   └── footer.html
-├── css/                     # Hojas de estilo y CSS compilado
-│   └── styles.css           # Salida compilada de Tailwind CSS v4
-├── js/                      # Lógica interactiva en Vanilla JS
-│   ├── app.js               # Cargador modular asíncrono y control de componentes
-│   ├── navbar.js            # Menú móvil y dropdowns accesibles
-│   └── carreras.js          # Datos y filtrado de carreras
-├── pages/                   # Páginas internas independientes (Admisión, Contacto, etc.)
-├── scripts/                 # Scripts auxiliares de compilación y minificación
-│   └── build.js
-├── src/                     # Entrada de estilos de desarrollo
-│   └── input.css            # Directivas Tailwind v4 y clases institucionales
-├── index.html               # Página de aterrizaje principal
+│   ├── footer.html
+│   └── (carreras.html, noticias.html, contacto.html, eventos.html — disponibles)
+├── css/
+│   ├── flaticon.css         # Iconos Flaticon ITFirm
+│   ├── flaticon2.css        # Iconos Flaticon adicionales
+│   └── styles.css           # Salida compilada y minificada de Tailwind CSS v4
+├── fonts/                   # Fuentes web de Flaticon (.woff2, .woff, .ttf)
+├── js/
+│   ├── app.js               # Cargador modular, sticky header, sliders, modal, contadores, cursor
+│   ├── navbar.js
+│   └── carreras.js
+├── pages/                   # Páginas internas independientes
+│   ├── nosotros.html        # Presentación (completada)
+│   ├── vision-mision-valores.html (completada)
+│   ├── organizacion-institucional.html (completada)
+│   ├── plana-jerarquica.html (completada)
+│   ├── plana-docente.html   (completada)
+│   ├── local.html           (completada)
+│   └── (admision, carreras, contacto, eventos, galeria, matricula, noticias, servicios, tramites, transparencia)
+├── scripts/
+│   └── build.js             # Compilador e inyector de componentes para /dist
+├── src/
+│   └── input.css            # Directivas Tailwind v4 + clases oficiales ITFirm
+├── index.html               # Landing page principal
 ├── server.js                # Servidor local Node.js para desarrollo
-└── package.json             # Herramientas de desarrollo (Tailwind CLI v4)
+└── package.json             # Scripts y Tailwind CLI v4
 ```
 
 ---
 
-## 6. Comandos Operativos del Repositorio
+## 7. Comandos Operativos del Repositorio
 
 * **Iniciar Servidor Local**:
   ```bash
@@ -180,6 +237,11 @@ IESPH-VANILLA/
   ```bash
   npm run dev
   # Compila Tailwind v4 en vivo desde src/input.css a css/styles.css
+  ```
+* **Compilación Rápida de CSS (Tras cada cambio puntual)**:
+  ```bash
+  npm run build:css
+  # Compila y minifica src/input.css -> css/styles.css
   ```
 * **Compilación para Producción**:
   ```bash

@@ -4,22 +4,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nosotros | Reseña Histórica, Misión y Plana Directiva | IESP Huanta</title>
+    <title>Presentación | Instituto de Educación Superior Público “Huanta” (IESPH)</title>
     <meta name="description"
-        content="Conoce la historia, misión, visión, organización y licenciamiento del Instituto de Educación Superior Público “Huanta” (IESPH). 39 años formando líderes en Ayacucho.">
-    <link rel="icon" type="image/png" href="https://iesphuanta.edu.pe/wp-content/uploads/2021/12/logo_tecno-1-2.png">
+        content="Breve presentación de la institución, reseña histórica y licenciamiento del Instituto de Educación Superior Público “Huanta” (IESPH).">
+    <link rel="icon" type="image/png" href="/assets/logo.png">
 
-    <!-- Google Fonts: Nunito & Poppins -->
+    <!-- Google Fonts: Fira Sans, Roboto, Nunito & Poppins -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,400&family=Poppins:wght@400;500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;600;700;800&family=Nunito:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,400&family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap"
         rel="stylesheet">
 
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
         integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Flaticon ITFirm Icons -->
+    <link rel="stylesheet" href="../css/flaticon.css">
+    <link rel="stylesheet" href="../css/flaticon2.css">
 
     <!-- Tailwind CSS Compilado -->
     <link rel="stylesheet" href="../css/styles.css">
@@ -42,7 +46,7 @@
 </head>
 
 <body
-    class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between selection:bg-purple-600 selection:text-white">
+    class="bg-white text-slate-800 antialiased min-h-screen flex flex-col justify-between selection:bg-purple-600 selection:text-white">
 
     <!-- NAVBAR COMPONENT REUTILIZABLE -->
     <div data-include="/components/navbar.html"></div>
@@ -50,134 +54,135 @@
     <!-- MAIN CONTENT -->
     <main class="w-full grow">
 
-        <!-- HEADER BANNER / BREADCRUMB -->
-        <section class="relative bg-slate-950 text-white py-16 sm:py-24 overflow-hidden">
-            <div class="absolute inset-0 bg-cover bg-center opacity-25"
-                style="background-image: url('https://iesphuanta.edu.pe/wp-content/uploads/2025/10/WhatsApp-Image-2025-10-21-at-10.07.05-AM-650x650.jpeg');">
+        <!-- PAGE TITLE BANNER OFICIAL (#ct-pagetitle) -->
+        <div id="ct-pagetitle" class="ct-pagetitle"
+            style="background-image: url('/assets/images/pagetitle-bg.jpg');">
+            <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+                <h1 class="ct-page-title font-heading" style="color: #ffffff !important;">Presentación</h1>
+                <ul class="ct-breadcrumb">
+                    <li><a href="/index.html">Home</a></li>
+                    <li><span>presentación</span></li>
+                </ul>
             </div>
-            <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/90 to-purple-950/70"></div>
+        </div>
 
-            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10 text-center sm:text-left">
-                <!-- Breadcrumbs -->
-                <nav
-                    class="flex items-center justify-center sm:justify-start gap-2 text-xs font-semibold text-purple-300 mb-4 uppercase tracking-wider">
-                    <a href="/index.html" class="hover:text-white transition-colors">Inicio</a>
-                    <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
-                    <span class="text-white">Nosotros</span>
-                </nav>
+        <!-- RESEÑA HISTÓRICA & LICENCIAMIENTO (ELEMENTOR ITFIRM ct-banner1) -->
+        <section class="py-16 lg:py-20 bg-white overflow-x-clip">
+            <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
 
-                <div class="max-w-3xl">
-                    <span
-                        class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-purple-900/60 border border-purple-500/40 text-purple-200 text-xs font-bold uppercase tracking-widest mb-4">
-                        <i class="fa-solid fa-award text-yellow-400"></i> 39 Años de Trayectoria
-                    </span>
-                    <h1
-                        class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight font-heading mb-4">
-                        Nuestra <span class="text-transparent bg-clip-text"
-                            style="background-image: linear-gradient(135deg, #c084fc 0%, #60a5fa 100%);">Institución</span>
-                    </h1>
-                    <p class="text-slate-300 text-base sm:text-lg font-light leading-relaxed mb-6">
-                        Conoce la historia, valores, organización y el compromiso con la educación superior tecnológica
-                        pública del IESP Huanta. Formando líderes competitivos e innovadores para el desarrollo de
-                        Ayacucho y del Perú.
-                    </p>
-                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-4">
-                        <a href="#mision-vision"
-                            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm text-white shadow-brand transition-all duration-300 hover:scale-105 active:scale-95 bg-gradient-brand">
-                            <i class="fa-solid fa-bullseye"></i>
-                            <span>Misión y Visión</span>
-                        </a>
-                        <a href="#organizacion"
-                            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm text-white bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-md transition-all">
-                            <i class="fa-solid fa-sitemap text-purple-400"></i>
-                            <span>Organización Institucional</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- RESEÑA HISTÓRICA & LICENCIAMIENTO -->
-        <section class="py-16 bg-white border-b border-slate-100">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-
-                    <div class="lg:col-span-7 space-y-6">
-                        <div class="flex items-center gap-3">
-                            <span
-                                class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-purple-600 font-heading">
-                                Trayectoria y Reconocimiento
+                    <!-- Columna Izquierda: Reseña Histórica Oficial -->
+                    <div class="lg:col-span-6 space-y-5">
+                        <div class="inline-flex items-center gap-3">
+                            <span class="text-sm sm:text-[15px] font-bold text-[#1475F7] font-heading">
+                                Reseña histórica
                             </span>
-                            <div class="h-0.5 w-16 bg-gradient-brand rounded-full"></div>
+                            <svg class="svg-right" xmlns="http://www.w3.org/2000/svg" width="33" height="21" viewBox="0 0 33 21" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="right-h-grad-nosotros" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#006cff" />
+                                        <stop offset="100%" stop-color="#1227b8" />
+                                    </linearGradient>
+                                </defs>
+                                <path d="M-0.117,8.9H27.036s5.078-3.073,0-6.517" fill="none" stroke="url(#right-h-grad-nosotros)" stroke-width="2.5" stroke-linecap="round" />
+                                <path d="M-9.991,14.594H17.352s5.114,3.027,0,6.422" fill="none" stroke="url(#right-h-grad-nosotros)" stroke-width="2.5" stroke-linecap="round" />
+                            </svg>
                         </div>
 
-                        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight font-heading">
-                            39 Años Formando a los Mejores <span class="text-gradient-brand">Profesionales
-                                Técnicos</span>
+                        <h2 class="text-3xl sm:text-[40px] font-extrabold text-[#08203a] leading-[1.2] font-heading">
+                            Breve Presentación de la <span class="text-[#1475F7]">Institución</span>
                         </h2>
 
-                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed text-justify font-light">
-                            El <strong>Instituto de Educación Superior Público “Huanta” (IESPH)</strong> nació como
-                            respuesta a la sentida necesidad de contar con una institución técnica de excelencia en la
-                            "Bella Esmeralda de los Andes". Desde su fundación, ha sido el principal motor de progreso
-                            técnico y productivo en la provincia de Huanta y el departamento de Ayacucho.
+                        <p class="text-[#666666] text-[15px] leading-[1.75] text-justify font-normal">
+                            El Instituto de Educación Superior Público “Huanta”, fue creado por RM Nro.265-86-ED, del 05
+                            de junio de 1986. Inicialmente, fue creado con las especialidades de Agropecuaria y
+                            Electricidad, con RM Nro.265-86; al año siguiente se creó la especialidad de Enfermería
+                            Técnica, con RD Nro.3983-87-ED. Posteriormente, las necesidades formativas de la educación
+                            técnica, así como la demanda en el mercado laboral de la zona permitieron la sustitución y
+                            ampliación de nuevos programas de estudios, tal como Computación e Informática que se creó
+                            por RD Nro.109-96-ED, y luego el programa de Industrias Alimentarias creado por el RD
+                            Nro.0257-97-ED. El 19 de abril del año 1997. Y luego el programa de Mecánica Automotriz
+                            creado por RD Nro.2001-2009-ED. El 24 de agosto del año 2009.
                         </p>
 
-                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed text-justify font-light">
-                            Hoy en día, el IESP Huanta ostenta con orgullo la condición de <strong>Instituto Licenciado
-                                por el Ministerio de Educación (MINEDU)</strong>, lo cual certifica que nuestra
-                            infraestructura, plana docente, planes de estudio modulares y equipamiento cumplen con las
-                            rigurosas Condiciones Básicas de Calidad (CBC) exigidas por la Ley de Institutos N° 30512.
+                        <p class="text-[#666666] text-[15px] leading-[1.75] font-normal">
+                            En la actualidad se ofrecen 5 programas de estudios.
                         </p>
 
-                        <!-- Puntos Clave / Badges -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                            <div
-                                class="flex items-start gap-3 p-4 rounded-2xl bg-purple-50/70 border border-purple-100">
-                                <div
-                                    class="w-10 h-10 rounded-xl bg-purple-600 text-white flex items-center justify-center shrink-0">
-                                    <i class="fa-solid fa-stamp text-sm"></i>
-                                </div>
-                                <div>
-                                    <h4 class="font-bold text-slate-900 text-sm">Licenciamiento MINEDU</h4>
-                                    <p class="text-xs text-slate-600">Resolución Ministerial que avala la validez
-                                        nacional de nuestros títulos.</p>
-                                </div>
-                            </div>
+                        <ul class="list-disc pl-5 space-y-1.5 text-[#383838] text-[15px]">
+                            <li>Diseño y Programación Web</li>
+                            <li>Enfermería Técnica</li>
+                            <li>Mecatrónica Automotriz</li>
+                            <li>Industrias de alimentos y bebidas</li>
+                            <li>Producción Agropecuaria</li>
+                        </ul>
 
-                            <div class="flex items-start gap-3 p-4 rounded-2xl bg-blue-50/70 border border-blue-100">
-                                <div
-                                    class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0">
-                                    <i class="fa-solid fa-handshake-angle text-sm"></i>
+                        <p class="text-[#666666] text-[15px] leading-[1.75] text-justify font-normal">
+                            El Instituto de Educación Superior Público Huanta está comprometido en mejorar la calidad de
+                            la educación que ofrecemos, consolidando nuestra condición de instituto licenciado para
+                            brindar una formación técnica de excelencia.
+                        </p>
+                    </div>
+
+                    <!-- Columna Derecha: Banner Animado 39 Años (.ct-banner1) + Video Institucional -->
+                    <div class="lg:col-span-6">
+                        <div class="ct-banner ct-banner1">
+                            <div class="ct-banner-inner">
+                                <div class="ct-banner-image">
+                                    <img src="https://iesphuanta.edu.pe/wp-content/uploads/2024/08/ENTRA-PRICIAPL.jpg"
+                                        alt="Frontis del IESP Huanta"
+                                        onerror="this.src='https://iesphuanta.edu.pe/wp-content/uploads/2025/10/WhatsApp-Image-2025-10-21-at-10.07.05-AM-650x650.jpeg'">
+
+                                    <!-- Cuadro Flotante Dinámico 39 Años -->
+                                    <div class="ct-banner-counter">
+                                        <div class="ct-counter-inner">
+                                            <div class="ct-counter-number-value counter-val" data-target="39">0</div>
+                                            <div class="ct-counter-title">Años al servicio de la educación</div>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div>
-                                    <h4 class="font-bold text-slate-900 text-sm">Convenios Estratégicos</h4>
-                                    <p class="text-xs text-slate-600">Alianzas con hospitales, talleres, empresas
-                                        agroindustriales y tecnológicas.</p>
+
+                                <!-- Tarjeta Flotante INSTITUTO LICENCIADO -->
+                                <div class="ct-banner-holder">
+                                    <div class="item--icon">
+                                        <i aria-hidden="true" class="flaticon flaticon-best-seller"></i>
+                                    </div>
+                                    <div class="ct-banner-meta">
+                                        <h5 class="item--title font-heading">INSTITUTO LICENCIADO</h5>
+                                        <div class="item--desc">
+                                            Estamos consolidado como un referente en la formación de calidad.
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- Foto Institucional con Marco Estilizado -->
-                    <div class="lg:col-span-5 relative">
-                        <div class="relative mx-auto max-w-md lg:max-w-none">
-                            <div
-                                class="relative overflow-hidden rounded-3xl shadow-2xl border-4 border-white bg-slate-100">
-                                <img src="https://iesphuanta.edu.pe/wp-content/uploads/2025/10/WhatsApp-Image-2025-10-21-at-10.07.05-AM-650x650.jpeg"
-                                    alt="Campus del IESP Huanta"
-                                    class="w-full h-auto object-cover transform hover:scale-105 transition-transform duration-700">
-                            </div>
+                        <!-- Botón Video Institucional -->
+                        <div class="ct-button-video1">
+                            <button id="open-video-modal" type="button" class="el-btn-video"
+                                aria-label="Reproducir Video Institucional">
+                                Video Institucional
+                                <span>
+                                    <i class="fa-solid fa-play"></i>
+                                </span>
+                            </button>
+                        </div>
 
-                            <div
-                                class="absolute -bottom-6 -left-4 sm:-left-6 text-white p-5 rounded-2xl shadow-xl flex items-center gap-4 bg-gradient-brand">
-                                <div class="text-3xl sm:text-4xl font-black">39</div>
-                                <div class="leading-tight">
-                                    <span class="block text-white/80 uppercase text-[10px] font-bold">Años al
-                                        servicio</span>
-                                    <span class="text-white font-extrabold text-xs tracking-wider">DE LA JUVENTUD</span>
-                                </div>
-                            </div>
+                        <!-- Textos de Licenciamiento -->
+                        <div class="space-y-4 text-[#666666] text-[15px] leading-[1.75] text-justify font-normal">
+                            <p>
+                                El licenciamiento es un paso fundamental que garantiza que nuestros programas académicos y
+                                servicios cumplen con los estándares y requisitos establecidos por las autoridades
+                                educativas competentes. Gracias a este proceso, hemos asegurado que nuestros estudiantes
+                                reciban una formación de calidad y que nuestras instalaciones estén a la altura de las
+                                expectativas.
+                            </p>
+                            <p>
+                                Contar con el licenciamiento refleja nuestro compromiso con la excelencia académica y el
+                                desarrollo de nuestra comunidad educativa. Seguimos trabajando continuamente para
+                                mantener y superar estos estándares, consolidando así una educación sólida y de calidad
+                                para todos nuestros estudiantes.
+                            </p>
                         </div>
                     </div>
 
@@ -185,246 +190,24 @@
             </div>
         </section>
 
-        <!-- SECCIÓN DE PESTAÑAS: MISIÓN, VISIÓN Y VALORES -->
-        <section id="mision-vision" class="py-16 bg-slate-50 border-b border-slate-100">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-3xl mx-auto mb-12">
-                    <span
-                        class="inline-block px-4 py-1.5 rounded-full bg-purple-100 text-purple-700 text-xs font-extrabold uppercase tracking-widest mb-3">
-                        ~ Filosofía Institucional ~
-                    </span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-heading">
-                        Misión, Visión y <span class="text-gradient-brand">Valores</span>
-                    </h2>
-                    <p class="text-slate-600 text-sm sm:text-base mt-3 font-light">
-                        Los pilares estratégicos y éticos que guían nuestra labor formadora en el IESP Huanta.
-                    </p>
-                </div>
-
-                <!-- Botones de Pestañas -->
-                <div class="flex flex-wrap justify-center gap-3 sm:gap-4 mb-10">
-                    <button onclick="window.switchTab('mision')" id="tab-btn-mision"
-                        class="tab-btn px-6 py-3 rounded-2xl font-bold text-xs sm:text-sm transition-all duration-300 shadow-brand bg-gradient-brand text-white flex items-center gap-2">
-                        <i class="fa-solid fa-bullseye"></i>
-                        <span>Nuestra Misión</span>
-                    </button>
-                    <button onclick="window.switchTab('vision')" id="tab-btn-vision"
-                        class="tab-btn px-6 py-3 rounded-2xl font-bold text-xs sm:text-sm transition-all duration-300 bg-slate-100 text-slate-700 hover:bg-purple-50 hover:text-purple-700 flex items-center gap-2">
-                        <i class="fa-solid fa-eye"></i>
-                        <span>Nuestra Visión</span>
-                    </button>
-                    <button onclick="window.switchTab('valores')" id="tab-btn-valores"
-                        class="tab-btn px-6 py-3 rounded-2xl font-bold text-xs sm:text-sm transition-all duration-300 bg-slate-100 text-slate-700 hover:bg-purple-50 hover:text-purple-700 flex items-center gap-2">
-                        <i class="fa-solid fa-gem"></i>
-                        <span>Valores Institucionales</span>
-                    </button>
-                </div>
-
-                <!-- Contenedor de Pestañas -->
-                <div
-                    class="max-w-5xl mx-auto bg-white p-6 sm:p-10 lg:p-12 rounded-3xl border border-slate-200/80 shadow-sm">
-
-                    <!-- Tab 1: Misión -->
-                    <div id="tab-mision" class="tab-pane">
-                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                            <div class="lg:col-span-5">
-                                <div class="overflow-hidden rounded-2xl shadow-md border-2 border-slate-100">
-                                    <img src="https://iesphuanta.edu.pe/wp-content/uploads/2021/11/mision-600x473.jpg"
-                                        alt="Misión IESP Huanta" class="w-full h-auto object-cover"
-                                        onerror="this.src='https://iesphuanta.edu.pe/wp-content/uploads/2025/10/OKOK.jpg'">
-                                </div>
-                            </div>
-                            <div class="lg:col-span-7 space-y-4">
-                                <span class="text-xs font-bold text-purple-600 uppercase tracking-wider block">Propósito
-                                    Fundamental</span>
-                                <h3 class="text-2xl font-extrabold text-slate-900 font-heading">
-                                    Formación Integral de Excelencia al 2031
-                                </h3>
-                                <p class="text-slate-600 text-sm leading-relaxed text-justify font-light">
-                                    Al 2031, somos un Instituto de Educación Superior de excelencia, licenciada, que
-                                    lidera en la formación integral de profesionales técnicos competitivos, innovadores
-                                    y con capacidad de emprendimiento. Destacamos por la calidad en nuestros productos y
-                                    servicios, reconocidos a nivel regional y nacional, comprometidos activamente con la
-                                    ética, el desarrollo socioeconómico y el cuidado del medio ambiente.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Tab 2: Visión -->
-                    <div id="tab-vision" class="tab-pane hidden">
-                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                            <div class="lg:col-span-5">
-                                <div class="overflow-hidden rounded-2xl shadow-md border-2 border-slate-100">
-                                    <img src="https://iesphuanta.edu.pe/wp-content/uploads/2024/08/Mesa-de-trabajo-1-1-600x473.png"
-                                        alt="Visión IESP Huanta" class="w-full h-auto object-cover"
-                                        onerror="this.src='https://iesphuanta.edu.pe/wp-content/uploads/2025/10/OKOK.jpg'">
-                                </div>
-                            </div>
-                            <div class="lg:col-span-7 space-y-4">
-                                <span class="text-xs font-bold text-blue-600 uppercase tracking-wider block">Nuestra
-                                    Proyección</span>
-                                <h3 class="text-2xl font-extrabold text-slate-900 font-heading">
-                                    Liderazgo e Innovación Tecnológica Regional al 2030
-                                </h3>
-                                <p class="text-slate-600 text-sm leading-relaxed text-justify font-light">
-                                    Al 2030, ser el referente líder en educación técnico-productiva en la región central
-                                    del país, formando capital humano calificado con sólidas competencias tecnológicas,
-                                    adaptabilidad a los mercados globales y compromiso con la sostenibilidad ambiental y
-                                    el progreso comunitario.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Tab 3: Valores -->
-                    <div id="tab-valores" class="tab-pane hidden">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/60">
-                                <div
-                                    class="w-10 h-10 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center mb-3 font-bold text-lg">
-                                    <i class="fa-solid fa-award"></i>
-                                </div>
-                                <h4 class="font-bold text-slate-900 text-base mb-1">Excelencia</h4>
-                                <p class="text-xs text-slate-600 leading-relaxed">Búsqueda permanente de la máxima
-                                    calidad en los procesos pedagógicos, tecnológicos e investigativos.</p>
-                            </div>
-
-                            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/60">
-                                <div
-                                    class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center mb-3 font-bold text-lg">
-                                    <i class="fa-solid fa-scale-balanced"></i>
-                                </div>
-                                <h4 class="font-bold text-slate-900 text-base mb-1">Ética e Integridad</h4>
-                                <p class="text-xs text-slate-600 leading-relaxed">Transparencia, honestidad y probidad
-                                    en cada acción académica, administrativa e institucional.</p>
-                            </div>
-
-                            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/60">
-                                <div
-                                    class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center mb-3 font-bold text-lg">
-                                    <i class="fa-solid fa-lightbulb"></i>
-                                </div>
-                                <h4 class="font-bold text-slate-900 text-base mb-1">Innovación</h4>
-                                <p class="text-xs text-slate-600 leading-relaxed">Fomento del pensamiento creativo,
-                                    desarrollo de proyectos aplicados y uso intensivo de tecnologías modernas.</p>
-                            </div>
-
-                            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/60">
-                                <div
-                                    class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-3 font-bold text-lg">
-                                    <i class="fa-solid fa-leaf"></i>
-                                </div>
-                                <h4 class="font-bold text-slate-900 text-base mb-1">Responsabilidad Ambiental</h4>
-                                <p class="text-xs text-slate-600 leading-relaxed">Prácticas sostenibles, conservación de
-                                    los recursos naturales del valle y fomento de tecnologías limpias.</p>
-                            </div>
-
-                            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/60">
-                                <div
-                                    class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center mb-3 font-bold text-lg">
-                                    <i class="fa-solid fa-people-carry-box"></i>
-                                </div>
-                                <h4 class="font-bold text-slate-900 text-base mb-1">Compromiso Social</h4>
-                                <p class="text-xs text-slate-600 leading-relaxed">Sensibilidad con las necesidades de
-                                    nuestra comunidad ayacuchana e inclusión sin discriminación.</p>
-                            </div>
-
-                            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/60">
-                                <div
-                                    class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center mb-3 font-bold text-lg">
-                                    <i class="fa-solid fa-handshake"></i>
-                                </div>
-                                <h4 class="font-bold text-slate-900 text-base mb-1">Trabajo en Equipo</h4>
-                                <p class="text-xs text-slate-600 leading-relaxed">Colaboración solidaria y sinergia
-                                    entre directivos, docentes, estudiantes y egresados.</p>
-                            </div>
-                        </div>
-                    </div>
-
+        <!-- MODAL DE VIDEO INSTITUCIONAL -->
+        <div id="video-modal"
+            class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-md items-center justify-center p-4">
+            <div class="relative w-full max-w-4xl bg-black rounded-3xl overflow-hidden shadow-2xl border border-white/10">
+                <button id="close-video-modal" type="button" aria-label="Cerrar video"
+                    class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/20 hover:bg-white text-white hover:text-black flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+                <div class="aspect-video w-full bg-black">
+                    <video id="institution-video" controls class="w-full h-full object-contain">
+                        <source
+                            src="https://iesphuanta.edu.pe/wp-content/uploads/2024/08/FBDownloader.to_An9si1NBjNlVmW4a0ukUzfTs7jNedomWGKflND3xGdd4ROdJt2df-kX8B_3FKbR3T7s5m-VECAKoFQwBAiBDmUz8_720p_HD-1.mp4"
+                            type="video/mp4">
+                        Tu navegador no soporta la reproducción de video HTML5.
+                    </video>
                 </div>
             </div>
-        </section>
-
-        <!-- ORGANIZACIÓN INSTITUCIONAL & PLANA JERÁRQUICA -->
-        <section id="organizacion" class="py-16 bg-white">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-2xl mx-auto mb-12">
-                    <span
-                        class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-purple-600 font-heading block mb-2">
-                        Estructura Orgánica
-                    </span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 font-heading">
-                        Organización <span class="text-gradient-brand">Institucional</span>
-                    </h2>
-                    <p class="text-slate-600 text-sm mt-3">
-                        Liderazgo directivo y académico comprometido con la mejora continua de la calidad educativa.
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <!-- Director General -->
-                    <div
-                        class="p-6 rounded-3xl bg-slate-50 border border-slate-200/70 text-center hover:shadow-lg transition-all">
-                        <div
-                            class="w-20 h-20 mx-auto rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center text-3xl mb-4 font-bold shadow-sm">
-                            <i class="fa-solid fa-user-tie"></i>
-                        </div>
-                        <h4 class="font-bold text-slate-900 text-base">Dirección General</h4>
-                        <span class="text-xs font-semibold text-purple-600 block mb-2">Órgano de Dirección</span>
-                        <p class="text-xs text-slate-500 font-light leading-relaxed">
-                            Máxima autoridad responsable de conducir la gestión pedagógica, institucional y
-                            administrativa del instituto.
-                        </p>
-                    </div>
-
-                    <!-- Unidad Académica -->
-                    <div
-                        class="p-6 rounded-3xl bg-slate-50 border border-slate-200/70 text-center hover:shadow-lg transition-all">
-                        <div
-                            class="w-20 h-20 mx-auto rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center text-3xl mb-4 font-bold shadow-sm">
-                            <i class="fa-solid fa-graduation-cap"></i>
-                        </div>
-                        <h4 class="font-bold text-slate-900 text-base">Unidad Académica</h4>
-                        <span class="text-xs font-semibold text-blue-600 block mb-2">Órgano de Línea</span>
-                        <p class="text-xs text-slate-500 font-light leading-relaxed">
-                            Planifica, supervisa y evalúa los planes de estudios modulares y el desempeño
-                            técnico-pedagógico docente.
-                        </p>
-                    </div>
-
-                    <!-- Área de Administración -->
-                    <div
-                        class="p-6 rounded-3xl bg-slate-50 border border-slate-200/70 text-center hover:shadow-lg transition-all">
-                        <div
-                            class="w-20 h-20 mx-auto rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-3xl mb-4 font-bold shadow-sm">
-                            <i class="fa-solid fa-building-columns"></i>
-                        </div>
-                        <h4 class="font-bold text-slate-900 text-base">Área de Administración</h4>
-                        <span class="text-xs font-semibold text-indigo-600 block mb-2">Órgano de Apoyo</span>
-                        <p class="text-xs text-slate-500 font-light leading-relaxed">
-                            Gestiona con eficiencia los recursos humanos, presupuestales, logísticos y el mantenimiento
-                            del campus.
-                        </p>
-                    </div>
-
-                    <!-- Secretaría Académica -->
-                    <div
-                        class="p-6 rounded-3xl bg-slate-50 border border-slate-200/70 text-center hover:shadow-lg transition-all">
-                        <div
-                            class="w-20 h-20 mx-auto rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mb-4 font-bold shadow-sm">
-                            <i class="fa-solid fa-clipboard-check"></i>
-                        </div>
-                        <h4 class="font-bold text-slate-900 text-base">Secretaría Académica</h4>
-                        <span class="text-xs font-semibold text-emerald-600 block mb-2">Registro y Certificación</span>
-                        <p class="text-xs text-slate-500 font-light leading-relaxed">
-                            Custodia las actas de evaluación, tramita matrículas, certificados de estudios y diplomas
-                            oficiales de titulación.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
+        </div>
 
     </main>
 

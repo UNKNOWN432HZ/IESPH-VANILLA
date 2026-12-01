@@ -158,45 +158,46 @@ h6,
    ========================================================================== */
 .ct-fancy-box-layout5 {
   position: relative;
+  height: 100%;
 }
 
 .ct-fancy-box-layout5 .item--inner {
   text-align: center;
   background-color: #ffffff;
-  padding: 38px 20px 32px;
-  border-radius: 7px;
-  box-shadow: 0 0 74px rgba(3, 0, 44, 0.16);
+  padding: 30px 20px;
+  border-radius: 0;
+  box-shadow: 0 0 74px rgba(3, 0, 44, 0.24);
   position: relative;
   z-index: 1;
-  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
   transition: all 0.3s cubic-bezier(0.24, 0.74, 0.58, 1);
 }
 
 .ct-fancy-box-layout5 .item--icon {
   line-height: 1;
   display: inline-block;
-  margin-bottom: 24px;
+  margin-bottom: 25px;
   position: relative;
 }
 
 .ct-fancy-box-layout5 .item--icon i {
-  font-size: 56px;
-  transition: all 0.3s cubic-bezier(0.24, 0.74, 0.58, 1);
+  font-size: 60px;
+  transition: all 0.2s cubic-bezier(0.24, 0.74, 0.58, 1);
   display: inline-block;
   line-height: 1;
 }
 
 .ct-fancy-box-layout5 .item--title {
   margin: 0;
-  font-size: 17px;
+  font-size: 20px;
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.5;
   color: #101130;
   transition: color 0.3s cubic-bezier(0.24, 0.74, 0.58, 1);
-  min-height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .ct-fancy-box-layout5 .item--inner .item--overlay {
@@ -242,6 +243,7 @@ h6,
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
   background-image: none !important;
+  transform: rotateY(360deg);
 }
 
 .ct-fancy-box-layout5 .item--inner .item--link {
@@ -283,4 +285,1748 @@ h6,
 .ct-fancy-box-agro .item--icon i {
   color: #32DA12;
   -webkit-text-fill-color: #32DA12;
+}
+
+/* ==========================================================================
+   ELEMENTOR ITFIRM THEME: ct-video-button style1 & ct-counter-layout2 style1
+   Fiel al código de producción oficial del IESPH
+   ========================================================================== */
+@keyframes pulse-border2 {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.ct-video-button.style1 {
+  width: 60px;
+  height: 60px;
+  line-height: 60px;
+  color: #ffffff;
+  font-size: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+}
+
+.ct-video-button.style1::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(to right, #2439FF, #9000FF);
+  border-radius: 9999px;
+  z-index: -1;
+  transition: transform 0.25s ease;
+}
+
+.ct-video-button.style1:hover::before {
+  transform: scale(1.06);
+}
+
+.ct-video-button.style1::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: #7114EF;
+  border-radius: 9999px;
+  animation: pulse-border2 1500ms ease-out infinite;
+  z-index: -2;
+  opacity: 0.65;
+}
+
+.ct-counter-line1 {
+  position: relative;
+}
+
+.ct-counter-line1::before {
+  content: '';
+  width: 3px;
+  height: 80px;
+  background-color: #e7e7e7;
+  position: absolute;
+  top: 50%;
+  right: -1px;
+  transform: translateY(-50%);
+}
+
+@media screen and (max-width: 1279px) {
+  .ct-counter-line1::before {
+    display: none;
+  }
+}
+
+.ct-counter-layout2.style1 .ct-counter-inner {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+.ct-counter-layout2.style1 .ct-counter-icon {
+  width: 92px;
+  min-width: 92px;
+  height: 92px;
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin-right: 16px;
+}
+
+.ct-counter-layout2.style1 .ct-counter-icon i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 44px;
+  line-height: 1;
+  background-image: linear-gradient(to left, #2439FF, #9000FF);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.ct-counter-layout2.style1 .ct-counter-icon i.flaticon-result {
+  font-size: 38px;
+}
+
+.ct-counter-layout2.style1 .ct-counter-hexagon {
+  background: transparent;
+  overflow: hidden;
+  margin: 0 auto;
+  width: 83.232px;
+  height: 96.12px;
+  transform: rotate(0deg) skewY(30deg) scale(0.95);
+  z-index: -2;
+  position: absolute;
+  top: 0;
+  left: 4px;
+}
+
+.ct-counter-layout2.style1 .ct-counter-hexagon::before {
+  content: '';
+  display: block;
+  width: inherit;
+  height: inherit;
+  transform: skewY(-30deg) rotate(60deg) translate(0);
+  background-image: linear-gradient(to left, #2439FF, #9000FF);
+  background-size: cover;
+}
+
+.ct-counter-layout2.style1 .ct-counter-hexagon.hexagon-main {
+  z-index: -1;
+  transform: rotate(0deg) skewY(30deg) scale(0.9);
+}
+
+.ct-counter-layout2.style1 .ct-counter-hexagon.hexagon-main::before {
+  background: #ebeaff;
+}
+
+.ct-counter-layout2.style1 .ct-counter-hexagon.hexagon-bg {
+  z-index: -3;
+  transform: rotate(90deg) skewY(30deg) scale(1.02);
+}
+
+.ct-counter-layout2.style1 .ct-counter-hexagon.hexagon-bg::before {
+  background: #ebeaff;
+}
+
+.ct-counter-layout2.style1 .ct-counter-number {
+  display: flex;
+  align-items: baseline;
+  white-space: nowrap;
+  line-height: 1;
+  font-family: 'Poppins', sans-serif;
+  font-size: 40px;
+  font-weight: 700;
+  color: #08203a;
+  margin-bottom: 8px;
+}
+
+.ct-counter-layout2.style1 .ct-counter-title {
+  font-size: 16px;
+  font-weight: 400;
+  color: #444444;
+  line-height: 1.35;
+}
+
+/* ==========================================================================
+   ELEMENTOR ITFIRM THEME: ct-service-external1 (Servicios Destacados)
+   Fiel al código de producción oficial del IESPH
+   ========================================================================== */
+.ct-service-sub-pill {
+  display: inline-block;
+  background-color: #ffffff;
+  border-radius: 46px;
+  box-shadow: 0 11px 27px rgba(0, 9, 71, 0.13);
+  margin-bottom: 28px;
+}
+
+.ct-service-sub-pill span {
+  line-height: 46px;
+  padding: 0 30px;
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.ct-service-external1 .item--inner {
+  text-align: center;
+  margin-top: 50px;
+  margin-bottom: 24px;
+  padding: 75px 24px 44px;
+  position: relative;
+  z-index: 1;
+}
+
+.ct-service-external1 .item--inner::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #ffffff;
+  border-radius: 60px 8px 8px 8px;
+  box-shadow: 0 0 10px rgba(1, 25, 59, 0.06);
+  transition: all 0.3s cubic-bezier(0.24, 0.74, 0.58, 1);
+  z-index: -1;
+}
+
+.ct-service-external1 .item--overlay {
+  background-image: linear-gradient(to left, #7114EF, #1475F7);
+  height: 152px;
+  width: 100%;
+  position: absolute;
+  top: -44px;
+  left: 0;
+  z-index: -1;
+  border-radius: 8px 60px 0px 0px;
+  opacity: 0;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.24, 0.74, 0.58, 1);
+  pointer-events: none;
+}
+
+.ct-service-external1 .item--overlay::before {
+  content: '';
+  z-index: 88;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-position: center bottom;
+  background-image: url('../assets/images/overlay-shape2.png');
+  background-size: cover;
+}
+
+.ct-service-external1 .item--overlay svg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 99;
+}
+
+.ct-service-external1 .item--icon {
+  min-width: 76px;
+  width: 76px;
+  height: 76px;
+  line-height: 76px;
+  z-index: 1;
+  display: inline-block;
+  position: absolute;
+  top: -38px;
+  left: 0;
+  right: 0;
+  margin: auto;
+  transition: all 0.3s cubic-bezier(0.24, 0.74, 0.58, 1);
+}
+
+.ct-service-external1 .item--icon::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: linear-gradient(to left, #7114EF, #1475F7);
+  border-radius: 25px;
+  box-shadow: 0 6px 6px rgba(113, 20, 239, 0.3);
+  z-index: -1;
+  transform: rotate(45deg);
+  transition: all 0.3s cubic-bezier(0.24, 0.74, 0.58, 1);
+}
+
+.ct-service-external1 .item--icon i {
+  font-size: 42px;
+  color: #ffffff;
+  line-height: 1;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: all 0.3s cubic-bezier(0.24, 0.74, 0.58, 1);
+}
+
+.ct-service-external1 .item--title {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #101130;
+  padding-bottom: 24px;
+  margin-bottom: 25px;
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.24, 0.74, 0.58, 1);
+}
+
+@media screen and (max-width: 991px) {
+  .ct-service-external1 .item--title {
+    font-size: 18px;
+  }
+}
+
+.ct-service-external1 .item--title::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: auto;
+  height: 4px;
+  width: 88px;
+  background-image: linear-gradient(to right, #7114EF, #1475F7);
+  transition: all 0.3s cubic-bezier(0.24, 0.74, 0.58, 1);
+}
+
+.ct-service-external1 .item--description {
+  color: #57586d;
+  font-size: 14.5px;
+  line-height: 1.5;
+  transition: all 0.3s cubic-bezier(0.24, 0.74, 0.58, 1);
+}
+
+.ct-service-external1 .item--inner:hover::before {
+  box-shadow: 0 34px 32px rgba(1, 25, 59, 0.14);
+  border-radius: 8px 60px 8px 8px;
+  height: calc(100% + 44px);
+}
+
+.ct-service-external1 .item--inner:hover .item--overlay {
+  opacity: 1;
+}
+
+.ct-service-external1 .item--inner:hover .item--icon {
+  top: -8px;
+}
+
+.ct-service-external1 .item--inner:hover .item--icon::before {
+  background: #ffffff !important;
+  box-shadow: 0 6px 14px rgba(1, 25, 59, 0.12);
+}
+
+.ct-service-external1 .item--inner:hover .item--icon i {
+  background-image: linear-gradient(to left, #7114EF, #1475F7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.ct-service-external1 .item--inner:hover .item--title {
+  transform: translateY(60px);
+}
+
+.ct-service-external1 .item--inner:hover .item--title::before {
+  transform: scaleX(0);
+}
+
+.ct-service-external1 .item--inner:hover .item--description {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* ==========================================================================
+   ELEMENTOR ITFIRM THEME: Sobre Nuestro Instituto (ct-banner3, fancy-box-layout1, info-box2)
+   Fiel al código de producción oficial del IESPH
+   ========================================================================== */
+.ct-sub-line-right {
+  color: #3630FF;
+  font-size: 20px;
+  font-weight: 700;
+  display: inline-block;
+}
+
+.ct-sub-line-right span {
+  padding-right: 96px;
+  position: relative;
+  display: inline-block;
+}
+
+.ct-sub-line-right span::before {
+  content: '';
+  background-color: #3630FF;
+  width: 80px;
+  height: 3px;
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+}
+
+@media screen and (max-width: 991px) {
+  .ct-sub-line-right {
+    font-size: 18px;
+  }
+  .ct-sub-line-right span {
+    padding-right: 66px;
+  }
+  .ct-sub-line-right span::before {
+    width: 48px;
+  }
+}
+
+.ct-fancy-box-layout1.style2 {
+  padding: 24px 25px;
+  background-color: #ffffff;
+  border-radius: 5px;
+  box-shadow: 0 0 16px rgba(138, 138, 138, 0.1);
+}
+
+.ct-fancy-box-layout1.style2 .item--inner {
+  display: flex;
+  align-items: flex-start;
+}
+
+.ct-fancy-box-layout1.style2 .item--icon {
+  width: 45px;
+  height: 45px;
+  min-width: 45px;
+  line-height: 45px;
+  text-align: center;
+  margin-right: 20px;
+  background-color: #EBEAFF;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ct-fancy-box-layout1.style2 .item--icon i {
+  font-size: 24px;
+  background-image: linear-gradient(to left, #2439FF, #9000FF);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.ct-fancy-box-layout1.style2 .item--title {
+  margin-top: -2px;
+  margin-bottom: 8px;
+  color: #08203a;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.ct-fancy-box-layout1.style2 .item--description {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #666666;
+}
+
+.ct-info-box2.style1 .ct-infobox-inner {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+.ct-info-box2.style1 .item--icon {
+  min-width: 56px;
+  width: 56px;
+  height: 56px;
+  border: 2px solid #eeeff4;
+  border-radius: 56px;
+  line-height: 52px;
+  text-align: center;
+  position: relative;
+  margin-right: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+}
+
+.ct-info-box2.style1 .item--icon i {
+  font-size: 22px;
+  background-image: linear-gradient(to right, #7114EF, #1475F7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.ct-info-box2.style1 .item--title {
+  font-size: 15px;
+  color: #67687a;
+  line-height: normal;
+}
+
+.ct-info-box2.style1 .item--phone {
+  font-size: 24px;
+  color: #000427;
+  font-weight: 700;
+  line-height: normal;
+}
+
+.ct-banner3 {
+  height: 590px;
+  position: relative;
+  z-index: 1;
+  margin-left: 80px;
+}
+
+.ct-banner3::before {
+  content: '';
+  width: 100%;
+  height: 100%;
+  background-image: linear-gradient(to left, #2439FF, #9000FF);
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 465px 0px 5px 5px;
+  z-index: -2;
+}
+
+.ct-banner3::after {
+  content: '';
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 465px 0px 5px 5px;
+  z-index: -1;
+  overflow: hidden;
+  background-image: url('../assets/images/overlay-shape3.png');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.ct-banner3 .ct-banner-image {
+  position: absolute;
+  top: 45px;
+  left: -75px;
+  right: 74px;
+  aspect-ratio: 1 / 1;
+  border: 10px solid #ffffff;
+  border-radius: 100%;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+.ct-banner3 .ct-banner-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 100%;
+}
+
+.ct-banner3 .ct-banner-counter {
+  position: absolute;
+  top: -10px;
+  left: -90px;
+  width: 170px;
+  height: 170px;
+  border: 10px solid #ffffff;
+  border-radius: 170px;
+  overflow: hidden;
+  background-image: linear-gradient(to left, #2439FF, #9000FF);
+  box-shadow: 0 10px 60px rgba(0, 10, 80, 0.15);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 10;
+}
+
+.ct-banner3 .ct-banner-counter .ct-counter-title {
+  font-size: 18px;
+  text-transform: uppercase;
+  color: #ffffff;
+  line-height: 1;
+  white-space: nowrap;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.ct-banner3 .ct-banner-counter .ct-counter-number-value {
+  font-size: 44px;
+  color: #ffffff;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ct-banner3 .item--title {
+  position: absolute;
+  bottom: 50px;
+  right: 18px;
+  font-size: 24px;
+  color: #ffffff;
+  font-weight: 700;
+  white-space: nowrap;
+  transform: rotate(-90deg) translate(100%, 0);
+  transform-origin: right bottom;
+}
+
+@media screen and (max-width: 1199px) {
+  .ct-banner3 {
+    margin-left: 48px;
+    height: 520px;
+  }
+}
+
+@media screen and (max-width: 1023px) {
+  .ct-banner3 {
+    margin-left: 60px;
+    max-width: 520px;
+    margin-right: auto;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .ct-banner3 {
+    margin-left: 0;
+    height: 400px;
+    margin-top: 24px;
+  }
+  .ct-banner3::before,
+  .ct-banner3::after {
+    border-radius: 225px 0px 5px 5px;
+  }
+  .ct-banner3 .ct-banner-image {
+    left: 0;
+    right: 24px;
+    top: 32px;
+  }
+  .ct-banner3 .ct-banner-counter {
+    left: 0;
+    top: -12px;
+    width: 136px;
+    height: 136px;
+    border-width: 8px;
+  }
+  .ct-banner3 .ct-banner-counter .ct-counter-title {
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+  .ct-banner3 .ct-banner-counter .ct-counter-number-value {
+    font-size: 36px;
+  }
+  .ct-banner3 .item--title {
+    right: 0;
+    left: 20px;
+    white-space: inherit;
+    transform: rotate(0deg) translate(0%, 0);
+    bottom: 24px;
+    font-size: 20px;
+    line-height: normal;
+  }
+}
+
+/* ==========================================================================
+   ELEMENTOR ITFIRM THEME: ct-tabs3 & ct-banner2 (¿Por qué elegirnos? - Misión, Visión, Valores)
+   Fiel al código de producción oficial del IESPH
+   ========================================================================== */
+.ct-tabs3 .ct-tabs-title {
+  border-top: 2px solid #efeff2;
+  border-bottom: 2px solid #efeff2;
+  text-align: center;
+  margin-bottom: 56px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+.ct-tabs3 .ct-tabs-title .ct-tab-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #67687a;
+  position: relative;
+  margin: 0 35px;
+  line-height: 74px;
+  display: inline-block;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+  transition: color 0.3s ease;
+}
+
+.ct-tabs3 .ct-tabs-title .ct-tab-title:hover,
+.ct-tabs3 .ct-tabs-title .ct-tab-title.active {
+  color: #101130;
+}
+
+.ct-tabs3 .ct-tabs-title .ct-tab-title::before {
+  content: '';
+  width: 0px;
+  height: 6px;
+  background-image: linear-gradient(to right, #7114EF, #1475F7);
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  transition: all 0.3s cubic-bezier(0.24, 0.74, 0.58, 1);
+}
+
+.ct-tabs3 .ct-tabs-title .ct-tab-title:hover::before,
+.ct-tabs3 .ct-tabs-title .ct-tab-title.active::before {
+  width: 95px;
+}
+
+@media screen and (max-width: 767px) {
+  .ct-tabs3 .ct-tabs-title {
+    margin-bottom: 40px;
+  }
+  .ct-tabs3 .ct-tabs-title .ct-tab-title {
+    margin: 0 16px;
+    line-height: 54px;
+    font-size: 15px;
+  }
+}
+
+.ct-banner2 .ct-banner-inner {
+  position: relative;
+}
+
+.ct-banner2 .ct-banner-image {
+  position: relative;
+  z-index: 20;
+  padding-top: 42px;
+  padding-right: 64px;
+  padding-left: 44px;
+}
+
+.ct-banner2 .ct-banner-image::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 184px;
+  bottom: 75px;
+  border-radius: 30px;
+  z-index: -1;
+  background-color: #f4f9fd;
+}
+
+.ct-banner2 .ct-banner-image img {
+  width: 100%;
+  border-radius: 30px;
+  box-shadow: 0 25px 18px rgba(0, 9, 69, 0.28);
+}
+
+@keyframes floatShapeDots {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-10px, 12px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+.ct-banner2 .ct-banner-shape {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 10;
+  pointer-events: none;
+  animation: floatShapeDots 12s infinite linear alternate;
+}
+
+@media screen and (max-width: 1024px) {
+  .ct-banner2 .ct-banner-image {
+    padding-top: 30px;
+    padding-left: 30px;
+    padding-right: 40px;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .ct-banner2 .ct-banner-image {
+    padding: 0 16px 0 0;
+  }
+  .ct-banner2 .ct-banner-image::before {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   ELEMENTOR ITFIRM THEME: ct-pricing-layout1 (Académicos Internos)
+   Fiel al código de producción oficial del IESPH
+   ========================================================================== */
+.ct-pricing-layout1 .ct-pricing-tab-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 35px;
+}
+
+.ct-pricing-layout1 .ct-pricing-tab-title .ct-pricing-tab-item {
+  font-size: 18px;
+  line-height: 28px;
+  color: #1a1e66;
+  margin: 0 8px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-left: 29px;
+  font-weight: 700;
+}
+
+.ct-pricing-layout1 .ct-pricing-tab-title .ct-pricing-tab-item::before,
+.ct-pricing-layout1 .ct-pricing-tab-title .ct-pricing-tab-item::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.ct-pricing-layout1 .ct-pricing-tab-title .ct-pricing-tab-item::before {
+  left: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 18px;
+  border: 2px solid #7114EF;
+}
+
+.ct-pricing-layout1 .ct-pricing-tab-title .ct-pricing-tab-item::after {
+  width: 6px;
+  height: 6px;
+  border-radius: 6px;
+  left: 6px;
+  background-color: #7114EF;
+}
+
+.ct-pricing-layout1 .ct-pricing-item-inner {
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 10px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  padding-bottom: 4px;
+}
+
+.ct-pricing-layout1 .ct-pricing-top {
+  padding: 24px 27px 24px 27px;
+}
+
+.ct-pricing-layout1 .ct-pricing-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0e0e0e;
+  margin-bottom: 10px;
+}
+
+.ct-pricing-layout1 .ct-pricing-subtitle {
+  color: #67687a;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.ct-pricing-layout1 .ct-pricing-meta {
+  background-image: linear-gradient(to left, #7114EF, #1475F7);
+  padding: 6px 20px;
+  text-align: center;
+  font-size: 16px;
+  color: #ffffff;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}
+
+.ct-pricing-layout1 .ct-pricing-meta .ct-pricing-price {
+  font-weight: 700;
+  font-size: 34px;
+  line-height: 1.25;
+  margin-right: 8px;
+}
+
+.ct-pricing-layout1 .ct-pricing-meta .ct-pricing-time {
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+.ct-pricing-layout1 .ct-pricing-features-list {
+  list-style: none;
+  margin: 14px 20px 16px;
+  padding: 0;
+}
+
+.ct-pricing-layout1 .ct-pricing-features-list li {
+  color: #67687a;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 12px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.ct-pricing-layout1 .ct-pricing-features-list li.active {
+  background-color: #eef2fb;
+}
+
+.ct-pricing-layout1 .ct-pricing-features-list li i {
+  color: #7114EF;
+  font-size: 12px;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   ELEMENTOR ITFIRM THEME: ct-gallery-carousel1 style1 (Acontecimientos)
+   Fiel al código de producción oficial del IESPH
+   ========================================================================== */
+.ct-gallery-carousel1.style1 {
+  position: relative;
+  z-index: 1;
+}
+
+.ct-gallery-carousel1.style1::before {
+  content: '';
+  position: absolute;
+  top: 25px;
+  left: 16px;
+  right: 16px;
+  bottom: 25px;
+  background-color: #ffffff;
+  border-radius: 10px;
+  z-index: -1;
+}
+
+.ct-gallery-carousel1.style1 .item--inner {
+  background-color: #ffffff;
+  overflow: hidden;
+  padding: 9px;
+  border-radius: 10px;
+  box-shadow: 0 10px 50px rgba(0, 10, 80, 0.15);
+  transition: transform 0.3s cubic-bezier(0.24, 0.74, 0.58, 1), box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.ct-gallery-carousel1.style1 .item--inner:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 50px rgba(0, 10, 80, 0.22);
+}
+
+.ct-gallery-carousel1.style1 .item--inner img {
+  border-radius: 10px;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+/* ==========================================================================
+   ELEMENTOR ITFIRM THEME: ct-testimonial-carousel5 & slick-dots-style2
+   Fiel al código de producción oficial del IESPH
+   ========================================================================== */
+.ct-sub-line-right-blue {
+  color: #1F74FF;
+  font-size: 20px;
+  font-weight: 700;
+  display: inline-block;
+}
+
+.ct-sub-line-right-blue span {
+  padding-right: 96px;
+  position: relative;
+  display: inline-block;
+}
+
+.ct-sub-line-right-blue span::before {
+  content: '';
+  background-color: #1F74FF;
+  width: 80px;
+  height: 3px;
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+}
+
+@media screen and (max-width: 991px) {
+  .ct-sub-line-right-blue {
+    font-size: 18px;
+  }
+  .ct-sub-line-right-blue span {
+    padding-right: 66px;
+  }
+  .ct-sub-line-right-blue span::before {
+    width: 48px;
+  }
+}
+
+.ct-testimonial-carousel5 .item--inner {
+  background-color: #ffffff;
+  padding: 30px 40px 37px 30px;
+  margin-top: 20px;
+  margin-bottom: 36px;
+  height: calc(100% - 56px);
+  box-shadow: 0 22px 27px rgba(0, 5, 36, 0.1);
+  border-radius: 5px;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.3s cubic-bezier(0.24, 0.74, 0.58, 1);
+}
+
+.ct-testimonial-stage {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.ct-testimonial-stage .testimonial-page {
+  grid-area: 1 / 1;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.ct-testimonial-stage .testimonial-page.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.ct-testimonial-stage .testimonial-page.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.ct-testimonial-carousel5 .item--inner::before {
+  content: '';
+  position: absolute;
+  bottom: -21px;
+  left: 27px;
+  right: 27px;
+  height: 21px;
+  border-radius: 0 0 5px 5px;
+  background-color: rgba(255, 255, 255, 0.25);
+  z-index: -1;
+}
+
+.ct-testimonial-carousel5 .item--icon {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 162px;
+  font-weight: 700;
+  position: absolute;
+  top: -60px;
+  right: 22px;
+  line-height: 1;
+  transform: rotate(180deg);
+  opacity: 0.3;
+  background-image: linear-gradient(to left, #2439FF, #9000FF);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  transition: all 0.3s cubic-bezier(0.24, 0.74, 0.58, 1);
+  user-select: none;
+  pointer-events: none;
+}
+
+.ct-testimonial-carousel5 .item--inner:hover .item--icon {
+  opacity: 1;
+}
+
+.ct-testimonial-carousel5 .item--holder {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.ct-testimonial-carousel5 .item--image {
+  margin-right: 20px;
+  padding: 2px;
+  position: relative;
+  min-width: 90px;
+  width: 90px;
+  height: 90px;
+  overflow: hidden;
+  z-index: 1;
+  border-radius: 90px;
+}
+
+.ct-testimonial-carousel5 .item--image::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 90px;
+  background-image: linear-gradient(to left, #2439FF, #9000FF);
+  z-index: -1;
+}
+
+.ct-testimonial-carousel5 .item--image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 9px solid #ffffff;
+  border-radius: 70px;
+}
+
+.ct-testimonial-carousel5 .item--title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #08203a;
+  margin-bottom: 2px;
+}
+
+.ct-testimonial-carousel5 .item--description {
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: #666666;
+}
+
+.ct-testimonial-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.ct-testimonial-dot {
+  position: relative;
+  height: 10px;
+  width: 10px;
+  border-radius: 9999px;
+  background-color: #6c8daf;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.3s ease;
+}
+
+.ct-testimonial-dot::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 26px;
+  width: 26px;
+  border-radius: 9999px;
+  border: 3px solid #7114EF;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.ct-testimonial-dot.active {
+  background-color: #7114EF;
+  transform: scale(0.8);
+}
+
+.ct-testimonial-dot.active::after {
+  opacity: 1;
+}
+
+@media screen and (max-width: 1199px) {
+  .ct-testimonial-carousel5 .item--inner {
+    padding-right: 28px;
+    padding-left: 22px;
+  }
+  .ct-testimonial-carousel5 .item--icon {
+    right: 12px;
+    top: -46px;
+    font-size: 120px;
+  }
+  .ct-testimonial-carousel5 .item--title {
+    font-size: 20px;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .ct-testimonial-carousel5 .item--inner {
+    padding-top: 42px;
+  }
+  .ct-testimonial-carousel5 .item--image {
+    min-width: 66px;
+    width: 66px;
+    height: 66px;
+    margin-right: 16px;
+  }
+  .ct-testimonial-carousel5 .item--image img {
+    border-width: 4px;
+  }
+  .ct-testimonial-carousel5 .item--title {
+    font-size: 18px;
+  }
+}
+
+/* ==========================================================================
+   ELEMENTOR ITFIRM THEME: Cursor Seguidor Oficial (.ct-cursor)
+   ========================================================================== */
+.ct-cursor {
+  visibility: hidden;
+  position: fixed;
+  pointer-events: none;
+  z-index: 10000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.ct-cursor.is-enabled {
+  visibility: visible;
+}
+
+.ct-cursor.is-hidden .ct-cursor-wrapper {
+  transform: scale(0) !important;
+}
+
+.ct-cursor .ct-cursor-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.35s cubic-bezier(0.165, 0.84, 0.44, 1), opacity 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.ct-cursor.is-mouse-down .ct-cursor-wrapper {
+  transform: scale(0.82);
+}
+
+.ct-cursor .ct-cursor--follower {
+  position: absolute;
+  background-color: #7114EF;
+  opacity: 0.35;
+  border-radius: 100%;
+  width: 1.5rem;
+  height: 1.5rem;
+  transition: transform 0.3s cubic-bezier(0.165, 0.84, 0.44, 1), opacity 0.3s cubic-bezier(0.165, 0.84, 0.44, 1), background-color 0.15s ease;
+}
+
+.ct-cursor .ct-cursor--label {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: scale(0);
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: transform 0.35s cubic-bezier(0.165, 0.84, 0.44, 1), opacity 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.ct-cursor.is-active .ct-cursor--follower {
+  transform: scale(3.6);
+  opacity: 0;
+}
+
+.ct-cursor.is-active.has-label .ct-cursor--follower {
+  background-color: #111111;
+  opacity: 0.82;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.35);
+}
+
+.ct-cursor.is-active.has-label .ct-cursor--label {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* ==========================================================================
+   ELEMENTOR ITFIRM THEME: ct-banner1 & ct-button-video1 (Página Nosotros)
+   Fiel al código de producción oficial de iesphuanta.edu.pe/presentacion/
+   ========================================================================== */
+@keyframes el-bounce {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+  100% {
+    transform: translateY(15px);
+  }
+}
+
+.ct-banner1 .ct-banner-inner {
+  padding-top: 90px;
+  margin-right: 100px;
+  position: relative;
+  z-index: 1;
+}
+
+.ct-banner1 .ct-banner-inner::before {
+  content: '';
+  width: 550px;
+  height: 550px;
+  border: 66px solid #1475F7;
+  position: absolute;
+  top: 0px;
+  right: -100px;
+  z-index: -1;
+  border-radius: 100%;
+  animation: el-bounce 3s infinite linear alternate;
+}
+
+.ct-banner1 .ct-banner-image {
+  position: relative;
+}
+
+.ct-banner1 .ct-banner-image img {
+  width: 100%;
+  display: block;
+}
+
+.ct-banner1 .ct-banner-counter {
+  position: absolute;
+  padding: 27px 20px 27px 26px;
+  width: 170px;
+  top: -48px;
+  left: -45px;
+  z-index: 2;
+  background-image: linear-gradient(to right, #006cff, #1475F7);
+}
+
+.ct-banner1 .ct-banner-counter::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background-image: url('../assets/images/counter-dots.png');
+  background-position: top right;
+  background-repeat: no-repeat;
+}
+
+.ct-banner1 .ct-banner-counter .ct-counter-number-value {
+  line-height: 1;
+  font-size: 60px;
+  font-weight: 700;
+  color: #ffffff;
+  font-family: 'Fira Sans', sans-serif;
+  margin-bottom: 4px;
+}
+
+.ct-banner1 .ct-banner-counter .ct-counter-title {
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.ct-banner1 .ct-banner-holder {
+  background-color: #ffffff;
+  position: absolute;
+  bottom: -38px;
+  left: 18px;
+  right: 18px;
+  box-shadow: 0 8px 65px rgba(12, 12, 12, 0.19);
+  border-radius: 30px 30px 0 0;
+  padding: 20px 30px;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  z-index: 3;
+}
+
+.ct-banner1 .item--icon {
+  line-height: 1;
+  margin-right: 14px;
+  flex-shrink: 0;
+}
+
+.ct-banner1 .item--icon i {
+  font-size: 64px;
+  color: #1475F7;
+}
+
+.ct-banner1 .item--title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #08203a;
+  margin-bottom: 6px;
+}
+
+.ct-banner1 .item--desc {
+  font-size: 14.5px;
+  line-height: 21px;
+  color: #888888;
+}
+
+.ct-button-video1 {
+  position: relative;
+  display: inline-block;
+  margin-top: 56px;
+  margin-bottom: 24px;
+}
+
+.ct-button-video1 .el-btn-video {
+  position: relative;
+  display: inline-block;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #006cff;
+  padding-left: 28px;
+  padding-right: 68px;
+  line-height: 72px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  overflow: visible !important;
+  transition: background-color 0.25s ease;
+}
+
+.ct-button-video1 .el-btn-video:hover {
+  background-color: #1475F7;
+}
+
+.ct-button-video1 .el-btn-video span {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: -31px;
+  width: 77px;
+  height: 77px;
+  background-color: #ffffff;
+  border-radius: 77px;
+  line-height: 77px;
+  text-align: center;
+  font-size: 18px;
+  color: #000000;
+  box-shadow: 0 10px 30px rgba(0, 10, 80, 0.14);
+}
+
+@media screen and (max-width: 1199px) {
+  .ct-banner1 .ct-banner-inner {
+    margin-right: 30px;
+    padding-top: 30px;
+  }
+  .ct-banner1 .ct-banner-inner::before {
+    width: 360px;
+    height: 360px;
+    border-width: 40px;
+    right: -30px;
+  }
+  .ct-banner1 .item--icon i {
+    font-size: 54px;
+  }
+  .ct-banner1 .item--title {
+    font-size: 20px;
+  }
+  .ct-banner1 .ct-banner-holder {
+    position: static;
+    border-radius: 0px;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .ct-button-video1 {
+    margin-top: 28px;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .ct-banner1 .ct-banner-inner {
+    margin-right: 0px;
+  }
+  .ct-banner1 .ct-banner-inner::before {
+    width: 280px;
+    height: 280px;
+    border-width: 32px;
+    right: -30px;
+  }
+  .ct-banner1 .ct-banner-counter {
+    left: 0;
+    top: -24px;
+    width: 145px;
+    padding: 18px 14px;
+  }
+  .ct-banner1 .ct-banner-counter .ct-counter-number-value {
+    font-size: 46px;
+  }
+  .ct-banner1 .ct-banner-counter .ct-counter-title {
+    font-size: 16px;
+    line-height: 20px;
+  }
+}
+
+/* ==========================================================================
+   ELEMENTOR ITFIRM THEME: #ct-pagetitle & .ct-breadcrumb
+   ========================================================================== */
+#ct-pagetitle {
+  background-color: #000611;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  padding: 120px 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+#ct-pagetitle::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 6, 17, 0.75);
+  z-index: -1;
+}
+
+#ct-pagetitle .ct-page-title {
+  color: #ffffff;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.ct-breadcrumb {
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+  color: #ffffff;
+  font-size: 15px;
+}
+
+.ct-breadcrumb li {
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+}
+
+.ct-breadcrumb li + li::before {
+  content: '\00BB';
+  margin: 0 12px;
+  color: #aa73f5;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.ct-breadcrumb li a {
+  color: inherit;
+  transition: color 0.2s ease;
+}
+
+.ct-breadcrumb li a:hover {
+  color: #7114EF;
+}
+
+@media screen and (max-width: 1199px) {
+  #ct-pagetitle {
+    padding: 100px 0;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  #ct-pagetitle .ct-page-title {
+    font-size: 36px;
+  }
+}
+
+body.page-mision-vision #mision-vision {
+  padding-top: 0;
+}
+
+body.page-mision-vision #mision-vision .mision-vision-intro {
+  display: none;
+}
+
+/* ==========================================================================
+   ELEMENTOR ITFIRM THEME: .ct-contact-info1.style2 (Plana jerárquica)
+   ========================================================================== */
+.ct-contact-info1.style2 .item--contact-info {
+  display: flex;
+  align-items: center;
+}
+
+.ct-contact-info1.style2 .item--contact-info + .item--contact-info {
+  margin-top: 22px;
+}
+
+.ct-contact-info1.style2 .ct-contact-icon {
+  width: 45px;
+  min-width: 45px;
+  height: 45px;
+  background-color: #e6eefb;
+  border-radius: 5px;
+  text-align: center;
+  font-size: 24px;
+  color: #006cff;
+  margin-right: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ct-contact-info1.style2 .ct-contact-content {
+  font-weight: 500;
+  font-size: 16px;
+  color: #333333;
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   TABLAS OFICIALES DE PLANA DOCENTE
+   ========================================================================== */
+.plana-docente-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  font-size: 13.5px;
+  color: #333333;
+}
+
+.plana-docente-table th,
+.plana-docente-table td {
+  border: 1px solid #d4d8df;
+  padding: 16px 18px;
+  vertical-align: middle;
+}
+
+.plana-docente-table thead th {
+  background-color: #eaecef;
+  color: #101130;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-align: left;
+  padding: 14px 18px;
+}
+
+.plana-docente-table tbody tr:nth-child(odd) {
+  background-color: #ffffff;
+}
+
+.plana-docente-table tbody tr:nth-child(even) {
+  background-color: #eceef1;
+}
+
+.plana-docente-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 18px;
+  border-radius: 4px;
+  color: #ffffff !important;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.plana-docente-btn:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   PÁGINA LOCAL / LOCALES (Carrusel de fotos & subrayado ondulado)
+   ========================================================================== */
+.ct-highlight-wave {
+  position: relative;
+  display: inline-block;
+  color: #372FFF;
+}
+
+.ct-highlight-wave::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 10px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 Q 30 1, 60 6 T 118 5' fill='none' stroke='%237114EF' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  pointer-events: none;
+}
+
+.local-gallery-stage {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.local-gallery-stage .local-slide {
+  grid-area: 1 / 1;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.local-gallery-stage .local-slide.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.local-gallery-stage .local-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.local-dot {
+  position: relative;
+  height: 10px;
+  width: 10px;
+  border-radius: 9999px;
+  background-color: #101130;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.3s ease;
+}
+
+.local-dot::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 24px;
+  width: 24px;
+  border-radius: 9999px;
+  border: 2px solid #006cff;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.local-dot.active {
+  background-color: #006cff;
+  transform: scale(0.85);
+}
+
+.local-dot.active::after {
+  opacity: 1;
 }

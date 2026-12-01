@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Locales | Instituto de Educación Superior Público “Huanta” (IESPH)</title>
+    <meta name="description"
+        content="Información de locales, dirección, horario de atención e imágenes de la sede principal del Instituto de Educación Superior Público “Huanta” (IESPH).">
+    <link rel="icon" type="image/png" href="/assets/logo.png">
+
+    <!-- Google Fonts: Fira Sans, Roboto, Nunito & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;600;700;800&family=Nunito:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,400&family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Flaticon ITFirm Icons -->
+    <link rel="stylesheet" href="../css/flaticon.css">
+    <link rel="stylesheet" href="../css/flaticon2.css">
+
+    <!-- Tailwind CSS Compilado -->
+    <link rel="stylesheet" href="../css/styles.css">
+
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        .font-heading {
+            font-family: 'Poppins', sans-serif;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-white text-slate-800 antialiased min-h-screen flex flex-col justify-between selection:bg-purple-600 selection:text-white">
+
+    <!-- NAVBAR COMPONENT REUTILIZABLE -->
+    <div data-include="/components/navbar.html"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="w-full grow">
+
+        <!-- PAGE TITLE BANNER OFICIAL (#ct-pagetitle) -->
+        <div id="ct-pagetitle" class="ct-pagetitle"
+            style="background-image: url('/assets/images/pagetitle-bg.jpg');">
+            <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+                <h1 class="ct-page-title font-heading" style="color: #ffffff !important;">Locales</h1>
+                <ul class="ct-breadcrumb">
+                    <li><a href="/index.html">Home</a></li>
+                    <li><span>Local</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SECCIÓN PRINCIPAL: SEDE PRINCIPAL + CARRUSEL DE IMÁGENES -->
+        <section class="py-16 lg:py-24 bg-top bg-no-repeat bg-cover"
+            style="background-image: url('/assets/images/h3-bg-slider1.jpg');">
+            <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                    <!-- Columna Izquierda: Información de Sede Principal -->
+                    <div class="lg:col-span-6 space-y-5">
+                        <div>
+                            <span class="block text-[18px] sm:text-[22px] font-bold text-[#2439FF] mb-2 font-heading">
+                                Instituto de Educación Superior
+                            </span>
+                            <h2 class="text-[38px] sm:text-[52px] lg:text-[68px] font-extrabold text-[#08203a] leading-[1.08] font-heading">
+                                <span class="ct-highlight-wave">Público</span> <br />
+                                “Huanta”
+                            </h2>
+                        </div>
+
+                        <p class="text-[#383838] text-[15.5px] sm:text-[16px] leading-[1.7] text-justify pr-0 lg:pr-6">
+                            Contamos con diversos locales que contribuyen al desarrollo de nuestras actividades educativas
+                            y administrativas. A continuación, presentamos la información básica de nuestros locales,
+                            incluyendo la dirección actual, ubicación en mapas e imágenes del acceso principal:
+                        </p>
+
+                        <div class="text-[#383838] text-[15px]">
+                            <strong class="font-bold text-[#101130] block mb-1.5">Sede Principal:</strong>
+                            <ul class="list-disc pl-5">
+                                <li>Dirección: Jr. Córdova 650</li>
+                            </ul>
+                        </div>
+
+                        <!-- Info Box Teléfono (.ct-info-box2.style1) -->
+                        <div class="ct-info-box2 style1 pt-1">
+                            <div class="ct-infobox-inner">
+                                <a href="tel:066322296" class="item--icon" aria-label="Llamar al (066) 322296">
+                                    <i class="flaticon flaticon-phone-call"></i>
+                                </a>
+                                <div>
+                                    <div class="item--title">Contactos:</div>
+                                    <a href="tel:066322296" class="item--phone hover:text-[#7114EF] transition-colors">
+                                        (066) 322296
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-[#555555] text-[14.5px] leading-relaxed pt-1">
+                            <span class="block font-medium text-[#383838]">Horario de Atención:</span>
+                            <span>Lun – Vier: 7:30 am – 1:15 pm</span>
+                        </div>
+                    </div>
+
+                    <!-- Columna Derecha: Carrusel de Imágenes Oficial (.ct-gallery-carousel1) -->
+                    <div class="lg:col-span-6">
+                        <div id="local-gallery-carousel" class="ct-gallery-carousel1 style1 select-none"
+                            data-cursor-label="DRAG">
+                            <div class="local-gallery-stage">
+                                <!-- Foto 1: Frontis Principal -->
+                                <div class="local-slide is-active" data-slide="1">
+                                    <div class="item--inner">
+                                        <img src="/assets/images/local-1.jpg"
+                                            alt="Acceso principal del Instituto de Educación Superior Público Huanta"
+                                            onerror="this.src='https://iesphuanta.edu.pe/wp-content/uploads/2024/08/ENTRA-PRICIAPL.jpg'">
+                                    </div>
+                                </div>
+
+                                <!-- Foto 2: Vista Adicional / Mapa -->
+                                <div class="local-slide is-hidden" data-slide="2">
+                                    <div class="item--inner">
+                                        <img src="/assets/images/local-2.png"
+                                            alt="Local e instalaciones del IESP Huanta"
+                                            onerror="this.src='https://iesphuanta.edu.pe/wp-content/uploads/2024/08/Captura-de-pantalla-2024-08-12-102420.png'">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Puntos de Paginación -->
+                            <div class="flex items-center justify-center gap-4 mt-6" role="tablist"
+                                aria-label="Galería de locales">
+                                <button type="button" class="local-dot active" data-target-slide="1"
+                                    aria-label="Ver imagen 1"></button>
+                                <button type="button" class="local-dot" data-target-slide="2"
+                                    aria-label="Ver imagen 2"></button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- BLOQUE INFERIOR: DIVISOR AZUL, NOTA DE CIERRE Y MAPA GOOGLE MAPS -->
+        <section class="pt-4 pb-20 bg-white">
+            <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="w-[60px] h-[2px] bg-[#0F67F6] mx-auto mb-[26px]"></div>
+                <p class="text-[#666666] text-[15px] leading-[1.75] text-justify mb-8">
+                    En el Instituto de Educación Superior Público “Huanta”, nos esforzamos por proporcionar una ubicación
+                    accesible y adecuada para el desarrollo de nuestras actividades educativas y administrativas. Si
+                    necesitas más información sobre alguno de nuestros locales, no dudes en ponerte en contacto con
+                    nosotros.
+                </p>
+
+                <!-- Mapa Oficial de Google Maps -->
+                <div class="w-full overflow-hidden rounded-md border border-slate-200 shadow-sm">
+                    <iframe loading="lazy"
+                        src="https://maps.google.com/maps?q=tecnologico%20huanta&t=m&z=10&output=embed&iwloc=near"
+                        title="Ubicación del Instituto de Educación Superior Público Huanta"
+                        aria-label="Ubicación del Instituto de Educación Superior Público Huanta"
+                        class="w-full h-[320px] sm:h-[380px] border-0 block"
+                        allowfullscreen=""
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER COMPONENT REUTILIZABLE -->
+    <div data-include="/components/footer.html"></div>
+
+    <!-- SCRIPT LOADER -->
+    <script src="../js/app.js"></script>
+
+</body>
+
+</html>
