@@ -8,7 +8,7 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 const CSS_DIR = path.join(ROOT_DIR, 'css');
 const JS_DIR = path.join(ROOT_DIR, 'js');
-const COMPONENTS_DIR = path.join(ROOT_DIR, 'components');
+const FONTS_DIR = path.join(ROOT_DIR, 'fonts');
 const PAGES_DIR = path.join(ROOT_DIR, 'pages');
 const ASSETS_DIR = path.join(ROOT_DIR, 'assets');
 
@@ -41,26 +41,18 @@ async function runBuild() {
         stdio: 'pipe'
     });
 
-    // 3. Unificar todos los archivos CSS en 1 solo archivo (bundle.min.css)
-    console.log('🎨 2/4 Unificando y minificando todos los archivos CSS...');
+    // 3. Unificar CSS activos en 1 solo archivo (bundle.min.css)
+    console.log('🎨 2/4 Unificando y minificando archivos CSS activos...');
+    const activeCssFiles = ['styles.css', 'flaticon.css', 'flaticon2.css'];
     let combinedCSS = '';
 
-    // Primero el CSS base de Tailwind
-    if (fs.existsSync(path.join(CSS_DIR, 'styles.css'))) {
-        combinedCSS += fs.readFileSync(path.join(CSS_DIR, 'styles.css'), 'utf-8') + '\n';
-    }
-
-    // Luego cualquier otro CSS adicional no vacío
-    if (fs.existsSync(CSS_DIR)) {
-        const cssFiles = fs.readdirSync(CSS_DIR);
-        for (const file of cssFiles) {
-            if (file.endsWith('.css') && file !== 'styles.css' && file !== 'bundle.min.css') {
-                const filePath = path.join(CSS_DIR, file);
-                const content = fs.readFileSync(filePath, 'utf-8').trim();
-                if (content.length > 0) {
-                    console.log(`   + Unificando: css/${file}`);
-                    combinedCSS += `/* --- css/${file} --- */\n` + content + '\n';
-                }
+    for (const file of activeCssFiles) {
+        const filePath = path.join(CSS_DIR, file);
+        if (fs.existsSync(filePath)) {
+            const content = fs.readFileSync(filePath, 'utf-8').trim();
+            if (content.length > 0) {
+                console.log(`   + Unificando: css/${file}`);
+                combinedCSS += (file === 'styles.css' ? '' : `/* --- css/${file} --- */\n`) + content + '\n';
             }
         }
     }
@@ -69,29 +61,10 @@ async function runBuild() {
     fs.writeFileSync(distCSSPath, combinedCSS.trim(), 'utf-8');
     const cssSize = fs.statSync(distCSSPath).size;
 
-    // 4. Unificar y minificar todos los archivos JS en 1 solo archivo (bundle.min.js)
-    console.log('⚡ 3/4 Unificando y minificando todos los archivos JavaScript...');
-    let combinedJS = '';
-
-    // Primero el script principal app.js
-    if (fs.existsSync(path.join(JS_DIR, 'app.js'))) {
-        combinedJS += fs.readFileSync(path.join(JS_DIR, 'app.js'), 'utf-8') + '\n;';
-    }
-
-    // Luego cualquier otro JS complementario no vacío
-    if (fs.existsSync(JS_DIR)) {
-        const jsFiles = fs.readdirSync(JS_DIR);
-        for (const file of jsFiles) {
-            if (file.endsWith('.js') && file !== 'app.js' && file !== 'bundle.min.js') {
-                const filePath = path.join(JS_DIR, file);
-                const content = fs.readFileSync(filePath, 'utf-8').trim();
-                if (content.length > 0) {
-                    console.log(`   + Unificando: js/${file}`);
-                    combinedJS += `\n/* --- js/${file} --- */\n` + content + '\n;';
-                }
-            }
-        }
-    }
+    // 4. Minificar el script principal app.js en 1 solo bundle (bundle.min.js)
+    console.log('⚡ 3/4 Minificando JavaScript principal...');
+    const appJsPath = path.join(JS_DIR, 'app.js');
+    const combinedJS = fs.existsSync(appJsPath) ? fs.readFileSync(appJsPath, 'utf-8') : '';
 
     const minifiedJS = await terser.minify(combinedJS, {
         compress: {
@@ -144,6 +117,7 @@ async function runBuild() {
     indexHtml = inlineComponents(indexHtml);
 
     // Reemplazar enlaces a estilos y scripts por los bundles unificados
+    indexHtml = indexHtml.replace(/<link\s+[^>]*href=["'](?:\.\/|\/)?css\/flaticon2?\.css["'][^>]*>\s*/gi, '');
     indexHtml = indexHtml.replace(/href=["'](\.\/|\/)?css\/styles\.css["']/g, 'href="./css/bundle.min.css"');
     indexHtml = indexHtml.replace(/src=["'](\.\/|\/)?js\/app\.js["']/g, 'src="./js/bundle.min.js"');
 
@@ -161,10 +135,9 @@ async function runBuild() {
                 let pageHtml = fs.readFileSync(pagePath, 'utf-8');
                 if (pageHtml.trim().length > 0) {
                     pageHtml = inlineComponents(pageHtml);
+                    pageHtml = pageHtml.replace(/<link\s+[^>]*href=["'](?:\.\.\/|\/)?css\/flaticon2?\.css["'][^>]*>\s*/gi, '');
                     pageHtml = pageHtml.replace(/href=["'](\.\.\/|\/)?css\/styles\.css["']/g, 'href="../css/bundle.min.css"');
                     pageHtml = pageHtml.replace(/src=["'](\.\.\/|\/)?js\/app\.js["']/g, 'src="../js/bundle.min.js"');
-                    // Remover scripts modulares redundantes ya empaquetados en bundle.min.js
-                    pageHtml = pageHtml.replace(/<script\s+src=["'][^"']*js\/(noticias|carreras|admision|contacto|galeria|navbar)\.js["']>\s*<\/script>/gi, '');
                     const minifiedPage = await htmlMinifier.minify(pageHtml, htmlMinifyOptions);
                     fs.writeFileSync(path.join(DIST_DIR, 'pages', page), minifiedPage, 'utf-8');
                     console.log(`   + Página procesada y minificada: pages/${page}`);
@@ -173,32 +146,22 @@ async function runBuild() {
         }
     }
 
-    // 6. Copiar assets y módulos individuales como fallback de seguridad
+    // 6. Copiar recursos estáticos requeridos por dist (assets + fuentes Flaticon)
     if (fs.existsSync(ASSETS_DIR)) {
         fs.cpSync(ASSETS_DIR, path.join(DIST_DIR, 'assets'), { recursive: true });
     }
-    if (fs.existsSync(JS_DIR)) {
-        for (const file of fs.readdirSync(JS_DIR)) {
-            if (file.endsWith('.js') && file !== 'bundle.min.js') {
-                fs.copyFileSync(path.join(JS_DIR, file), path.join(DIST_DIR, 'js', file));
-            }
-        }
-    }
-    if (fs.existsSync(CSS_DIR)) {
-        for (const file of fs.readdirSync(CSS_DIR)) {
-            if (file.endsWith('.css') && file !== 'bundle.min.css') {
-                fs.copyFileSync(path.join(CSS_DIR, file), path.join(DIST_DIR, 'css', file));
-            }
-        }
+    if (fs.existsSync(FONTS_DIR)) {
+        fs.cpSync(FONTS_DIR, path.join(DIST_DIR, 'fonts'), { recursive: true });
+        console.log('   + Fuentes copiadas: dist/fonts/');
     }
 
     const duration = ((Date.now() - startTime) / 1000).toFixed(2);
 
     console.log('\n✨ [BUILD EXITOSO] Todo el proyecto fue unificado y minificado en ' + duration + 's:\n');
-    console.log(`   📁 dist/css/bundle.min.css -> ${formatBytes(cssSize)} (Todos los CSS unificados y minificados)`);
-    console.log(`   📁 dist/js/bundle.min.js   -> ${formatBytes(jsSize)} (Todos los JS unificados y minificados)`);
+    console.log(`   📁 dist/css/bundle.min.css -> ${formatBytes(cssSize)} (Tailwind + Flaticon minificados)`);
+    console.log(`   📁 dist/js/bundle.min.js   -> ${formatBytes(jsSize)} (JS principal minificado)`);
     console.log(`   📁 dist/index.html         -> ${formatBytes(htmlSize)} (HTML unificado con todos sus componentes inyectados y minificado)`);
-    console.log(`   📁 dist/assets/            -> Recursos estáticos copiados`);
+    console.log(`   📁 dist/assets/ y dist/fonts/ -> Recursos estáticos copiados`);
     console.log('\n💡 Puedes servir la versión de producción ejecutando: npm run serve:dist\n');
 }
 

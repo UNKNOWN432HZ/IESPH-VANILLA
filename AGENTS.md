@@ -203,7 +203,7 @@ IESPH-VANILLA/
 ├── assets/                  # Logotipos e imágenes oficiales descargadas localmente
 │   ├── logo.png
 │   └── images/              # Fondos (h2-bg-*, h3-bg-*, pagetitle-bg), overlays, fotos
-├── components/              # Fragmentos HTML modulares (Navbar, Hero, Nosotros, etc.)
+├── components/              # Fragmentos HTML modulares activos (Navbar, Hero, Nosotros, etc.)
 │   ├── navbar.html
 │   ├── hero.html
 │   ├── nosotros.html
@@ -213,17 +213,14 @@ IESPH-VANILLA/
 │   ├── servicios-internos.html
 │   ├── galeria.html
 │   ├── testimonios.html
-│   ├── footer.html
-│   └── (carreras.html, noticias.html, contacto.html, eventos.html — disponibles)
+│   └── footer.html
 ├── css/
 │   ├── flaticon.css         # Iconos Flaticon ITFirm
 │   ├── flaticon2.css        # Iconos Flaticon adicionales
 │   └── styles.css           # Salida compilada y minificada de Tailwind CSS v4
 ├── fonts/                   # Fuentes web de Flaticon (.woff2, .woff, .ttf)
 ├── js/
-│   ├── app.js               # Cargador modular, sticky header, sliders, modal, contadores, cursor
-│   ├── navbar.js
-│   └── carreras.js
+│   └── app.js               # Cargador modular, sticky header, sliders, modal, contadores, cursor
 ├── pages/                   # Páginas internas independientes
 │   ├── nosotros.html        # Presentación (completada)
 │   ├── vision-mision-valores.html (completada)
@@ -244,15 +241,22 @@ IESPH-VANILLA/
 │   ├── inversiones-y-recursos-economicos.html (completada)
 │   ├── libro-de-reclamaciones.html (completada)
 │   ├── licenciamiento.html (completada)
-│   ├── tramites.html (completada — Tupa)
-│   └── (carreras, contacto, eventos, galeria, noticias, servicios, transparencia)
+│   ├── tramites.html        (completada — Tupa)
+│   ├── contacto.html        (completada)
+│   ├── biblioteca.html      (completada)
+│   ├── servicios-complementarios.html (completada)
+│   ├── bolsa-laboral.html   (completada)
+│   ├── links-institucionales.html (completada)
+│   ├── noticias.html        (completada)
+│   └── (pendientes por alinear: carreras, servicios, transparencia, eventos, galeria)
 ├── scripts/
-│   └── build.js             # Compilador e inyector de componentes para /dist
+│   ├── build.js             # Compilador, inyector de componentes y minificador para /dist
+│   ├── server.js            # Servidor HTTP local para desarrollo y /dist
+│   └── validate.js          # Validación automática de enlaces, includes, assets y dist/
 ├── src/
 │   └── input.css            # Directivas Tailwind v4 + clases oficiales ITFirm
 ├── index.html               # Landing page principal
-├── server.js                # Servidor local Node.js para desarrollo
-└── package.json             # Scripts y Tailwind CLI v4
+└── package.json             # Scripts (start, serve:dist, dev, build, build:css, test)
 ```
 
 ---

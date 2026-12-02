@@ -1,4 +1,4 @@
-# 🏛️ IESP Huanta - Portal Web Institucional
+# 🏛️ IESPH - Portal Web Institucional
 
 > Plataforma web oficial, moderna, interactiva y modular del **Instituto de Educación Superior Público “Huanta” (IESPH)** (Ayacucho, Perú). Desarrollada con estándares web modernos, arquitectura modular ligera en Vanilla JavaScript y diseño con Tailwind CSS v4.
 
@@ -58,43 +58,37 @@ Este proyecto reconstruye y moderniza la presencia digital del instituto, optimi
 
 ```text
 IESPH-VANILLA/
-├── assets/                  # Recursos estáticos (logos, imágenes, PDFs)
-│   └── logo.png             # Logo oficial del IESP Huanta
-├── components/              # Módulos y secciones HTML reutilizables
-│   ├── navbar.html          # Barra de navegación principal y superior
-│   ├── hero.html            # Banner principal interactivo
-│   ├── nosotros.html        # Presentación institucional
+├── assets/                  # Logotipos e imágenes oficiales locales
+│   ├── logo.png             # Logo oficial del IESPH
+│   └── images/              # Fondos, fotos institucionales, programas y noticias
+├── components/              # 10 módulos HTML reutilizables activos
+│   ├── navbar.html          # Barra superior y cabecera principal sticky
+│   ├── hero.html            # Slider principal + 5 tarjetas + enlaces MINEDU
+│   ├── nosotros.html        # Reseña institucional y banner 39 años
+│   ├── estadisticas.html    # Video CTA y 4 contadores animados
+│   ├── servicios.html       # 4 servicios destacados
 │   ├── mision-vision.html   # Misión, visión y valores (pestañas)
-│   ├── estadisticas.html    # Cifras clave y contadores animados
-│   ├── servicios.html       # Servicios estudiantiles y bienestar
-│   ├── carreras.html        # Tarjetas de programas de estudios
-│   ├── galeria.html         # Galería de imágenes y lightbox
-│   ├── testimonios.html     # Reseñas de estudiantes y egresados
-│   ├── noticias.html        # Noticias y novedades institucionales
-│   ├── eventos.html         # Cronograma de eventos y capacitaciones
-│   ├── contacto.html        # Formulario de contacto y mapa
-│   └── footer.html          # Pie de página institucional y créditos
+│   ├── servicios-internos.html # Laboratorios, biblioteca y red telemática
+│   ├── galeria.html         # Galería de acontecimientos y lightbox
+│   ├── testimonios.html     # Carrusel de testimonios
+│   └── footer.html          # Pie de página institucional y botón scroll-top
 ├── css/                     # Hojas de estilo
-│   └── styles.css           # CSS final compilado por Tailwind CSS
+│   ├── flaticon.css         # Iconografía local Flaticon ITFirm
+│   ├── flaticon2.css        # Iconografía local Flaticon adicional
+│   └── styles.css           # CSS compilado y minificado por Tailwind CSS v4
+├── fonts/                   # Fuentes web Flaticon (.woff2, .woff, .ttf)
 ├── js/                      # Lógica JavaScript
-│   └── app.js               # Cargador modular, sliders, modales y lógica general
+│   └── app.js               # Cargador modular, sticky header, sliders, modales y contadores
 ├── pages/                   # Páginas secundarias independientes
-│   ├── admision.html        # Proceso de admisión, vacantes y requisitos
-│   ├── carreras.html        # Catálogo detallado de programas formativos
-│   ├── nosotros.html        # Historia, plana directiva y organigrama
-│   ├── servicios.html       # Biblioteca virtual, bolsa laboral, bolsa de empleo
-│   ├── matricula.html       # Guía y cronograma de matrícula
-│   ├── tramites.html        # Mesa de partes virtual y certificados
-│   ├── transparencia.html   # Documentos de gestión y licenciamiento
-│   ├── galeria.html         # Galería multimedia completa
-│   ├── noticias.html        # Archivo completo de noticias
-│   ├── eventos.html         # Calendario institucional
-│   └── contacto.html        # Canales de atención presencial y virtual
+├── scripts/
+│   ├── build.js             # Compilador para /dist (inyecta includes, CSS/JS y fonts/)
+│   ├── server.js            # Servidor local HTTP nativo en Node.js
+│   └── validate.js          # Validación automática de includes, enlaces, assets y dist/
 ├── src/
-│   └── input.css            # Entrada principal de Tailwind con tokens de marca
+│   └── input.css            # Entrada principal de Tailwind v4 y clases oficiales
 ├── index.html               # Página de inicio (Landing Page principal)
-├── package.json             # Scripts de compilación y dependencias
-├── server.js                # Servidor local HTTP nativo en Node.js
+├── AGENTS.md                # Contexto técnico, paleta oficial y guía de réplica
+├── package.json             # Scripts de compilación, validación y dependencias
 └── README.md                # Documentación del proyecto
 ```
 
@@ -152,10 +146,12 @@ En el archivo `package.json` dispones de los siguientes comandos:
 
 | Comando | Acción |
 | :--- | :--- |
-| `npm start` | Inicia el servidor local de desarrollo en [http://localhost:3000](http://localhost:3000). |
+| `npm start` | Inicia el servidor local (`scripts/server.js`) en [http://localhost:3000](http://localhost:3000). |
 | `npm run dev` | Compila Tailwind CSS hacia `css/styles.css` observando cambios en tiempo real (`--watch`). |
-| `npm run build` | **Compilación completa para producción:** unifica y minifica todos los CSS en `dist/css/bundle.min.css`, todos los JS en `dist/js/bundle.min.js`, e hiper-minifica el HTML ensamblado en `dist/index.html`. |
-| `npm run serve:dist` | Levanta el servidor local sirviendo directamente la versión optimizada de `dist/` en el puerto 8080. |
+| `npm run build:css` | Compila y minifica únicamente `src/input.css` hacia `css/styles.css`. |
+| `npm run build` | **Compilación para producción (`scripts/build.js`):** inyecta componentes estáticamente, genera `dist/css/bundle.min.css`, `dist/js/bundle.min.js`, copia `assets/` y `fonts/`, y minifica los HTML. |
+| `npm run serve:dist` | Levanta el servidor local sirviendo `dist/` en el puerto 8080. |
+| `npm test` | Ejecuta `scripts/validate.js` para verificar `data-include`, enlaces, assets y fuentes. |
 
 ---
 

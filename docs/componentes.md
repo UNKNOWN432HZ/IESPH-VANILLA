@@ -1,37 +1,36 @@
 # Arquitectura de Componentes, Auditoría y Registro de Depuración
-**Portal Institucional IESP Huanta**
+**Portal Institucional IESPH**
 
 ---
 
 ## 1. Resumen Ejecutivo de la Arquitectura
 
-El portal web del **IESP Huanta** utiliza una arquitectura modular basada en **Vanilla HTML5, Tailwind CSS y JavaScript Moderno**, diseñada para ofrecer la máxima velocidad de carga, mantenibilidad y fidelidad visual con el portal oficial.
+El portal web del **Instituto de Educación Superior Público “Huanta” (IESPH)** utiliza una arquitectura modular basada en **Vanilla HTML5, Tailwind CSS v4 y JavaScript Moderno**, diseñada para ofrecer la máxima velocidad de carga, mantenibilidad y fidelidad visual con el portal oficial.
 
 El sistema opera bajo un modelo híbrido:
-1. **Entorno de Desarrollo (`dev` / Live Server / Node `server.js`)**:
+1. **Entorno de Desarrollo (`npm start` / `scripts/server.js`)**:
    Los componentes se declaran de manera modular mediante etiquetas `<div data-include="components/nombre.html"></div>` y se resuelven asíncronamente con el cargador modular de `js/app.js`.
-2. **Entorno de Producción (`build` / `dist/`)**:
-   El compilador automatizado (`scripts/build.js`) analiza las páginas, **inyecta en línea todos los componentes HTML estáticamente**, unifica todos los estilos en `dist/css/bundle.min.css` (74.9 KB) y todos los scripts en `dist/js/bundle.min.js` (9.8 KB), e hiper-minifica el código final. Esto elimina tiempos de espera por peticiones de red adicionales y garantiza una carga instantánea con First Contentful Paint (FCP) de nivel profesional.
+2. **Entorno de Producción (`npm run build` / `dist/`)**:
+   El compilador automatizado (`scripts/build.js`) analiza las páginas, **inyecta en línea todos los componentes HTML estáticamente**, unifica los CSS activos en `dist/css/bundle.min.css` (~114 KB), minifica `js/app.js` en `dist/js/bundle.min.js` (~12.7 KB), copia `assets/` y `fonts/`, e hiper-minifica el código final. Esto elimina peticiones adicionales y garantiza una carga instantánea.
 
 ---
 
 ## 2. Catálogo de Componentes Activos (`components/`)
 
-Los siguientes 11 componentes componen el núcleo modular de la aplicación:
+Los siguientes 10 componentes componen el núcleo modular de la aplicación:
 
 | Componente | Ruta | Responsabilidad y Contenido |
 | :--- | :--- | :--- |
-| **Navbar** | `components/navbar.html` | Barra superior de contactos, cabecera institucional *sticky*, mega menú desplegable desktop de 6 niveles, menú *drawer* móvil y logo oficial con enlace seguro a `/index.html`. |
-| **Hero Slider** | `components/hero.html` | Carrusel principal estilo ITFirm con 2 diapositivas institucionales, navegación por flechas, puntos interactivos y 5 cajas flotantes destacadas de carreras. |
-| **Nosotros** | `components/nosotros.html` | Reseña institucional del IES Huanta, insignia flotante animada de "39 Años Licenciado", y disparador del modal de video oficial. |
-| **Estadísticas** | `components/estadisticas.html` | Franja de impacto con 4 indicadores numéricos animados por JavaScript (`counter-val`). |
-| **Servicios** | `components/servicios.html` | Exposición de laboratorios especializados, biblioteca física/virtual (+500 libros) y red telemática con enlaces a subpáginas. |
-| **Misión y Visión** | `components/mision-vision.html` | Pestañas interactivas sincronizadas con `window.switchTab` para Misión, Visión y Valores Institucionales. |
-| **Carreras** | `components/carreras.html` | Catálogo de los 5 programas de estudios licenciados con identificadores estandarizados (`carrera-web`, `carrera-enfermeria`, `carrera-meca`, `carrera-alimentos`, `carrera-agro`). |
-| **Galería** | `components/galeria.html` | Cuadrícula fotográfica de alta resolución del campus central, con visor *Lightbox* interactivo y soporte para tecla `Escape`. |
-| **Testimonios** | `components/testimonios.html` | Opiniones y experiencias de éxito de egresados y alumnos de las diversas carreras técnicas. |
-| **Noticias** | `components/noticias.html` | Tarjetas de comunicados oficiales y notas de prensa con fechas, autores y enlaces a convocatorias. |
-| **Footer** | `components/footer.html` | Pie de página corporativo con enlaces institucionales, redes sociales, derechos reservados y botón flotante de subida (*scroll-to-top*). |
+| **Navbar** | `components/navbar.html` | Barra superior de contactos, cabecera institucional fija en scroll, menús desplegables desktop, menú *drawer* móvil y logo oficial hacia `/index.html`. |
+| **Hero Slider** | `components/hero.html` | Carrusel principal estilo ITFirm con 2 diapositivas institucionales, 5 cajas destacadas de carreras y enlaces oficiales del MINEDU. |
+| **Nosotros** | `components/nosotros.html` | Reseña institucional del IESPH, insignia circular animada de "39 Años" y acceso institucional. |
+| **Estadísticas** | `components/estadisticas.html` | Video CTA con modal accesible y franja de 4 contadores numéricos animados (`counter-val`). |
+| **Servicios** | `components/servicios.html` | 4 tarjetas de servicios destacados con expansión animada y onda SVG. |
+| **Misión y Visión** | `components/mision-vision.html` | Pestañas interactivas (`window.switchTab`) para Misión, Visión y Valores Institucionales (reutilizada también en `pages/vision-mision-valores.html`). |
+| **Servicios Internos** | `components/servicios-internos.html` | Bloque de Académicos Internos: Laboratorios, Biblioteca y Red Telemática. |
+| **Galería** | `components/galeria.html` | Cuadrícula fotográfica de acontecimientos con visor *Lightbox* interactivo (`Escape`) y cursor `DRAG`. |
+| **Testimonios** | `components/testimonios.html` | Carrusel de experiencias de estudiantes y egresados con paginación y arrastre `DRAG`. |
+| **Footer** | `components/footer.html` | Pie de página institucional de 4 columnas, año dinámico (`#current-year`) y botón flotante `#scroll-to-top`. |
 
 ---
 
@@ -70,9 +69,9 @@ Durante la fase de auditoría y depuración, se identificaron y eliminaron vario
          # Más información </a>
      </div>
      ```
-   * Fue descartado porque `components/carreras.html` ya implementaba de forma nativa las 5 tarjetas completas con Tailwind CSS, iconos Font Awesome, etiquetas de turno y créditos académicos.
+   * Fue descartado porque las páginas de programas (`pages/carreras.html` y las 5 fichas individuales) asumieron la presentación directa de los programas de estudios.
 3. **`card-noticia.html`, `card-evento.html` y `formulario-contacto.html`**:
-   * Archivos de 0 bytes que generaban ruido en el árbol de trabajo. Sus funcionalidades ya residen en sus respectivos módulos de sección (`components/noticias.html`, `components/eventos.html` y `components/contacto.html`).
+   * Archivos de 0 bytes eliminados junto con los fragmentos heredados (`components/carreras.html`, `components/noticias.html`, `components/eventos.html`, `components/contacto.html`) y CSS/JS sueltos al consolidar cada vista en su página independiente bajo `pages/` y `js/app.js`.
 4. **`estadisticas copy.html`**:
    * Archivo duplicado producto de un guardado manual de respaldo, sin clases modernas ni compatibilidad con el sistema de contadores animados.
 
