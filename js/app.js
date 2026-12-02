@@ -509,6 +509,7 @@ function initCareerTabsAndToggles() {
 // ==========================================
 function initCustomCursor() {
     if (window.matchMedia('(pointer: coarse)').matches) return;
+    if (!document.querySelector('[data-cursor-label]')) return;
 
     let cursor = document.querySelector('.ct-js-cursor');
     if (!cursor) {
@@ -528,6 +529,7 @@ function initCustomCursor() {
     let targetY = -100;
     let currentX = -100;
     let currentY = -100;
+    let rafId = null;
     let enabled = window.innerWidth >= 992;
 
     function syncBreakpoint() {
@@ -562,11 +564,18 @@ function initCustomCursor() {
         if (labelEl) labelEl.textContent = '';
     }
 
+    function scheduleRender() {
+        if (!rafId && enabled) {
+            rafId = requestAnimationFrame(render);
+        }
+    }
+
     document.addEventListener('mousemove', (e) => {
         targetX = e.clientX;
         targetY = e.clientY;
         cursor.classList.remove('is-hidden');
-    });
+        scheduleRender();
+    }, { passive: true });
 
     document.addEventListener('mouseover', (e) => {
         updateStateFromTarget(e.target);
@@ -586,15 +595,73 @@ function initCustomCursor() {
         currentX += (targetX - currentX) * 0.25;
         currentY += (targetY - currentY) * 0.25;
         cursor.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
-        requestAnimationFrame(render);
-    }
 
-    requestAnimationFrame(render);
+        if (Math.abs(targetX - currentX) > 0.2 || Math.abs(targetY - currentY) > 0.2) {
+            rafId = requestAnimationFrame(render);
+        } else {
+            rafId = null;
+        }
+    }
 }
 
 // ==========================================
-// 8. INTERACCIONES GENERALES (NAVBAR, SCROLL, ENLACES)
+// 8. FILTRADO DE PROGRAMAS (PÁGINA CARRERAS)
 // ==========================================
+window.filterPrograms = function (category, triggerEl) {
+    const cards = document.querySelectorAll('.program-card');
+    const buttons = document.querySelectorAll('.filter-btn');
+    if (!cards.length) return;
+
+    buttons.forEach(btn => {
+        btn.classList.remove('bg-purple-600', 'text-white', 'shadow-brand', 'active');
+        btn.classList.add('bg-slate-100', 'text-slate-700');
+    });
+
+    const activeBtn = triggerEl || (typeof window.event !== 'undefined' && window.event && window.event.currentTarget)
+        || Array.from(buttons).find(btn => (btn.getAttribute('onclick') || '').includes(`'${category}'`));
+    if (activeBtn) {
+        activeBtn.classList.remove('bg-slate-100', 'text-slate-700');
+        activeBtn.classList.add('bg-purple-600', 'text-white', 'shadow-brand', 'active');
+    }
+
+    cards.forEach(card => {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+            card.style.display = 'block';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+};
+
+// ==========================================
+// 9. INTERACCIONES GENERALES (NAVBAR, SCROLL, ENLACES)
+// ==========================================
+function markActiveNavLink() {
+    const currentPath = window.location.pathname.replace(/\/+$/, '') || '/index.html';
+    const navItems = document.querySelectorAll('#main-header nav li.group');
+
+    navItems.forEach(li => {
+        const links = li.querySelectorAll('a[href]');
+        const isMatch = Array.from(links).some(a => {
+            const href = (a.getAttribute('href') || '').split('#')[0].split('?')[0];
+            if (!href || href === '#') return false;
+            return currentPath === href || currentPath + '.html' === href;
+        });
+
+        if (isMatch) {
+            const bar = li.querySelector('.header-hover-bar');
+            const topTrigger = li.querySelector('.header-nav-link');
+            if (bar) {
+                bar.classList.remove('w-0');
+                bar.classList.add('w-full');
+            }
+            if (topTrigger) {
+                topTrigger.classList.add('text-[#1475F7]');
+            }
+        }
+    });
+}
+
 function normalizeNavigationLinks() {
     const isSubfolder = window.location.pathname.includes('/pages/');
 
@@ -619,6 +686,7 @@ function normalizeNavigationLinks() {
 
 function initInteractions() {
     normalizeNavigationLinks();
+    markActiveNavLink();
 
     // Año dinámico en footer
     const yearEl = document.getElementById('current-year');
@@ -626,12 +694,27 @@ function initInteractions() {
         yearEl.textContent = String(new Date().getFullYear());
     }
 
-    // Menú Móvil
+    // Menú Móvil (hamburguesa + submenús acordeón .mobile-dropdown-btn)
     document.addEventListener('click', (e) => {
         const toggleBtn = e.target.closest('#mobile-menu-btn');
         if (toggleBtn) {
             const menu = document.getElementById('mobile-menu');
             if (menu) menu.classList.toggle('hidden');
+            return;
+        }
+
+        const dropdownBtn = e.target.closest('.mobile-dropdown-btn');
+        if (dropdownBtn) {
+            const submenu = dropdownBtn.nextElementSibling;
+            const icon = dropdownBtn.querySelector('i');
+            if (submenu) {
+                const isHidden = submenu.classList.toggle('hidden');
+                dropdownBtn.setAttribute('aria-expanded', String(!isHidden));
+            }
+            if (icon) {
+                icon.classList.toggle('rotate-180');
+            }
+            return;
         }
 
         const mobileLink = e.target.closest('#mobile-menu a');

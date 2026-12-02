@@ -812,30 +812,6 @@
 
     <!-- SCRIPT LOADER & FILTRADO DE CARRERAS -->
     <script src="../js/app.js"></script>
-    <script>
-        function filterPrograms(category) {
-            const cards = document.querySelectorAll('.program-card');
-            const buttons = document.querySelectorAll('.filter-btn');
-
-            buttons.forEach(btn => {
-                btn.classList.remove('bg-purple-600', 'text-white', 'shadow-brand', 'active');
-                btn.classList.add('bg-slate-100', 'text-slate-700');
-            });
-
-            if (event && event.currentTarget) {
-                event.currentTarget.classList.remove('bg-slate-100', 'text-slate-700');
-                event.currentTarget.classList.add('bg-purple-600', 'text-white', 'shadow-brand', 'active');
-            }
-
-            cards.forEach(card => {
-                if (category === 'all' || card.getAttribute('data-category') === category) {
-                    card.style.display = 'block';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        }
-    </script>
 
 </body>
 

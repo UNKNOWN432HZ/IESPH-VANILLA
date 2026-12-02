@@ -16,18 +16,12 @@
 
 /* Tipografía base conforme al tema institucional */
 body {
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Nunito', sans-serif;
   color: var(--text-body);
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-.font-heading {
-  font-family: 'Nunito', sans-serif;
+:where(h1, h2, h3, h4, h5, h6, .font-heading) {
+  font-family: 'Poppins', sans-serif;
   font-weight: 700;
   color: var(--text-title);
 }
@@ -112,28 +106,5 @@ h6,
 
 .btn-video-pulse {
   animation: pulse-wave 2s infinite;
-}
-
-/* Estilo para items de menú con línea activa inferior */
-.nav-link-item {
-  position: relative;
-  transition: color 0.25s ease;
-}
-
-.nav-link-item::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 50%;
-  width: 0;
-  height: 2px;
-  background: linear-gradient(90deg, #7114ef, #1475f7);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  transform: translateX(-50%);
-  border-radius: 9999px;
-}
-
-.nav-link-item:hover::after {
-  width: 80%;
 }
 
