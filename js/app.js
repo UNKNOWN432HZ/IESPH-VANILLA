@@ -25,7 +25,9 @@ async function loadComponent(element) {
         if (!response.ok) {
             throw new Error(`HTTP ${response.status} al cargar ${file}`);
         }
-        const html = await response.text();
+        const rawHtml = await response.text();
+        // Evita que el script inyectado por VS Code Live Server rompa fragmentos HTML
+        const html = rawHtml.replace(/<!--\s*Code injected by live-server\s*-->[\s\S]*?<\/script>/gi, '');
         element.innerHTML = html;
     } catch (error) {
         console.error(`[ComponentLoader] Error cargando ${file}:`, error);
@@ -466,6 +468,43 @@ function initAccordions() {
 }
 
 // ==========================================
+// 7D. PESTAÑAS Y ACORDEÓN DE CARRERAS
+// ==========================================
+function initCareerTabsAndToggles() {
+    document.querySelectorAll('[data-career-tabs]').forEach((container) => {
+        const buttons = Array.from(container.querySelectorAll('.career-tab-btn'));
+        const panes = Array.from(container.querySelectorAll('.career-tab-pane'));
+
+        buttons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const targetId = btn.getAttribute('data-tab-target');
+                buttons.forEach((b) => {
+                    b.classList.remove('active');
+                    b.setAttribute('aria-selected', 'false');
+                });
+                panes.forEach((p) => p.classList.remove('active'));
+
+                btn.classList.add('active');
+                btn.setAttribute('aria-selected', 'true');
+                const targetPane = container.querySelector('#' + targetId);
+                if (targetPane) targetPane.classList.add('active');
+            });
+        });
+    });
+
+    document.querySelectorAll('.career-toggle').forEach((toggleList) => {
+        toggleList.querySelectorAll('.career-toggle-item').forEach((item) => {
+            const btn = item.querySelector('.career-toggle-title');
+            if (!btn) return;
+            btn.addEventListener('click', () => {
+                const isActive = item.classList.toggle('active');
+                btn.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+            });
+        });
+    });
+}
+
+// ==========================================
 // 7B. CURSOR SEGUIDOR OFICIAL (.ct-cursor)
 // ==========================================
 function initCustomCursor() {
@@ -689,6 +728,7 @@ async function loadAllComponents() {
     initTestimonialsCarousel();
     initLocalCarousel();
     initAccordions();
+    initCareerTabsAndToggles();
     initCustomCursor();
 }
 

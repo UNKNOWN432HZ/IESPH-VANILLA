@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diseño y Programación Web | Instituto de Educación Superior Público “Huanta” (IESPH)</title>
+    <meta name="description"
+        content="Programa de Estudios de Diseño y Programación Web del Instituto de Educación Superior Público “Huanta” (IESPH): módulos profesionales, perfil, competencias, plan de estudios y testimonios.">
+    <link rel="icon" type="image/png" href="/assets/logo.png">
+
+    <!-- Google Fonts: Fira Sans, Roboto, Nunito, Poppins & Saira -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700;800&family=Nunito:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,400&family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&family=Saira:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Flaticon ITFirm Icons -->
+    <link rel="stylesheet" href="../css/flaticon.css">
+    <link rel="stylesheet" href="../css/flaticon2.css">
+
+    <!-- Tailwind CSS Compilado -->
+    <link rel="stylesheet" href="../css/styles.css">
+
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        .font-heading {
+            font-family: 'Nunito', sans-serif;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-white text-slate-800 antialiased min-h-screen flex flex-col justify-between selection:bg-purple-600 selection:text-white">
+
+    <!-- NAVBAR COMPONENT REUTILIZABLE -->
+    <div data-include="/components/navbar.html"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="w-full grow">
+
+        <!-- PAGE TITLE BANNER OFICIAL (#ct-pagetitle) -->
+        <div id="ct-pagetitle" class="ct-pagetitle"
+            style="background-image: url('/assets/images/pagetitle-carreras.png');">
+            <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+                <h1 class="ct-page-title font-heading" style="color: #ffffff !important;">Diseño y Programación Web</h1>
+                <ul class="ct-breadcrumb">
+                    <li><a href="/index.html">Home</a></li>
+                    <li><a href="/pages/carreras.html">Programas de estudios</a></li>
+                    <li><span>Diseño y Programación Web</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 1. PRESENTACIÓN DEL PROGRAMA DE ESTUDIOS -->
+        <section class="bg-white pt-16 lg:pt-[110px] pb-12 lg:pb-[85px]">
+            <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+                    <!-- Columna Izquierda: Banner Dual (.ct-banner4) -->
+                    <div class="lg:col-span-6">
+                        <div class="ct-banner ct-banner4">
+                            <div class="ct-banner-inner">
+                                <div class="ct-banner-image">
+                                    <img src="/assets/images/dpw-main.png"
+                                        alt="Desarrollo y Diseño de Sistemas Web" />
+                                </div>
+                                <div class="ct-banner-image-sm">
+                                    <img src="/assets/images/dpw-sub.jpg"
+                                        alt="Diseño Web Responsivo" />
+                                </div>
+                                <h5 class="item--title">IESPH “HUANTA”</h5>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Columna Derecha: Descripción, Titulación, Duración y Modalidad -->
+                    <div class="lg:col-span-6 space-y-5">
+                        <div>
+                            <span class="block text-[17px] font-bold text-[#0859D7] mb-1.5">
+                                Programa de estudios
+                            </span>
+                            <h2 class="text-[30px] sm:text-[36px] lg:text-[45px] font-extrabold text-[#232323] leading-[1.22]">
+                                Diseño y Programación Web
+                            </h2>
+                        </div>
+
+                        <p class="text-[#777777] text-[17px] leading-[1.58] text-justify">
+                            El Programa de Estudios de Diseño y Programación Web en el Instituto de Educación Superior
+                            Público “Huanta” (IESPH) está orientado a formar profesionales con competencias sólidas en
+                            el desarrollo y diseño de sitios web. Este programa combina creatividad y tecnología,
+                            permitiendo a los estudiantes aprender desde los fundamentos del diseño gráfico hasta las
+                            técnicas avanzadas de programación web. A lo largo de su formación, los estudiantes
+                            adquirirán habilidades en HTML, CSS, JavaScript y otros lenguajes de programación, así como
+                            en el uso de herramientas de diseño y frameworks modernos. Nuestro enfoque práctico incluye
+                            proyectos reales y prácticas en empresas, preparando a los egresados para enfrentar los
+                            desafíos del mundo digital y destacarse en el competitivo mercado laboral.
+                        </p>
+
+                        <div class="pt-1">
+                            <h3 class="text-[22px] font-bold text-[#232323] leading-[1.22] mb-2">
+                                Titulación:
+                            </h3>
+                            <p class="text-[#777777] text-[17px] leading-[1.58]">
+                                Profesional Técnico en Diseño y programación web
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-3">
+                            <div class="ct-fancy-box ct-fancy-box-layout1 style1">
+                                <div class="item--inner">
+                                    <div class="item--icon">
+                                        <i aria-hidden="true" class="flaticon flaticon-profit"></i>
+                                    </div>
+                                    <div class="item--meta">
+                                        <h4 class="item--title">Duración:</h4>
+                                        <div class="item--description">6 semestres (3 años)</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="ct-fancy-box ct-fancy-box-layout1 style1">
+                                <div class="item--inner">
+                                    <div class="item--icon">
+                                        <i aria-hidden="true" class="flaticon flaticon-feedback"></i>
+                                    </div>
+                                    <div class="item--meta">
+                                        <h4 class="item--title">Modalidad:</h4>
+                                        <div class="item--description">Presencial.</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. PÁRRAFO COMPLEMENTARIO Y TÍTULO MÓDULOS PROFESIONALES -->
+        <section class="bg-white pb-6">
+            <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                <p class="text-[#888888] text-[16px] lg:text-[17px] leading-[29px] text-justify">
+                    En el Instituto de Educación Superior Público “Huanta” (IESPH), el Programa de Estudios de Diseño y
+                    Programación Web se dedica a capacitar a los estudiantes para convertirse en expertos en la creación
+                    de experiencias digitales innovadoras. Durante los 3 años de formación, los estudiantes aprenden a
+                    diseñar interfaces atractivas y funcionales, y a desarrollar aplicaciones web interactivas y
+                    responsivas. El plan de estudios abarca desde el diseño visual y la experiencia del usuario (UX/UI)
+                    hasta la programación avanzada y la gestión de proyectos web. Además, se enfatiza el aprendizaje
+                    práctico a través de talleres y colaboraciones con empresas del sector. Los egresados estarán listos
+                    para trabajar como diseñadores y desarrolladores web en agencias de publicidad, empresas tecnológicas
+                    o como freelancers, aportando valor y creatividad a cada proyecto.
+                </p>
+
+                <h2 class="text-[30px] sm:text-[36px] lg:text-[45px] font-extrabold text-[#232323] leading-[1.22] text-center pt-4">
+                    Módulos Profesionales
+                </h2>
+            </div>
+        </section>
+
+        <!-- 3. MÓDULOS PROFESIONALES (.ct-process-grid2) -->
+        <section class="bg-[#F8FAFC] py-12 lg:py-16">
+            <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="ct-process-grid2">
+                    <div class="ct-item--divider"></div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+
+                        <!-- Módulo 1 -->
+                        <div class="grid-item">
+                            <div class="item--inner">
+                                <div class="item--icon">
+                                    <i aria-hidden="true" class="flaticon flaticon2-virtual-tour"></i>
+                                    <div class="item--number">1</div>
+                                </div>
+                                <h4 class="item--title">
+                                    Módulo 1: ANÁLISIS Y DISEÑO DE SISTEMAS WEB
+                                </h4>
+                                <div class="item--description">
+                                    Desarrollar la construcción de programas de los sistemas de información, de acuerdo al
+                                    diseño funcional, estándares internacionales de TI, buenas prácticas de programación
+                                    y políticas de seguridad de la organización.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Módulo 2 -->
+                        <div class="grid-item">
+                            <div class="item--inner">
+                                <div class="item--icon">
+                                    <i aria-hidden="true" class="flaticon flaticon2-sprint"></i>
+                                    <div class="item--number">2</div>
+                                </div>
+                                <h4 class="item--title">
+                                    Módulo 2: DESARROLLO DE APLICACIONES WEB
+                                </h4>
+                                <div class="item--description">
+                                    Desarrollar las pruebas integrales de los sistemas de información y servicios de TI
+                                    en la fase de implantación, de acuerdo al diseño funcional, buenas prácticas de TI y
+                                    políticas de seguridad de la organización.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Módulo 3 -->
+                        <div class="grid-item">
+                            <div class="item--inner">
+                                <div class="item--icon">
+                                    <i aria-hidden="true" class="flaticon flaticon2-process"></i>
+                                    <div class="item--number">3</div>
+                                </div>
+                                <h4 class="item--title">
+                                    Módulo 3: DISEÑO DE SERVICIOS WEB
+                                </h4>
+                                <div class="item--description">
+                                    Diseñar la presentación, animación, organización y navegación de los contenidos y
+                                    servicios web, de acuerdo a las demandas del negocio, buenas prácticas de diseño,
+                                    técnicas de diseño web, usabilidad y experiencia del usuario objetivo.
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. PESTAÑAS: PERFIL, COMPETENCIAS Y ÁMBITOS DE DESEMPEÑO -->
+        <section class="bg-white py-10 lg:py-12">
+            <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8" data-career-tabs>
+                <div class="career-tabs-wrapper" role="tablist">
+                    <button type="button" class="career-tab-btn active" data-tab-target="dpw-tab-1" role="tab"
+                        aria-selected="true">
+                        PERFIL PROFESIONAL
+                    </button>
+                    <button type="button" class="career-tab-btn" data-tab-target="dpw-tab-2" role="tab"
+                        aria-selected="false">
+                        COMPETENCIAS ESPECÍFICAS
+                    </button>
+                    <button type="button" class="career-tab-btn" data-tab-target="dpw-tab-3" role="tab"
+                        aria-selected="false">
+                        COMPETENCIAS PARA LA EMPLEABILIDAD
+                    </button>
+                    <button type="button" class="career-tab-btn" data-tab-target="dpw-tab-4" role="tab"
+                        aria-selected="false">
+                        ÁMBITOS DE DESEMPEÑO
+                    </button>
+                </div>
+
+                <div class="career-tabs-content">
+                    <div id="dpw-tab-1" class="career-tab-pane active" role="tabpanel">
+                        <p class="text-justify">
+                            El Profesional Técnico de <strong>Diseño y Programación Web</strong> cuenta con habilidades
+                            para diseñar y desarrollar proyectos Web en medios digitales y multimedia. Propone
+                            soluciones creativas e innovadoras que responden a las necesidades y requerimientos del
+                            cliente y a las exigencias del mercado laboral, así como coordinar la implementación de
+                            proyectos web y posicionamiento SEO, aplicando estándares de seguridad. También, se desempeña
+                            con responsabilidad, eficiencia y valores orientados hacia la mejora continua.<br />
+                            Destaca por contar con habilidades para la innovación y generar buenas prácticas en la
+                            empresa orientadas al trabajo colaborativo, efectivo y ético. Se comunica de manera efectiva
+                            en español y en inglés en contextos sociales y empresariales. Además, utiliza herramientas
+                            informáticas que le permiten optimizar procesos de trabajo en forma individual y
+                            colaborativa, y la toma de decisiones; poniendo en evidencia actitudes para la resolución de
+                            problemas.
+                        </p>
+                    </div>
+
+                    <div id="dpw-tab-2" class="career-tab-pane" role="tabpanel">
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li>Desarrollar la construcción de programas de los sistemas de información, de acuerdo al
+                                diseño funcional, estándares internacionales de TI, buenas prácticas de programación y
+                                políticas de seguridad de la organización.</li>
+                            <li>Desarrollar las pruebas integrales de los sistemas de información y servicios de TI en la
+                                fase de implantación, de acuerdo al diseño funcional, buenas prácticas de TI y políticas
+                                de seguridad de la organización.</li>
+                            <li>Diseñar la presentación, animación, organización y navegación de los contenidos y
+                                servicios web, de acuerdo a las demandas del negocio, buenas prácticas de diseño,
+                                técnicas de diseño web, usabilidad y experiencia del usuario objetivo.</li>
+                        </ul>
+                    </div>
+
+                    <div id="dpw-tab-3" class="career-tab-pane" role="tabpanel">
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li><strong>Comunicación efectiva (UD/T).-</strong> Expresar de manera clara conceptos,
+                                ideas, sentimientos, hechos y opiniones en forma oral y escrita para comunicarse e
+                                interactuar con otras personas en contextos sociales y laborales diversos.</li>
+                            <li><strong>Inglés (UD/T).-</strong> Comprender y comunicar ideas, cotidianamente, a nivel
+                                oral y escrito, así como interactuar en diversas situaciones en idioma inglés, en
+                                contextos sociales y laborales.</li>
+                            <li><strong>Tecnologías de la Información (UD/T).-</strong> Manejar herramientas
+                                informáticas de las TIC para buscar y analizar información, comunicar y realizar
+                                procedimientos o tareas vinculadas al área profesional, de acuerdo con los requerimientos
+                                de su entorno laboral.</li>
+                            <li><strong>Ética (UD/T).-</strong> Establecer relaciones con respeto y justicia en los
+                                ámbitos personal, colectivo e institucional, contribuyendo a una convivencia democrática,
+                                orientada al bien común que considere la diversidad y dignidad de las personas, teniendo
+                                en cuenta las consideraciones aplicadas en su contexto laboral.</li>
+                            <li><strong>Solución de Problemas (UD/T).-</strong> Identificar situaciones complejas para
+                                evaluar posibles soluciones, aplicando un conjunto de herramientas flexibles que
+                                conlleven a la atención de una necesidad.</li>
+                            <li><strong>Emprendimiento (UD/T).-</strong> Identificar nuevas oportunidades de proyectos o
+                                negocios que generen valor y sean sostenibles, gestionando recursos para su
+                                funcionamiento con creatividad y ética, articulando acciones que permitan desarrollar
+                                innovaciones en la creación de bienes y/o servicios, así como en procesos o productos ya
+                                existentes.</li>
+                            <li><strong>Trabajo colaborativo (UD/T).-</strong> Participar de forma activa en el logro de
+                                objetivos y metas comunes, integrándose con otras personas con criterio de respeto y
+                                justicia, sin estereotipos de género u otros, en un contexto determinado.</li>
+                            <li><strong>Liderazgo personal y profesional (UD/T).-</strong> Articular recursos y
+                                potencialidades de cada integrante de su equipo logrando un trabajo comprometido,
+                                colaborativo, creativo, ético, sensible a su contexto social y ambiente, en pro del bien
+                                común.</li>
+                        </ul>
+                    </div>
+
+                    <div id="dpw-tab-4" class="career-tab-pane" role="tabpanel">
+                        <ul class="list-disc pl-5 space-y-2 text-justify">
+                            <li>Municipalidades: Área de estadística e informática, Área de imagen institucional. UGEL:
+                                Área de informática, Área de imagen institucional.</li>
+                            <li>Red de salud: Área de estadística e informática, Área de imagen institucional.</li>
+                            <li>Campos: Análisis funcional, Diseño de plataformas web, Implementación y mantenimiento de
+                                plataformas web, Programación de aplicaciones web, Programación de base de datos,
+                                Programación de servicios, Programación de aplicaciones móviles, Diseño gráfico
+                                publicitario, Producción audiovisual y multimedia, Marketing digital, Seguridad web,
+                                Ilustración digital.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. PLAN DE ESTUDIOS Y BOTÓN HORARIO -->
+        <section class="bg-white pt-6 pb-14">
+            <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-[30px] sm:text-[36px] lg:text-[45px] font-extrabold text-[#232323] leading-[1.22] text-center mb-10">
+                    Plan de estudios
+                </h2>
+
+                <div class="career-toggle border-t border-[#d5d8dc] mb-10">
+                    <!-- Semestre I -->
+                    <div class="career-toggle-item">
+                        <button type="button" class="career-toggle-title" aria-expanded="false">
+                            <i class="fa-solid fa-caret-right" aria-hidden="true"></i>
+                            <span>SEMESTRE ACADÉMICO I</span>
+                        </button>
+                        <div class="career-toggle-content">
+                            <div class="overflow-x-auto">
+                                <table class="admision-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-left font-bold">UNIDAD DIDÁCTICA</th>
+                                            <th class="text-left font-bold">CRÉDITOS</th>
+                                            <th class="text-left font-bold">HORAS SEMESTRALES</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>Fundamentos de programación</td><td>4</td><td>96</td></tr>
+                                        <tr><td>Redes e internet</td><td>3</td><td>80</td></tr>
+                                        <tr><td>Análisis y diseño de sistemas</td><td>4</td><td>96</td></tr>
+                                        <tr><td>Introducción de base de datos</td><td>3</td><td>64</td></tr>
+                                        <tr><td>Arquitectura de computadoras</td><td>2</td><td>48</td></tr>
+                                        <tr><td>Comunicación oral</td><td>2</td><td>48</td></tr>
+                                        <tr><td>Aplicaciones en internet</td><td>2</td><td>48</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Semestre II -->
+                    <div class="career-toggle-item">
+                        <button type="button" class="career-toggle-title" aria-expanded="false">
+                            <i class="fa-solid fa-caret-right" aria-hidden="true"></i>
+                            <span>SEMESTRE ACADÉMICO II</span>
+                        </button>
+                        <div class="career-toggle-content">
+                            <div class="overflow-x-auto">
+                                <table class="admision-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-left font-bold">UNIDAD DIDÁCTICA</th>
+                                            <th class="text-left font-bold">CRÉDITOS</th>
+                                            <th class="text-left font-bold">HORAS SEMESTRALES</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>Ofimática</td><td>2</td><td>48</td></tr>
+                                        <tr><td>Interpretación y producción de textos</td><td>2</td><td>48</td></tr>
+                                        <tr><td>Metodología de desarrollo de software</td><td>3</td><td>80</td></tr>
+                                        <tr><td>Programación orientada a objetos</td><td>3</td><td>96</td></tr>
+                                        <tr><td>Arquitectura de servidores web</td><td>3</td><td>80</td></tr>
+                                        <tr><td>Aplicaciones sistematizadas</td><td>2</td><td>48</td></tr>
+                                        <tr><td>Taller de base de datos</td><td>3</td><td>80</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Semestre III -->
+                    <div class="career-toggle-item">
+                        <button type="button" class="career-toggle-title" aria-expanded="false">
+                            <i class="fa-solid fa-caret-right" aria-hidden="true"></i>
+                            <span>SEMESTRE ACADÉMICO III</span>
+                        </button>
+                        <div class="career-toggle-content">
+                            <div class="overflow-x-auto">
+                                <table class="admision-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-left font-bold">UNIDAD DIDÁCTICA</th>
+                                            <th class="text-left font-bold">CRÉDITOS</th>
+                                            <th class="text-left font-bold">HORAS SEMESTRALES</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>Administración de base de datos</td><td>5</td><td>128</td></tr>
+                                        <tr><td>Programación de aplicaciones web</td><td>5</td><td>128</td></tr>
+                                        <tr><td>Diseño de interfaces web</td><td>5</td><td>128</td></tr>
+                                        <tr><td>Pruebas de software</td><td>2</td><td>48</td></tr>
+                                        <tr><td>Inglés para la comunicación oral</td><td>2</td><td>48</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Semestre IV -->
+                    <div class="career-toggle-item">
+                        <button type="button" class="career-toggle-title" aria-expanded="false">
+                            <i class="fa-solid fa-caret-right" aria-hidden="true"></i>
+                            <span>SEMESTRE ACADÉMICO IV</span>
+                        </button>
+                        <div class="career-toggle-content">
+                            <div class="overflow-x-auto">
+                                <table class="admision-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-left font-bold">UNIDAD DIDÁCTICA</th>
+                                            <th class="text-left font-bold">CRÉDITOS</th>
+                                            <th class="text-left font-bold">HORAS SEMESTRALES</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>Desarrollo de entornos web</td><td>4</td><td>112</td></tr>
+                                        <tr><td>Programación de soluciones web</td><td>5</td><td>128</td></tr>
+                                        <tr><td>Proyectos de software</td><td>3</td><td>64</td></tr>
+                                        <tr><td>Seguridad en aplicaciones web</td><td>2</td><td>48</td></tr>
+                                        <tr><td>Comprensión y redacción en inglés</td><td>2</td><td>48</td></tr>
+                                        <tr><td>Comportamiento ético</td><td>3</td><td>80</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Semestre V -->
+                    <div class="career-toggle-item">
+                        <button type="button" class="career-toggle-title" aria-expanded="false">
+                            <i class="fa-solid fa-caret-right" aria-hidden="true"></i>
+                            <span>SEMESTRE ACADÉMICO V</span>
+                        </button>
+                        <div class="career-toggle-content">
+                            <div class="overflow-x-auto">
+                                <table class="admision-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-left font-bold">UNIDAD DIDÁCTICA</th>
+                                            <th class="text-left font-bold">CRÉDITOS</th>
+                                            <th class="text-left font-bold">HORAS SEMESTRALES</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>Programación de aplicaciones móviles</td><td>5</td><td>128</td></tr>
+                                        <tr><td>Marketing digital</td><td>3</td><td>64</td></tr>
+                                        <tr><td>Diseño de soluciones web</td><td>3</td><td>64</td></tr>
+                                        <tr><td>Gestión y administración de sitios web</td><td>2</td><td>48</td></tr>
+                                        <tr><td>Diagramación digital</td><td>3</td><td>80</td></tr>
+                                        <tr><td>Solución de problemas</td><td>2</td><td>48</td></tr>
+                                        <tr><td>Oportunidades de negocios</td><td>2</td><td>48</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Semestre VI -->
+                    <div class="career-toggle-item">
+                        <button type="button" class="career-toggle-title" aria-expanded="false">
+                            <i class="fa-solid fa-caret-right" aria-hidden="true"></i>
+                            <span>SEMESTRE ACADÉMICO VI</span>
+                        </button>
+                        <div class="career-toggle-content">
+                            <div class="overflow-x-auto">
+                                <table class="admision-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-left font-bold">UNIDAD DIDÁCTICA</th>
+                                            <th class="text-left font-bold">CRÉDITOS</th>
+                                            <th class="text-left font-bold">HORAS SEMESTRALES</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>Plataforma de servicios web</td><td>3</td><td>80</td></tr>
+                                        <tr><td>Ilustración y gráfica digital</td><td>5</td><td>128</td></tr>
+                                        <tr><td>Administración de servidores web</td><td>4</td><td>96</td></tr>
+                                        <tr><td>Comercio electrónico</td><td>5</td><td>128</td></tr>
+                                        <tr><td>Plan de negocios</td><td>2</td><td>48</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botón Horario -->
+                <div class="text-center">
+                    <a href="https://iesphuanta.edu.pe/wp-content/uploads/2025/05/Horario-DPW-2025-I.pdf"
+                        target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2.5 px-7 leading-[58px] rounded-[5px] bg-[#0f67f6] hover:bg-[#1227b8] text-white font-semibold text-[17px] transition-colors shadow-sm">
+                        <span>Horario</span>
+                        <i aria-hidden="true" class="flaticon flaticon-right-arrow text-sm"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. TESTIMONIOS DE ESTUDIANTES Y EGRESADOS -->
+        <section class="pt-[95px] pb-[105px] bg-center bg-no-repeat bg-cover"
+            style="background-image: url('/assets/images/h7-bg-section6.jpg');">
+            <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-[560px] mx-auto mb-[52px]">
+                    <span class="block text-[16px] font-medium uppercase text-[#063CAA] font-['Saira',sans-serif] mb-2">
+                        TESTIMONIOS
+                    </span>
+                    <h2 class="text-[30px] sm:text-[36px] leading-[38px] sm:leading-[46px] font-bold text-[#000000] font-['Saira',sans-serif]">
+                        Lo que Dicen Nuestros Estudiantes y Egresados
+                    </h2>
+                </div>
+
+                <div class="ct-testimonial-carousel8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                    <!-- Testimonio 1 -->
+                    <div class="item--inner">
+                        <div>
+                            <div class="item--icon">
+                                <i class="flaticon2-quotes" aria-hidden="true"></i>
+                            </div>
+                            <div class="item--description">
+                                "El Instituto Huanta me dio una base sólida en diseño y programación web. La formación
+                                práctica y los proyectos reales me prepararon para trabajar en la industria tecnológica,
+                                donde ahora desarrollo sitios web innovadores para diversas empresas."
+                            </div>
+                        </div>
+                        <div class="item--holder">
+                            <div class="item--meta">
+                                <h4 class="item--title">Bruno Perez</h4>
+                                <div class="item--position">Egresado de Diseño y Programación Web</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonio 2 -->
+                    <div class="item--inner">
+                        <div>
+                            <div class="item--icon">
+                                <i class="flaticon2-quotes" aria-hidden="true"></i>
+                            </div>
+                            <div class="item--description">
+                                "Estudiar en el Instituto Huanta ha sido una experiencia enriquecedora. Los profesores
+                                están siempre dispuestos a ayudarnos y el enfoque práctico del programa me ha permitido
+                                adquirir habilidades que ya estoy aplicando en proyectos freelance."
+                            </div>
+                        </div>
+                        <div class="item--holder">
+                            <div class="item--meta">
+                                <h4 class="item--title">Roy Lamilla</h4>
+                                <div class="item--position">Estudiante de Diseño y Programación Web</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonio 3 -->
+                    <div class="item--inner">
+                        <div>
+                            <div class="item--icon">
+                                <i class="flaticon2-quotes" aria-hidden="true"></i>
+                            </div>
+                            <div class="item--description">
+                                "Me encanta cómo en el Instituto Huanta nos motivan a ser creativos mientras aprendemos
+                                a programar. Estoy emocionada por las oportunidades que este programa está abriendo para
+                                mi carrera."
+                            </div>
+                        </div>
+                        <div class="item--holder">
+                            <div class="item--meta">
+                                <h4 class="item--title">Denilson Atopillo</h4>
+                                <div class="item--position">Estudiante de Diseño y Programación Web</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Indicador de paginación visual como en el sitio oficial -->
+                <div class="flex justify-center mt-8">
+                    <span class="inline-block w-6 h-1.5 rounded-full bg-[#0f67f6]"></span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER COMPONENT REUTILIZABLE -->
+    <div data-include="/components/footer.html"></div>
+
+    <!-- SCRIPTS -->
+    <script src="../js/app.js"></script>
+</body>
+
+</html>
+

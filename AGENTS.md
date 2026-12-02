@@ -125,10 +125,20 @@ La página principal replica exactamente las secciones de `https://iesphuanta.ed
   * `pages/admision.html` — *Admisión 2026* (5 tarjetas `.ct-fancy-box-layout5`, requisitos en 2 columnas, tabla de costos, acordeón `.ct-accordion1.style2`, cuadro de vacantes, cronograma y CTA sobre `team-bg-section.png`).
   * `pages/matricula.html` — *Matrícula* (definición, requisitos `.ct-fancy-box-layout1.style2`, tarifario de matrícula, reserva de matrícula sobre `team-bg-section.png` y aviso de fechas).
   * `pages/becas-y-creditos.html` — *Becas y Créditos* (introducción, 5 bloques `.ct-fancy-box-layout1.style2` + tablas de becados por primeros puestos y banda inferior `team-bg-section.png`).
+  * `pages/diseno-y-programacion-web.html` — *Diseño y Programación Web* (`.ct-banner4`, `.ct-process-grid2` con 3 módulos, pestañas de perfil/competencias, acordeón 6 semestres + botón `Horario` y `.ct-testimonial-carousel8`).
+  * `pages/enfermeria-tecnica.html` — *Enfermería Técnica* (`.ct-banner4`, `.ct-process-grid2` con 3 módulos, pestañas de perfil/competencias, acordeón 6 semestres + botón `Horario` y `.ct-testimonial-carousel8`).
+  * `pages/mecatronica-automotriz.html` — *Mecatrónica Automotriz* (`.ct-banner4`, `.ct-process-grid2` 2×2 con 4 módulos, pestañas de perfil/competencias, acordeón 6 semestres + botón `Horario` y `.ct-testimonial-carousel8`).
+  * `pages/industrias-de-alimentos-y-bebidas.html` — *Industrias de Alimentos y Bebidas* (`.ct-banner4`, `.ct-process-grid2` 2×2 con 4 módulos, pestañas de perfil/competencias, acordeón 6 semestres + botón `Horario` y `.ct-testimonial-carousel8`).
+  * `pages/produccion-agropecuaria.html` — *Producción Agropecuaria* (`.ct-banner4`, `.ct-process-grid2` 2×2 con 4 módulos, pestañas de perfil/competencias, acordeón 6 semestres + botón `Horario` y `.ct-testimonial-carousel8`).
+  * `pages/documentos-de-gestion.html` — *Documentos de Gestión* (Menú *Transparencia*: 5 botones `.ct-btn-doc` enlazados a PEI, MPA, Reglamento Interno, MPP y PAT sobre banda inferior `team-bg-section.png`).
+  * `pages/estadisticas.html` — *Estadísticas* (Menú *Transparencia*: cajas `.ct-fancy-box-layout1.style2` y tablas `.stats-table` de Ingresantes, Matriculados y Egresados sobre banda inferior `team-bg-section.png`).
+  * `pages/inversiones-y-recursos-economicos.html` — *Inversiones y Recursos Económicos* (Menú *Transparencia*: encabezados `.ct-sub-line-right` de Donaciones, Inversiones y reinversiones y Obras de infraestructura sobre banda inferior `team-bg-section.png`).
+  * `pages/libro-de-reclamaciones.html` — *Libro de reclamaciones* (Menú *Transparencia*: definición de reclamo/queja según Ley N° 29571, horario de atención y correo electrónico institucional sobre banda inferior `team-bg-section.png`).
+  * `pages/licenciamiento.html` — *Licenciamiento* (Menú *Transparencia*: insignia institucional, declaración de licenciamiento de los 5 programas y botón `.ct-btn-doc` a la RM N° 371-2025-MINEDU).
+  * `pages/tramites.html` — *Tupa* (Menú *Tramite*: Texto Único de Procedimientos Administrativos y botón `.ct-btn-doc` al PDF `TUPA.pdf` sobre banda inferior `team-bg-section.png`).
 * **Pendientes / Por alinear con el sitio oficial** (siguiente fase para continuar):
-  * *Programas de estudios* (`pages/carreras.html` o páginas individuales por carrera)
+  * *Programas de estudios — vista general* (`pages/carreras.html`)
   * *Transparencia* (`pages/transparencia.html`)
-  * *Trámite* (`pages/tramites.html`)
   * *Contáctanos* (`pages/contacto.html`)
   * *Servicios* (`pages/servicios.html`)
   * *Otras páginas* (`pages/noticias.html`, `pages/eventos.html`, `pages/galeria.html`)
@@ -219,7 +229,18 @@ IESPH-VANILLA/
 │   ├── admision.html        (completada)
 │   ├── matricula.html       (completada)
 │   ├── becas-y-creditos.html (completada)
-│   └── (carreras, contacto, eventos, galeria, noticias, servicios, tramites, transparencia)
+│   ├── diseno-y-programacion-web.html (completada)
+│   ├── enfermeria-tecnica.html (completada)
+│   ├── mecatronica-automotriz.html (completada)
+│   ├── industrias-de-alimentos-y-bebidas.html (completada)
+│   ├── produccion-agropecuaria.html (completada)
+│   ├── documentos-de-gestion.html (completada)
+│   ├── estadisticas.html (completada)
+│   ├── inversiones-y-recursos-economicos.html (completada)
+│   ├── libro-de-reclamaciones.html (completada)
+│   ├── licenciamiento.html (completada)
+│   ├── tramites.html (completada — Tupa)
+│   └── (carreras, contacto, eventos, galeria, noticias, servicios, transparencia)
 ├── scripts/
 │   └── build.js             # Compilador e inyector de componentes para /dist
 ├── src/

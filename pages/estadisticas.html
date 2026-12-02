@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estadísticas | Instituto de Educación Superior Público “Huanta” (IESPH)</title>
+    <meta name="description"
+        content="Estadísticas institucionales del Instituto de Educación Superior Público “Huanta” (IESPH): ingresantes, matriculados y egresados por año y programa de estudios.">
+    <link rel="icon" type="image/png" href="/assets/logo.png">
+
+    <!-- Google Fonts: Fira Sans, Roboto, Nunito & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700;800&family=Nunito:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,400&family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Flaticon ITFirm Icons -->
+    <link rel="stylesheet" href="../css/flaticon.css">
+    <link rel="stylesheet" href="../css/flaticon2.css">
+
+    <!-- Tailwind CSS Compilado -->
+    <link rel="stylesheet" href="../css/styles.css">
+
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        .font-heading {
+            font-family: 'Poppins', sans-serif;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-white text-slate-800 antialiased min-h-screen flex flex-col justify-between selection:bg-purple-600 selection:text-white">
+
+    <!-- NAVBAR COMPONENT REUTILIZABLE -->
+    <div data-include="/components/navbar.html"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="w-full grow">
+
+        <!-- PAGE TITLE BANNER OFICIAL (#ct-pagetitle) -->
+        <div id="ct-pagetitle" class="ct-pagetitle"
+            style="background-image: url('/assets/images/pagetitle-bg.jpg');">
+            <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+                <h1 class="ct-page-title font-heading" style="color: #ffffff !important;">Estadísticas</h1>
+                <ul class="ct-breadcrumb">
+                    <li><a href="/index.html">Home</a></li>
+                    <li><span>Estadísticas</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 1. TÍTULO E INTRODUCCIÓN -->
+        <section class="bg-white pt-14 lg:pt-16 pb-10">
+            <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <span class="block text-[16px] sm:text-[17px] font-bold text-[#0F67F6] font-['Roboto',sans-serif] mb-1">
+                        Estadísticas
+                    </span>
+                    <h2 class="text-[28px] sm:text-[36px] lg:text-[42px] font-extrabold text-[#101130] leading-[1.2] font-heading">
+                        Ingresantes, matriculados, egresados por año y programa de estudios:
+                    </h2>
+                    <div class="w-[60px] h-[2px] bg-[#0F67F6] mx-auto mt-3 mb-7"></div>
+                </div>
+
+                <p class="text-[#555555] text-[15px] sm:text-[15.5px] leading-[1.78] text-justify">
+                    En el Instituto de Educación Superior Público “Huanta” (IESPH), nos enorgullece compartir con
+                    nuestra comunidad los logros y avances de nuestra institución en el ámbito educativo. A
+                    continuación, presentamos los datos sobre el número de ingresantes, matriculados, egresados por año
+                    y programa de estudios:
+                </p>
+            </div>
+        </section>
+
+        <!-- 2. TABLAS INGRESANTES Y MATRICULADOS (2 COLUMNAS) -->
+        <section class="bg-white pb-12">
+            <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+
+                    <!-- Columna 1: INGRESANTES -->
+                    <div>
+                        <div class="ct-fancy-box ct-fancy-box-layout1 style2 mb-5">
+                            <div class="item--inner items-center">
+                                <div class="item--icon">
+                                    <i aria-hidden="true" class="flaticon flaticon-cloud-computing-1"></i>
+                                </div>
+                                <div class="item--meta">
+                                    <h4 class="item--title font-heading mb-0">INGRESANTES</h4>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="stats-table">
+                                <thead>
+                                    <tr>
+                                        <th class="w-[18%]">AÑO</th>
+                                        <th class="w-[56%]">PROGRAMA DE ESTUDIOS</th>
+                                        <th class="w-[26%]">INGRESANTES</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td rowspan="5">2025</td>
+                                        <td>DISEÑO Y PROGRAMACIÓN WEB</td>
+                                        <td>30</td>
+                                    </tr>
+                                    <tr>
+                                        <td>ENFERMERÍA TÉCNICA</td>
+                                        <td>30</td>
+                                    </tr>
+                                    <tr>
+                                        <td>INDUSTRIAS DE ALIMENTOS Y BEBIDAS</td>
+                                        <td>23</td>
+                                    </tr>
+                                    <tr>
+                                        <td>MECATRÓNICA AUTOMOTRIZ</td>
+                                        <td>24</td>
+                                    </tr>
+                                    <tr>
+                                        <td>PRODUCCIÓN AGROPECUARIA</td>
+                                        <td>30</td>
+                                    </tr>
+                                    <tr>
+                                        <td rowspan="5">2024</td>
+                                        <td>DISEÑO Y PROGRAMACIÓN WEB</td>
+                                        <td>30</td>
+                                    </tr>
+                                    <tr>
+                                        <td>ENFERMERÍA TÉCNICA</td>
+                                        <td>30</td>
+                                    </tr>
+                                    <tr>
+                                        <td>INDUSTRIAS ALIMENTARIAS</td>
+                                        <td>30</td>
+                                    </tr>
+                                    <tr>
+                                        <td>MECATRÓNICA AUTOMOTRIZ</td>
+                                        <td>30</td>
+                                    </tr>
+                                    <tr>
+                                        <td>PRODUCCIÓN AGROPECUARIA</td>
+                                        <td>30</td>
+                                    </tr>
+                                    <tr>
+                                        <td rowspan="5">2023</td>
+                                        <td>DISEÑO Y PROGRAMACIÓN WEB</td>
+                                        <td>40</td>
+                                    </tr>
+                                    <tr>
+                                        <td>ENFERMERÍA TÉCNICA</td>
+                                        <td>40</td>
+                                    </tr>
+                                    <tr>
+                                        <td>INDUSTRIAS ALIMENTARIAS</td>
+                                        <td>40</td>
+                                    </tr>
+                                    <tr>
+                                        <td>MECATRÓNICA AUTOMOTRIZ</td>
+                                        <td>40</td>
+                                    </tr>
+                                    <tr>
+                                        <td>PRODUCCIÓN AGROPECUARIA</td>
+                                        <td>40</td>
+                                    </tr>
+                                    <tr>
+                                        <td rowspan="5">2022</td>
+                                        <td>DISEÑO Y PROGRAMACIÓN WEB</td>
+                                        <td>40</td>
+                                    </tr>
+                                    <tr>
+                                        <td>ENFERMERÍA TÉCNICA</td>
+                                        <td>36</td>
+                                    </tr>
+                                    <tr>
+                                        <td>INDUSTRIAS ALIMENTARIAS</td>
+                                        <td>22</td>
+                                    </tr>
+                                    <tr>
+                                        <td>MECATRÓNICA AUTOMOTRIZ</td>
+                                        <td>37</td>
+                                    </tr>
+                                    <tr>
+                                        <td>PRODUCCIÓN AGROPECUARIA</td>
+                                        <td>30</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Columna 2: MATRICULADOS -->
+                    <div>
+                        <div class="ct-fancy-box ct-fancy-box-layout1 style2 mb-5">
+                            <div class="item--inner items-center">
+                                <div class="item--icon">
+                                    <i aria-hidden="true" class="flaticon flaticon-cloud-computing-1"></i>
+                                </div>
+                                <div class="item--meta">
+                                    <h4 class="item--title font-heading mb-0">MATRICULADOS</h4>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="stats-table">
+                                <thead>
+                                    <tr>
+                                        <th class="w-[18%]">AÑO</th>
+                                        <th class="w-[54%]">PROGRAMA DE ESTUDIOS</th>
+                                        <th class="w-[28%]">MATRICULADOS</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td rowspan="6">2025</td>
+                                        <td>DISEÑO Y PROGRAMACIÓN WEB</td>
+                                        <td>76</td>
+                                    </tr>
+                                    <tr>
+                                        <td>ENFERMERÍA TÉCNICA</td>
+                                        <td>93</td>
+                                    </tr>
+                                    <tr>
+                                        <td>INDUSTRIAS DE ALIMENTOS Y BEBIDAS</td>
+                                        <td>21</td>
+                                    </tr>
+                                    <tr>
+                                        <td>INDUSTRIAS ALIMENTARIAS</td>
+                                        <td>36</td>
+                                    </tr>
+                                    <tr>
+                                        <td>MECATRÓNICA AUTOMOTRIZ</td>
+                                        <td>76</td>
+                                    </tr>
+                                    <tr>
+                                        <td>PRODUCCIÓN AGROPECUARIA</td>
+                                        <td>82</td>
+                                    </tr>
+                                    <tr>
+                                        <td rowspan="5">2024</td>
+                                        <td>DISEÑO Y PROGRAMACIÓN WEB</td>
+                                        <td>78</td>
+                                    </tr>
+                                    <tr>
+                                        <td>ENFERMERÍA TÉCNICA</td>
+                                        <td>93</td>
+                                    </tr>
+                                    <tr>
+                                        <td>INDUSTRIAS ALIMENTARIAS</td>
+                                        <td>55</td>
+                                    </tr>
+                                    <tr>
+                                        <td>MECATRÓNICA AUTOMOTRIZ</td>
+                                        <td>87</td>
+                                    </tr>
+                                    <tr>
+                                        <td>PRODUCCIÓN AGROPECUARIA</td>
+                                        <td>79</td>
+                                    </tr>
+                                    <tr>
+                                        <td rowspan="5">2023</td>
+                                        <td>DISEÑO Y PROGRAMACIÓN WEB</td>
+                                        <td>79</td>
+                                    </tr>
+                                    <tr>
+                                        <td>ENFERMERÍA TÉCNICA</td>
+                                        <td>93</td>
+                                    </tr>
+                                    <tr>
+                                        <td>INDUSTRIAS ALIMENTARIAS</td>
+                                        <td>47</td>
+                                    </tr>
+                                    <tr>
+                                        <td>MECATRÓNICA AUTOMOTRIZ</td>
+                                        <td>86</td>
+                                    </tr>
+                                    <tr>
+                                        <td>PRODUCCIÓN AGROPECUARIA</td>
+                                        <td>86</td>
+                                    </tr>
+                                    <tr>
+                                        <td rowspan="5">2022</td>
+                                        <td>DISEÑO Y PROGRAMACIÓN WEB</td>
+                                        <td>74</td>
+                                    </tr>
+                                    <tr>
+                                        <td>ENFERMERÍA TÉCNICA</td>
+                                        <td>92</td>
+                                    </tr>
+                                    <tr>
+                                        <td>INDUSTRIAS ALIMENTARIAS</td>
+                                        <td>37</td>
+                                    </tr>
+                                    <tr>
+                                        <td>MECATRÓNICA AUTOMOTRIZ</td>
+                                        <td>62</td>
+                                    </tr>
+                                    <tr>
+                                        <td>PRODUCCIÓN AGROPECUARIA</td>
+                                        <td>65</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. TABLA EGRESADOS (ANCHO COMPLETO) -->
+        <section class="bg-white pb-10">
+            <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="ct-fancy-box ct-fancy-box-layout1 style2 mb-5">
+                    <div class="item--inner items-center">
+                        <div class="item--icon">
+                            <i aria-hidden="true" class="flaticon flaticon-cloud-computing-1"></i>
+                        </div>
+                        <div class="item--meta">
+                            <h4 class="item--title font-heading mb-0">EGRESADOS</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="stats-table">
+                        <tbody>
+                            <tr>
+                                <td rowspan="5" class="w-[18%]">2024</td>
+                                <td class="w-[70%]">DISEÑO Y PROGRAMACIÓN WEB</td>
+                                <td class="w-[12%]">21</td>
+                            </tr>
+                            <tr>
+                                <td>ENFERMERÍA TÉCNICA</td>
+                                <td>24</td>
+                            </tr>
+                            <tr>
+                                <td>INDUSTRIAS ALIMENTARIAS</td>
+                                <td>11</td>
+                            </tr>
+                            <tr>
+                                <td>MECATRÓNICA AUTOMOTRIZ</td>
+                                <td>25</td>
+                            </tr>
+                            <tr>
+                                <td>PRODUCCIÓN AGROPECUARIA</td>
+                                <td>17</td>
+                            </tr>
+                            <tr>
+                                <td rowspan="7">2023</td>
+                                <td>DISEÑO Y PROGRAMACIÓN WEB</td>
+                                <td>15</td>
+                            </tr>
+                            <tr>
+                                <td>ENFERMERÍA TÉCNICA</td>
+                                <td>28</td>
+                            </tr>
+                            <tr>
+                                <td>INDUSTRIAS ALIMENTARIAS</td>
+                                <td>7</td>
+                            </tr>
+                            <tr>
+                                <td>MECATRÓNICA AUTOMOTRIZ</td>
+                                <td>19</td>
+                            </tr>
+                            <tr>
+                                <td>PRODUCCIÓN AGROPECUARIA</td>
+                                <td>28</td>
+                            </tr>
+                            <tr>
+                                <td>MECÁNICA AUTOMOTRIZ</td>
+                                <td>0</td>
+                            </tr>
+                            <tr>
+                                <td>COMPUTACIÓN E INFORMÁTICA</td>
+                                <td>0</td>
+                            </tr>
+                            <tr>
+                                <td rowspan="6">2022</td>
+                                <td>ENFERMERÍA TÉCNICA</td>
+                                <td>28</td>
+                            </tr>
+                            <tr>
+                                <td>INDUSTRIAS ALIMENTARIAS</td>
+                                <td>6</td>
+                            </tr>
+                            <tr>
+                                <td>MECATRÓNICA AUTOMOTRIZ</td>
+                                <td>0</td>
+                            </tr>
+                            <tr>
+                                <td>PRODUCCIÓN AGROPECUARIA</td>
+                                <td>12</td>
+                            </tr>
+                            <tr>
+                                <td>MECÁNICA AUTOMOTRIZ</td>
+                                <td>15</td>
+                            </tr>
+                            <tr>
+                                <td>COMPUTACIÓN E INFORMÁTICA</td>
+                                <td>17</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. FRANJA DECORATIVA INFERIOR (team-bg-section.png) -->
+        <section class="w-full h-[145px] sm:h-[165px] bg-bottom bg-no-repeat bg-cover"
+            style="background-image: url('/assets/images/team-bg-section.png');" aria-hidden="true">
+        </section>
+
+    </main>
+
+    <!-- FOOTER COMPONENT REUTILIZABLE -->
+    <div data-include="/components/footer.html"></div>
+
+    <!-- SCRIPTS -->
+    <script src="../js/app.js"></script>
+</body>
+
+</html>
+
