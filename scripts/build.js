@@ -41,24 +41,13 @@ async function runBuild() {
         stdio: 'pipe'
     });
 
-    // 3. Unificar CSS activos en 1 solo archivo (bundle.min.css)
-    console.log('🎨 2/4 Unificando y minificando archivos CSS activos...');
-    const activeCssFiles = ['styles.css', 'flaticon.css', 'flaticon2.css'];
-    let combinedCSS = '';
-
-    for (const file of activeCssFiles) {
-        const filePath = path.join(CSS_DIR, file);
-        if (fs.existsSync(filePath)) {
-            const content = fs.readFileSync(filePath, 'utf-8').trim();
-            if (content.length > 0) {
-                console.log(`   + Unificando: css/${file}`);
-                combinedCSS += (file === 'styles.css' ? '' : `/* --- css/${file} --- */\n`) + content + '\n';
-            }
-        }
-    }
+    // 3. Copiar CSS único ya compilado y minificado en bundle.min.css
+    console.log('🎨 2/4 Empaquetando CSS único compilado...');
+    const compiledCssPath = path.join(CSS_DIR, 'styles.css');
+    const combinedCSS = fs.existsSync(compiledCssPath) ? fs.readFileSync(compiledCssPath, 'utf-8').trim() : '';
 
     const distCSSPath = path.join(DIST_DIR, 'css', 'bundle.min.css');
-    fs.writeFileSync(distCSSPath, combinedCSS.trim(), 'utf-8');
+    fs.writeFileSync(distCSSPath, combinedCSS, 'utf-8');
     const cssSize = fs.statSync(distCSSPath).size;
 
     // 4. Minificar el script principal app.js en 1 solo bundle (bundle.min.js)

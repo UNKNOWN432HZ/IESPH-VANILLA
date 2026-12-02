@@ -1,7 +1,5 @@
 # 🏛️ IESPH - Portal Web Institucional
 
-> Plataforma web oficial, moderna, interactiva y modular del **Instituto de Educación Superior Público “Huanta” (IESPH)** (Ayacucho, Perú). Desarrollada con estándares web modernos, arquitectura modular ligera en Vanilla JavaScript y diseño con Tailwind CSS v4.
-
 ---
 
 ## Tabla de Contenidos
@@ -10,25 +8,22 @@
 2. [Características Principales](#-características-principales)
 3. [Stack Tecnológico](#-stack-tecnológico)
 4. [Estructura del Proyecto](#-estructura-del-proyecto)
-5. [Requisitos Previos](#-requisitos-previos)
+5. [Requisitos](#-requisitos)
 6. [Instalación y Puesta en Marcha](#-instalación-y-puesta-en-marcha)
 7. [Scripts Disponibles](#-scripts-disponibles)
 8. [Arquitectura Modular (`data-include`)](#-arquitectura-modular-data-include)
-9. [Sistema de Diseño y Paleta Institucional](#-sistema-de-diseño-y-paleta-institucional)
-10. [Rutas y Páginas (`pages/`)](#-rutas-y-páginas-pages)
-11. [Buenas Prácticas para Colaboradores](#-buenas-prácticas-para-colaboradores)
+9. [Sistema de Diseño](#-sistema-de-diseño)
+10. [Rutas y Páginas](#-rutas-y-páginas)
+11. [Buenas Prácticas](#-buenas-prácticas)
 
 ---
 
-## Descripción General
-
-El **IESP Huanta** es una institución de educación superior licenciada por el MINEDU con más de 39 años formando profesionales técnicos de vanguardia en la región de Ayacucho.
-
-Este proyecto reconstruye y moderniza la presencia digital del instituto, optimizando el rendimiento, la accesibilidad, la experiencia móvil y la modularidad del código fuente sin sobrecargar el proyecto con frameworks pesados de frontend.
+## Descripción
+Plataforma web, moderna, interactiva y modular del **Instituto de Educación Superior Público “Huanta” (IESPH)**. Desarrollada con estándares web modernos, arquitectura modular ligera en Vanilla JavaScript y diseño con Tailwind CSS v4.
 
 ---
 
-## Características Principales
+## Características
 
 * **Carga Modular de Componentes:** Inyección asíncrona de cabecera, pie de página y secciones reutilizables mediante atributos declarativos `data-include`.
 * **Hero Slider Dinámico:** Banner interactivo tipo carrusel con transiciones suaves, indicadores, navegación manual y temporizador automático.
@@ -72,20 +67,20 @@ IESPH-VANILLA/
 │   ├── galeria.html         # Galería de acontecimientos y lightbox
 │   ├── testimonios.html     # Carrusel de testimonios
 │   └── footer.html          # Pie de página institucional y botón scroll-top
-├── css/                     # Hojas de estilo
-│   ├── flaticon.css         # Iconografía local Flaticon ITFirm
-│   ├── flaticon2.css        # Iconografía local Flaticon adicional
-│   └── styles.css           # CSS compilado y minificado por Tailwind CSS v4
+├── css/                     # Salida CSS única compilada
+│   └── styles.css           # CSS compilado y minificado por Tailwind CSS v4 (incluye Flaticon)
 ├── fonts/                   # Fuentes web Flaticon (.woff2, .woff, .ttf)
 ├── js/                      # Lógica JavaScript
-│   └── app.js               # Cargador modular, sticky header, sliders, modales y contadores
+│   └── app.js               # Cargador modular, sticky header, sliders, modales, contadores, filtros
 ├── pages/                   # Páginas secundarias independientes
 ├── scripts/
 │   ├── build.js             # Compilador para /dist (inyecta includes, CSS/JS y fonts/)
+│   ├── dev.js               # Servidor local + Tailwind --watch simultáneos
 │   ├── server.js            # Servidor local HTTP nativo en Node.js
 │   └── validate.js          # Validación automática de includes, enlaces, assets y dist/
 ├── src/
-│   └── input.css            # Entrada principal de Tailwind v4 y clases oficiales
+│   ├── input.css            # Entrada principal de Tailwind v4
+│   └── styles/              # Fuente única CSS (parciales modulares + flaticon)
 ├── index.html               # Página de inicio (Landing Page principal)
 ├── AGENTS.md                # Contexto técnico, paleta oficial y guía de réplica
 ├── package.json             # Scripts de compilación, validación y dependencias
@@ -94,7 +89,7 @@ IESPH-VANILLA/
 
 ---
 
-## Requisitos Previos
+## Requisitos
 
 ### Opción 1: Servidor local nativo
 * **Live Server** en tu IDE preferido.
@@ -165,7 +160,7 @@ El núcleo de la modularidad reside en `js/app.js`. Cada archivo HTML puede decl
 <div data-include="/components/navbar.html"></div>
 
 <main>
-    <!-- Contenido específico de la página -->
+    <!-- Contenido de la página -->
 </main>
 
 <div data-include="/components/footer.html"></div>
@@ -175,7 +170,7 @@ Cuando el documento carga, `app.js` realiza las peticiones asíncronas para inye
 
 ---
 
-## 🎨 Sistema de Diseño y Paleta Institucional
+## Sistema de Diseño
 
 Definida en `src/input.css` siguiendo la identidad visual del instituto:
 
@@ -184,7 +179,7 @@ Definida en `src/input.css` siguiendo la identidad visual del instituto:
 * **Cian Acento (`--color-brand-cyan`):** `#08d9ff`
 * **Fondo Oscuro (`--color-brand-dark`):** `#0b1120`
 
-### Utilidades clave implementadas
+### Utilidades
 * `.bg-gradient-brand`: Gradiente de púrpura a azul a 135°.
 * `.text-gradient-brand`: Texto con gradiente y soporte multiplataforma.
 * `.shadow-brand` / `.shadow-brand-hover`: Sombras luminosas en tonos púrpuras.
@@ -192,7 +187,7 @@ Definida en `src/input.css` siguiendo la identidad visual del instituto:
 
 ---
 
-## 📄 Rutas y Páginas (`pages/`)
+## Rutas y Páginas (`pages/`)
 
 Las páginas dentro de la carpeta `pages/` representan las secciones extendidas del portal institucional:
 
@@ -210,13 +205,9 @@ Las páginas dentro de la carpeta `pages/` representan las secciones extendidas 
 
 ---
 
-## 📚 Documentación Técnica Detallada
+## Documentación
 
 Para profundizar en el diseño del sistema, auditoría de componentes y estándares de desarrollo:
 
-* 📖 **[Arquitectura de Componentes y Registro de Depuración](docs/componentes.md)**: Catálogo exhaustivo de componentes activos, registro forense de archivos depurados (`banner.html`, `slider.html`, `card-carrera.html`, etc.) y guía de escalabilidad futura.
-* 📖 **[Centro de Documentación](docs/README.md)**: Índice general de especificaciones técnicas del proyecto.
-
+* 📖 **[Arquitectura de Componentes](docs/componentes.md)**: Catálogo exhaustivo de componentes activos, registro forense de archivos depurados (`banner.html`, `slider.html`, `card-carrera.html`, etc.) y guía de escalabilidad futura.
 ---
-
-*IESP Huanta - Formando profesionales técnicos líderes para el desarrollo del Perú.*

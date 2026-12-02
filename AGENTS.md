@@ -95,7 +95,7 @@ Fuentes Google Fonts enlazadas en el proyecto (según el sitio oficial):
 
 ### D. Iconografía
 * En el sitio original se cargan bibliotecas como FontAwesome, Flaticon y Caseicon.
-* En **IESPH-VANILLA** se utilizan los archivos locales `css/flaticon.css`, `css/flaticon2.css` + `fonts/flaticon*` junto con **Font Awesome 6.5.1** vía CDN y SVGs limpios en línea.
+* En **IESPH-VANILLA** toda la iconografía local (`src/styles/flaticon.css`, `src/styles/flaticon2.css` + `fonts/flaticon*`) se compila dentro del único archivo `css/styles.css`, junto con **Font Awesome 6.5.1** vía CDN y SVGs limpios en línea.
 
 ---
 
@@ -211,9 +211,7 @@ IESPH-VANILLA/
 │   ├── testimonios.html
 │   └── footer.html
 ├── css/
-│   ├── flaticon.css         # Iconos Flaticon ITFirm
-│   ├── flaticon2.css        # Iconos Flaticon adicionales
-│   └── styles.css           # Salida compilada y minificada de Tailwind CSS v4
+│   └── styles.css           # Salida única compilada y minificada (Tailwind v4 + Flaticon)
 ├── fonts/                   # Fuentes web de Flaticon (.woff2, .woff, .ttf)
 ├── js/
 │   └── app.js               # Cargador modular, sticky header, sliders, modal, contadores, cursor

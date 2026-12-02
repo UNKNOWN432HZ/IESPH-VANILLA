@@ -55,7 +55,7 @@ for (const filePath of htmlFiles) {
 }
 
 // 3. Verificar fuentes Flaticon, estilos compilados y SEO básico
-for (const reqFile of ['css/styles.css', 'css/flaticon.css', 'css/flaticon2.css', 'fonts/flaticon.woff2', 'fonts/flaticon2.woff2', 'robots.txt', 'sitemap.xml']) {
+for (const reqFile of ['css/styles.css', 'src/styles/flaticon.css', 'src/styles/flaticon2.css', 'fonts/flaticon.woff2', 'fonts/flaticon2.woff2', 'robots.txt', 'sitemap.xml']) {
     checkExists(reqFile, 'estructura base');
 }
 

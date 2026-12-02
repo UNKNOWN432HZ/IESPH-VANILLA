@@ -1,11 +1,11 @@
 @font-face {
   font-family: "Flaticon2";
-  src: url("../fonts/flaticon2.eot");
-  src: url("../fonts/flaticon2.eot?#iefix") format("embedded-opentype"),
-       url("../fonts/flaticon2.woff2") format("woff2"),
-       url("../fonts/flaticon2.woff") format("woff"),
-       url("../fonts/flaticon2.ttf") format("truetype"),
-       url("../fonts/flaticon2.svg#flaticon2") format("svg");
+  src: url("/fonts/flaticon2.eot");
+  src: url("/fonts/flaticon2.eot?#iefix") format("embedded-opentype"),
+       url("/fonts/flaticon2.woff2") format("woff2"),
+       url("/fonts/flaticon2.woff") format("woff"),
+       url("/fonts/flaticon2.ttf") format("truetype"),
+       url("/fonts/flaticon2.svg#flaticon2") format("svg");
   font-weight: normal;
   font-style: normal;
 }
@@ -13,7 +13,7 @@
 @media screen and (-webkit-min-device-pixel-ratio:0) {
   @font-face {
     font-family: "Flaticon2";
-    src: url("../fonts/flaticon2.svg#Flaticon2") format("svg");
+    src: url("/fonts/flaticon2.svg#Flaticon2") format("svg");
   }
 }
 
