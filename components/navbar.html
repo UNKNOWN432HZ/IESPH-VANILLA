@@ -1,36 +1,36 @@
 <!-- TOP CONTACT BAR OFICIAL (IDÉNTICO A IESPHUANTA.EDU.PE) -->
-<div class="bg-white border-b border-[#F1F3F5] text-[#67687A] text-[13px] sm:text-[14px] font-medium py-2 sm:py-2.5 transition-colors">
-    <div class="w-full px-4 sm:px-8 flex justify-center items-center gap-4 sm:gap-7 flex-wrap">
+<div class="bg-white border-b border-[#F1F3F5] text-[#67687A] text-[14px] sm:text-[15px] font-normal py-2.5 sm:py-3 transition-colors">
+    <div class="w-full px-4 sm:px-8 flex justify-center items-center gap-4 sm:gap-6 flex-wrap">
         <!-- Teléfono -->
         <span class="inline-flex items-center gap-2">
-            <i class="flaticon flaticon-telephone-call text-gradient-brand text-sm sm:text-base"></i>
+            <i class="flaticon flaticon-telephone-call text-gradient-brand header-topbar-icon text-sm sm:text-base"></i>
             <a href="tel:066322296" class="hover:text-[#1475F7] transition-colors">(066) 322296</a>
         </span>
 
         <!-- Separador vertical -->
-        <span class="hidden sm:inline-block w-px h-3.5 bg-[#D2D2D2]"></span>
+        <span class="hidden sm:inline-block w-px h-5 bg-[#D2D2D2]"></span>
 
         <!-- Dirección -->
         <span class="inline-flex items-center gap-2">
-            <i class="flaticon flaticon-map text-gradient-brand text-sm sm:text-base"></i>
+            <i class="flaticon flaticon-map text-gradient-brand header-topbar-icon text-sm sm:text-base"></i>
             <span>Jr. Córdova N° 650</span>
         </span>
 
         <!-- Separador vertical -->
-        <span class="hidden sm:inline-block w-px h-3.5 bg-[#D2D2D2]"></span>
+        <span class="hidden sm:inline-block w-px h-5 bg-[#D2D2D2]"></span>
 
         <!-- Correo Electrónico -->
         <span class="inline-flex items-center gap-2">
-            <i class="flaticon flaticon-inbox text-gradient-brand text-sm sm:text-base"></i>
+            <i class="flaticon flaticon-inbox text-gradient-brand header-topbar-icon text-sm sm:text-base"></i>
             <a href="mailto:contactos@iestphuanta.edu.pe" class="hover:text-[#1475F7] transition-colors">contactos@iestphuanta.edu.pe</a>
         </span>
 
         <!-- Separador vertical -->
-        <span class="hidden sm:inline-block w-px h-3.5 bg-[#D2D2D2]"></span>
+        <span class="hidden sm:inline-block w-px h-5 bg-[#D2D2D2]"></span>
 
         <!-- Red Social Facebook -->
         <a href="https://www.facebook.com/profile.php?id=61557665334329" target="_blank" rel="noopener noreferrer"
-            class="text-[#B1B1B1] hover:text-[#1475F7] transition-colors text-sm sm:text-base" title="Facebook Oficial">
+            class="text-[#B1B1B1] hover:text-[#1475F7] transition-colors text-base" title="Facebook Oficial">
             <i class="fa-brands fa-facebook-f"></i>
         </a>
     </div>
@@ -39,57 +39,57 @@
 <!-- MAIN HEADER & NAVIGATION (STICKY, FULL WIDTH, CON LOGO SESGADO AL BORDE IZQUIERDO) -->
 <header id="main-header"
     class="bg-white sticky top-0 z-50 border-t-2 border-[#F1F3F5] shadow-[0_6px_8px_0_rgba(0,0,0,0.06)] transition-all duration-300">
-    <div class="w-full flex items-stretch justify-between h-[82px] sm:h-[88px]">
+    <div class="w-full flex items-stretch justify-between xl:justify-start h-[84px] sm:h-[96px] xl:h-[113px]">
         
         <!-- Logo Oficial con forma diagonal sesgada extendida hasta el borde izquierdo de la pantalla -->
-        <div class="relative flex items-center pl-4 sm:pl-8 lg:pl-10 pr-12 sm:pr-16 shrink-0 bg-gradient-to-r from-[#1475F7] to-[#7114EF] [clip-path:polygon(0_0,calc(100%-28px)_0,100%_100%,0_100%)]">
-            <a href="/index.html" class="block relative z-10" title="IESP Huanta - Inicio">
+        <div class="header-logo-trapecio relative flex items-center pl-4 sm:pl-8 xl:pl-10 2xl:pl-[45px] pr-12 sm:pr-14 xl:pr-[76px] shrink-0">
+            <a href="/index.html" class="block relative z-10" title="IESPH - Inicio">
                 <img src="/assets/logo.png"
-                    alt="Logo IESP Huanta"
-                    class="h-10 sm:h-12 w-auto object-contain"
+                    alt="Logo IESPH"
+                    class="h-11 sm:h-[54px] xl:h-[65px] w-auto object-contain"
                     onerror="this.src='https://iesphuanta.edu.pe/wp-content/uploads/2021/12/WhatsApp-Image-2025-09-17-at-12.55.48-PM-Photoroom.png'">
             </a>
         </div>
 
-        <!-- Desktop Navigation Menu (Fiel 100% al original: sin salto de línea, chevrons alineados, sin IA bloatware) -->
-        <nav class="hidden xl:flex items-center pr-6 lg:pr-10">
-            <ul class="flex items-center gap-1 xl:gap-2.5 text-[14.5px] font-semibold text-[#101130] h-full">
+        <!-- Desktop Navigation Menu (Fiel 100% al original: Nunito 16px bold, junto al logo, sin salto de línea) -->
+        <nav class="hidden xl:flex items-center ml-2 xl:ml-5 pr-4">
+            <ul class="flex items-center gap-0.5 xl:gap-1.5 h-full">
                 
                 <!-- 1. Nosotros -->
                 <li class="relative group h-full flex items-center">
                     <a href="/pages/nosotros.html"
-                        class="flex items-center gap-1.5 px-3 py-2 hover:text-[#1475F7] transition-colors whitespace-nowrap">
+                        class="header-nav-link flex items-center gap-1.5 hover:text-[#1475F7] transition-colors whitespace-nowrap">
                         <span>Nosotros</span>
-                        <i class="fa-solid fa-chevron-down text-[9px] text-[#8A8B9A] group-hover:text-[#1475F7] group-hover:rotate-180 transition-all duration-200"></i>
+                        <i class="fa-solid fa-chevron-down text-[9px] text-[#333333] group-hover:text-[#1475F7] group-hover:rotate-180 transition-all duration-200"></i>
                     </a>
                     <!-- Línea indicadora inferior activa en hover -->
-                    <span class="absolute bottom-0 left-0 w-0 h-[3px] bg-gradient-to-r from-[#7114EF] to-[#1475F7] group-hover:w-full transition-all duration-300 rounded-t-sm"></span>
+                    <span class="header-hover-bar absolute bottom-0 left-0 w-0 h-[5px] group-hover:w-full transition-all duration-300"></span>
 
                     <!-- Dropdown Menú -->
-                    <div class="absolute left-0 top-full pt-1 hidden group-hover:block w-56 z-50 animate-fadeIn">
+                    <div class="absolute left-0 top-full pt-1 hidden group-hover:block min-w-[220px] w-max z-50 animate-fadeIn">
                         <div class="bg-white rounded-b-md shadow-xl border-t-2 border-[#1475F7] py-2 overflow-hidden ring-1 ring-black/5">
                             <a href="/pages/nosotros.html"
-                                class="block px-4 py-2 hover:bg-slate-50 hover:text-[#1475F7] hover:pl-5 text-xs font-medium text-[#101130] transition-all">
+                                class="block px-5 py-2 hover:bg-slate-50 hover:text-[#1475F7] text-[13.5px] font-medium text-[#101130] whitespace-nowrap transition-colors">
                                 Presentación
                             </a>
                             <a href="/pages/vision-mision-valores.html"
-                                class="block px-4 py-2 hover:bg-slate-50 hover:text-[#1475F7] hover:pl-5 text-xs font-medium text-[#101130] transition-all">
+                                class="block px-5 py-2 hover:bg-slate-50 hover:text-[#1475F7] text-[13.5px] font-medium text-[#101130] whitespace-nowrap transition-colors">
                                 Visión, Misión y Valores
                             </a>
                             <a href="/pages/organizacion-institucional.html"
-                                class="block px-4 py-2 hover:bg-slate-50 hover:text-[#1475F7] hover:pl-5 text-xs font-medium text-[#101130] transition-all">
+                                class="block px-5 py-2 hover:bg-slate-50 hover:text-[#1475F7] text-[13.5px] font-medium text-[#101130] whitespace-nowrap transition-colors">
                                 Organización Institucional
                             </a>
                             <a href="/pages/plana-jerarquica.html"
-                                class="block px-4 py-2 hover:bg-slate-50 hover:text-[#1475F7] hover:pl-5 text-xs font-medium text-[#101130] transition-all">
+                                class="block px-5 py-2 hover:bg-slate-50 hover:text-[#1475F7] text-[13.5px] font-medium text-[#101130] whitespace-nowrap transition-colors">
                                 Plana jerárquica
                             </a>
                             <a href="/pages/plana-docente.html"
-                                class="block px-4 py-2 hover:bg-slate-50 hover:text-[#1475F7] hover:pl-5 text-xs font-medium text-[#101130] transition-all">
+                                class="block px-5 py-2 hover:bg-slate-50 hover:text-[#1475F7] text-[13.5px] font-medium text-[#101130] whitespace-nowrap transition-colors">
                                 Plana docente
                             </a>
                             <a href="/pages/local.html"
-                                class="block px-4 py-2 hover:bg-slate-50 hover:text-[#1475F7] hover:pl-5 text-xs font-medium text-[#101130] transition-all">
+                                class="block px-5 py-2 hover:bg-slate-50 hover:text-[#1475F7] text-[13.5px] font-medium text-[#101130] whitespace-nowrap transition-colors">
                                 Local
                             </a>
                         </div>
@@ -99,33 +99,33 @@
                 <!-- 2. Programas de Estudios -->
                 <li class="relative group h-full flex items-center">
                     <a href="/pages/carreras.html"
-                        class="flex items-center gap-1.5 px-3 py-2 hover:text-[#1475F7] transition-colors whitespace-nowrap">
+                        class="header-nav-link flex items-center gap-1.5 hover:text-[#1475F7] transition-colors whitespace-nowrap">
                         <span>Programas de estudios</span>
-                        <i class="fa-solid fa-chevron-down text-[9px] text-[#8A8B9A] group-hover:text-[#1475F7] group-hover:rotate-180 transition-all duration-200"></i>
+                        <i class="fa-solid fa-chevron-down text-[9px] text-[#333333] group-hover:text-[#1475F7] group-hover:rotate-180 transition-all duration-200"></i>
                     </a>
-                    <span class="absolute bottom-0 left-0 w-0 h-[3px] bg-gradient-to-r from-[#7114EF] to-[#1475F7] group-hover:w-full transition-all duration-300 rounded-t-sm"></span>
+                    <span class="header-hover-bar absolute bottom-0 left-0 w-0 h-[5px] group-hover:w-full transition-all duration-300"></span>
 
                     <!-- Dropdown Menú -->
-                    <div class="absolute left-0 top-full pt-1 hidden group-hover:block w-64 z-50 animate-fadeIn">
+                    <div class="absolute left-0 top-full pt-1 hidden group-hover:block min-w-[260px] w-max z-50 animate-fadeIn">
                         <div class="bg-white rounded-b-md shadow-xl border-t-2 border-[#1475F7] py-2 overflow-hidden ring-1 ring-black/5">
                             <a href="/pages/carreras.html#carrera-web"
-                                class="block px-4 py-2 hover:bg-slate-50 hover:text-[#1475F7] hover:pl-5 text-xs font-medium text-[#101130] transition-all">
+                                class="block px-5 py-2 hover:bg-slate-50 hover:text-[#1475F7] text-[13.5px] font-medium text-[#101130] whitespace-nowrap transition-colors">
                                 Diseño y Programación Web
                             </a>
                             <a href="/pages/carreras.html#carrera-enfermeria"
-                                class="block px-4 py-2 hover:bg-slate-50 hover:text-[#1475F7] hover:pl-5 text-xs font-medium text-[#101130] transition-all">
+                                class="block px-5 py-2 hover:bg-slate-50 hover:text-[#1475F7] text-[13.5px] font-medium text-[#101130] whitespace-nowrap transition-colors">
                                 Enfermería Técnica
                             </a>
                             <a href="/pages/carreras.html#carrera-meca"
-                                class="block px-4 py-2 hover:bg-slate-50 hover:text-[#1475F7] hover:pl-5 text-xs font-medium text-[#101130] transition-all">
+                                class="block px-5 py-2 hover:bg-slate-50 hover:text-[#1475F7] text-[13.5px] font-medium text-[#101130] whitespace-nowrap transition-colors">
                                 Mecatrónica Automotriz
                             </a>
                             <a href="/pages/carreras.html#carrera-alimentos"
-                                class="block px-4 py-2 hover:bg-slate-50 hover:text-[#1475F7] hover:pl-5 text-xs font-medium text-[#101130] transition-all">
+                                class="block px-5 py-2 hover:bg-slate-50 hover:text-[#1475F7] text-[13.5px] font-medium text-[#101130] whitespace-nowrap transition-colors">
                                 Industrias de Alimentos y Bebidas
                             </a>
                             <a href="/pages/carreras.html#carrera-agro"
-                                class="block px-4 py-2 hover:bg-slate-50 hover:text-[#1475F7] hover:pl-5 text-xs font-medium text-[#101130] transition-all">
+                                class="block px-5 py-2 hover:bg-slate-50 hover:text-[#1475F7] text-[13.5px] font-medium text-[#101130] whitespace-nowrap transition-colors">
                                 Producción Agropecuaria
                             </a>
                         </div>
@@ -135,25 +135,25 @@
                 <!-- 3. Admisión y Matrícula -->
                 <li class="relative group h-full flex items-center">
                     <button
-                        class="flex items-center gap-1.5 px-3 py-2 hover:text-[#1475F7] transition-colors whitespace-nowrap cursor-pointer">
+                        class="header-nav-link flex items-center gap-1.5 hover:text-[#1475F7] transition-colors whitespace-nowrap cursor-pointer">
                         <span>Admisión y Matricula</span>
-                        <i class="fa-solid fa-chevron-down text-[9px] text-[#8A8B9A] group-hover:text-[#1475F7] group-hover:rotate-180 transition-all duration-200"></i>
+                        <i class="fa-solid fa-chevron-down text-[9px] text-[#333333] group-hover:text-[#1475F7] group-hover:rotate-180 transition-all duration-200"></i>
                     </button>
-                    <span class="absolute bottom-0 left-0 w-0 h-[3px] bg-gradient-to-r from-[#7114EF] to-[#1475F7] group-hover:w-full transition-all duration-300 rounded-t-sm"></span>
+                    <span class="header-hover-bar absolute bottom-0 left-0 w-0 h-[5px] group-hover:w-full transition-all duration-300"></span>
 
                     <!-- Dropdown Menú -->
-                    <div class="absolute left-0 top-full pt-1 hidden group-hover:block w-52 z-50 animate-fadeIn">
+                    <div class="absolute left-0 top-full pt-1 hidden group-hover:block min-w-[220px] w-max z-50 animate-fadeIn">
                         <div class="bg-white rounded-b-md shadow-xl border-t-2 border-[#1475F7] py-2 overflow-hidden ring-1 ring-black/5">
                             <a href="/pages/admision.html"
-                                class="block px-4 py-2 hover:bg-slate-50 hover:text-[#1475F7] hover:pl-5 text-xs font-medium text-[#101130] transition-all">
+                                class="block px-5 py-2 hover:bg-slate-50 hover:text-[#1475F7] text-[13.5px] font-medium text-[#101130] whitespace-nowrap transition-colors">
                                 Admisión 2026
                             </a>
                             <a href="/pages/matricula.html"
-                                class="block px-4 py-2 hover:bg-slate-50 hover:text-[#1475F7] hover:pl-5 text-xs font-medium text-[#101130] transition-all">
+                                class="block px-5 py-2 hover:bg-slate-50 hover:text-[#1475F7] text-[13.5px] font-medium text-[#101130] whitespace-nowrap transition-colors">
                                 Matricula
                             </a>
-                            <a href="/pages/admision.html#modalidades"
-                                class="block px-4 py-2 hover:bg-slate-50 hover:text-[#1475F7] hover:pl-5 text-xs font-medium text-[#101130] transition-all">
+                            <a href="/pages/becas-y-creditos.html"
+                                class="block px-5 py-2 hover:bg-slate-50 hover:text-[#1475F7] text-[13.5px] font-medium text-[#101130] whitespace-nowrap transition-colors">
                                 Becas y Créditos
                             </a>
                         </div>
@@ -163,33 +163,33 @@
                 <!-- 4. Transparencia -->
                 <li class="relative group h-full flex items-center">
                     <a href="/pages/transparencia.html"
-                        class="flex items-center gap-1.5 px-3 py-2 hover:text-[#1475F7] transition-colors whitespace-nowrap">
+                        class="header-nav-link flex items-center gap-1.5 hover:text-[#1475F7] transition-colors whitespace-nowrap">
                         <span>Transparencia</span>
-                        <i class="fa-solid fa-chevron-down text-[9px] text-[#8A8B9A] group-hover:text-[#1475F7] group-hover:rotate-180 transition-all duration-200"></i>
+                        <i class="fa-solid fa-chevron-down text-[9px] text-[#333333] group-hover:text-[#1475F7] group-hover:rotate-180 transition-all duration-200"></i>
                     </a>
-                    <span class="absolute bottom-0 left-0 w-0 h-[3px] bg-gradient-to-r from-[#7114EF] to-[#1475F7] group-hover:w-full transition-all duration-300 rounded-t-sm"></span>
+                    <span class="header-hover-bar absolute bottom-0 left-0 w-0 h-[5px] group-hover:w-full transition-all duration-300"></span>
 
                     <!-- Dropdown Menú -->
-                    <div class="absolute left-0 top-full pt-1 hidden group-hover:block w-64 z-50 animate-fadeIn">
+                    <div class="absolute left-0 top-full pt-1 hidden group-hover:block min-w-[260px] w-max z-50 animate-fadeIn">
                         <div class="bg-white rounded-b-md shadow-xl border-t-2 border-[#1475F7] py-2 overflow-hidden ring-1 ring-black/5">
                             <a href="/pages/transparencia.html#documentos"
-                                class="block px-4 py-2 hover:bg-slate-50 hover:text-[#1475F7] hover:pl-5 text-xs font-medium text-[#101130] transition-all">
+                                class="block px-5 py-2 hover:bg-slate-50 hover:text-[#1475F7] text-[13.5px] font-medium text-[#101130] whitespace-nowrap transition-colors">
                                 Documentos de Gestión
                             </a>
                             <a href="/pages/transparencia.html#estadisticas"
-                                class="block px-4 py-2 hover:bg-slate-50 hover:text-[#1475F7] hover:pl-5 text-xs font-medium text-[#101130] transition-all">
+                                class="block px-5 py-2 hover:bg-slate-50 hover:text-[#1475F7] text-[13.5px] font-medium text-[#101130] whitespace-nowrap transition-colors">
                                 Estadísticas
                             </a>
                             <a href="/pages/transparencia.html#inversiones"
-                                class="block px-4 py-2 hover:bg-slate-50 hover:text-[#1475F7] hover:pl-5 text-xs font-medium text-[#101130] transition-all">
+                                class="block px-5 py-2 hover:bg-slate-50 hover:text-[#1475F7] text-[13.5px] font-medium text-[#101130] whitespace-nowrap transition-colors">
                                 Inversiones y Recursos Económicos
                             </a>
                             <a href="/pages/contacto.html#contacto-form"
-                                class="block px-4 py-2 hover:bg-slate-50 hover:text-[#1475F7] hover:pl-5 text-xs font-medium text-[#101130] transition-all">
+                                class="block px-5 py-2 hover:bg-slate-50 hover:text-[#1475F7] text-[13.5px] font-medium text-[#101130] whitespace-nowrap transition-colors">
                                 Libro de reclamaciones
                             </a>
                             <a href="/pages/transparencia.html#licenciamiento"
-                                class="block px-4 py-2 hover:bg-slate-50 hover:text-[#1475F7] hover:pl-5 text-xs font-medium text-[#101130] transition-all">
+                                class="block px-5 py-2 hover:bg-slate-50 hover:text-[#1475F7] text-[13.5px] font-medium text-[#101130] whitespace-nowrap transition-colors">
                                 Licenciamiento
                             </a>
                         </div>
@@ -199,17 +199,17 @@
                 <!-- 5. Trámite -->
                 <li class="relative group h-full flex items-center">
                     <a href="/pages/tramites.html"
-                        class="flex items-center gap-1.5 px-3 py-2 hover:text-[#1475F7] transition-colors whitespace-nowrap">
+                        class="header-nav-link flex items-center gap-1.5 hover:text-[#1475F7] transition-colors whitespace-nowrap">
                         <span>Tramite</span>
-                        <i class="fa-solid fa-chevron-down text-[9px] text-[#8A8B9A] group-hover:text-[#1475F7] group-hover:rotate-180 transition-all duration-200"></i>
+                        <i class="fa-solid fa-chevron-down text-[9px] text-[#333333] group-hover:text-[#1475F7] group-hover:rotate-180 transition-all duration-200"></i>
                     </a>
-                    <span class="absolute bottom-0 left-0 w-0 h-[3px] bg-gradient-to-r from-[#7114EF] to-[#1475F7] group-hover:w-full transition-all duration-300 rounded-t-sm"></span>
+                    <span class="header-hover-bar absolute bottom-0 left-0 w-0 h-[5px] group-hover:w-full transition-all duration-300"></span>
 
                     <!-- Dropdown Menú -->
-                    <div class="absolute left-0 top-full pt-1 hidden group-hover:block w-44 z-50 animate-fadeIn">
+                    <div class="absolute left-0 top-full pt-1 hidden group-hover:block min-w-[180px] w-max z-50 animate-fadeIn">
                         <div class="bg-white rounded-b-md shadow-xl border-t-2 border-[#1475F7] py-2 overflow-hidden ring-1 ring-black/5">
                             <a href="/pages/tramites.html"
-                                class="block px-4 py-2 hover:bg-slate-50 hover:text-[#1475F7] hover:pl-5 text-xs font-medium text-[#101130] transition-all">
+                                class="block px-5 py-2 hover:bg-slate-50 hover:text-[#1475F7] text-[13.5px] font-medium text-[#101130] whitespace-nowrap transition-colors">
                                 Tupa
                             </a>
                         </div>
@@ -219,34 +219,34 @@
                 <!-- 6. Contáctanos (Link directo oficial, sin flecha) -->
                 <li class="relative group h-full flex items-center">
                     <a href="/pages/contacto.html"
-                        class="flex items-center px-3 py-2 hover:text-[#1475F7] transition-colors whitespace-nowrap">
+                        class="header-nav-link flex items-center hover:text-[#1475F7] transition-colors whitespace-nowrap">
                         <span>Contáctanos</span>
                     </a>
-                    <span class="absolute bottom-0 left-0 w-0 h-[3px] bg-gradient-to-r from-[#7114EF] to-[#1475F7] group-hover:w-full transition-all duration-300 rounded-t-sm"></span>
+                    <span class="header-hover-bar absolute bottom-0 left-0 w-0 h-[5px] group-hover:w-full transition-all duration-300"></span>
                 </li>
 
                 <!-- 7. Servicios -->
                 <li class="relative group h-full flex items-center">
                     <a href="/pages/servicios.html"
-                        class="flex items-center gap-1.5 px-3 py-2 hover:text-[#1475F7] transition-colors whitespace-nowrap">
+                        class="header-nav-link flex items-center gap-1.5 hover:text-[#1475F7] transition-colors whitespace-nowrap">
                         <span>Servicios</span>
-                        <i class="fa-solid fa-chevron-down text-[9px] text-[#8A8B9A] group-hover:text-[#1475F7] group-hover:rotate-180 transition-all duration-200"></i>
+                        <i class="fa-solid fa-chevron-down text-[9px] text-[#333333] group-hover:text-[#1475F7] group-hover:rotate-180 transition-all duration-200"></i>
                     </a>
-                    <span class="absolute bottom-0 left-0 w-0 h-[3px] bg-gradient-to-r from-[#7114EF] to-[#1475F7] group-hover:w-full transition-all duration-300 rounded-t-sm"></span>
+                    <span class="header-hover-bar absolute bottom-0 left-0 w-0 h-[5px] group-hover:w-full transition-all duration-300"></span>
 
                     <!-- Dropdown Menú -->
-                    <div class="absolute left-0 top-full pt-1 hidden group-hover:block w-60 z-50 animate-fadeIn">
+                    <div class="absolute left-0 top-full pt-1 hidden group-hover:block min-w-[240px] w-max z-50 animate-fadeIn">
                         <div class="bg-white rounded-b-md shadow-xl border-t-2 border-[#1475F7] py-2 overflow-hidden ring-1 ring-black/5">
                             <a href="/pages/servicios.html#biblioteca"
-                                class="block px-4 py-2 hover:bg-slate-50 hover:text-[#1475F7] hover:pl-5 text-xs font-medium text-[#101130] transition-all">
+                                class="block px-5 py-2 hover:bg-slate-50 hover:text-[#1475F7] text-[13.5px] font-medium text-[#101130] whitespace-nowrap transition-colors">
                                 Biblioteca
                             </a>
                             <a href="/pages/servicios.html#servicios-complementarios"
-                                class="block px-4 py-2 hover:bg-slate-50 hover:text-[#1475F7] hover:pl-5 text-xs font-medium text-[#101130] transition-all">
+                                class="block px-5 py-2 hover:bg-slate-50 hover:text-[#1475F7] text-[13.5px] font-medium text-[#101130] whitespace-nowrap transition-colors">
                                 Servicios complementarios
                             </a>
                             <a href="/pages/servicios.html#bolsa-laboral"
-                                class="block px-4 py-2 hover:bg-slate-50 hover:text-[#1475F7] hover:pl-5 text-xs font-medium text-[#101130] transition-all">
+                                class="block px-5 py-2 hover:bg-slate-50 hover:text-[#1475F7] text-[13.5px] font-medium text-[#101130] whitespace-nowrap transition-colors">
                                 Bolsa Laboral
                             </a>
                         </div>
@@ -256,21 +256,21 @@
                 <!-- 8. Otras Páginas -->
                 <li class="relative group h-full flex items-center">
                     <button
-                        class="flex items-center gap-1.5 px-3 py-2 hover:text-[#1475F7] transition-colors whitespace-nowrap cursor-pointer">
+                        class="header-nav-link flex items-center gap-1.5 hover:text-[#1475F7] transition-colors whitespace-nowrap cursor-pointer">
                         <span>Otras páginas</span>
-                        <i class="fa-solid fa-chevron-down text-[9px] text-[#8A8B9A] group-hover:text-[#1475F7] group-hover:rotate-180 transition-all duration-200"></i>
+                        <i class="fa-solid fa-chevron-down text-[9px] text-[#333333] group-hover:text-[#1475F7] group-hover:rotate-180 transition-all duration-200"></i>
                     </button>
-                    <span class="absolute bottom-0 left-0 w-0 h-[3px] bg-gradient-to-r from-[#7114EF] to-[#1475F7] group-hover:w-full transition-all duration-300 rounded-t-sm"></span>
+                    <span class="header-hover-bar absolute bottom-0 left-0 w-0 h-[5px] group-hover:w-full transition-all duration-300"></span>
 
                     <!-- Dropdown Menú -->
-                    <div class="absolute right-0 top-full pt-1 hidden group-hover:block w-52 z-50 animate-fadeIn">
+                    <div class="absolute right-0 top-full pt-1 hidden group-hover:block min-w-[220px] w-max z-50 animate-fadeIn">
                         <div class="bg-white rounded-b-md shadow-xl border-t-2 border-[#1475F7] py-2 overflow-hidden ring-1 ring-black/5">
                             <a href="/pages/transparencia.html"
-                                class="block px-4 py-2 hover:bg-slate-50 hover:text-[#1475F7] hover:pl-5 text-xs font-medium text-[#101130] transition-all">
+                                class="block px-5 py-2 hover:bg-slate-50 hover:text-[#1475F7] text-[13.5px] font-medium text-[#101130] whitespace-nowrap transition-colors">
                                 Links Institucionales
                             </a>
                             <a href="/pages/noticias.html"
-                                class="block px-4 py-2 hover:bg-slate-50 hover:text-[#1475F7] hover:pl-5 text-xs font-medium text-[#101130] transition-all">
+                                class="block px-5 py-2 hover:bg-slate-50 hover:text-[#1475F7] text-[13.5px] font-medium text-[#101130] whitespace-nowrap transition-colors">
                                 Noticias
                             </a>
                         </div>
@@ -333,7 +333,7 @@
                 <div class="hidden pl-4 py-1 space-y-1">
                     <a href="/pages/admision.html" class="block px-3 py-1.5 text-xs text-slate-600 hover:text-[#1475F7]">Admisión 2026</a>
                     <a href="/pages/matricula.html" class="block px-3 py-1.5 text-xs text-slate-600 hover:text-[#1475F7]">Matricula</a>
-                    <a href="/pages/admision.html#modalidades" class="block px-3 py-1.5 text-xs text-slate-600 hover:text-[#1475F7]">Becas y Créditos</a>
+                    <a href="/pages/becas-y-creditos.html" class="block px-3 py-1.5 text-xs text-slate-600 hover:text-[#1475F7]">Becas y Créditos</a>
                 </div>
             </div>
 

@@ -3,6 +3,11 @@
  * Replica fiel, interactiva y modular de https://iesphuanta.edu.pe/
  */
 
+// Sincroniza el esquema cromático del header según ruta (landing vs páginas internas)
+if (window.location.pathname.includes('/pages/')) {
+    document.documentElement.classList.add('is-inner-page');
+}
+
 // ==========================================
 // 1. CARGADOR MODULAR DE COMPONENTES
 // ==========================================
@@ -424,6 +429,43 @@ function initLocalCarousel() {
 }
 
 // ==========================================
+// 7C. ACORDEONES OFICIALES (.ct-accordion1)
+// ==========================================
+function initAccordions() {
+    document.querySelectorAll('.ct-accordion1').forEach((accordion) => {
+        const items = Array.from(accordion.querySelectorAll('.ct-accordion-item'));
+        items.forEach((item) => {
+            const title = item.querySelector('.ct-ac-title');
+            if (!title) return;
+
+            const trigger = title.querySelector('.ct-ac-title-text') || title;
+            trigger.setAttribute('aria-expanded', item.classList.contains('active') ? 'true' : 'false');
+
+            title.addEventListener('click', (e) => {
+                e.preventDefault();
+                const isActive = item.classList.contains('active');
+
+                items.forEach((other) => {
+                    other.classList.remove('active');
+                    const otherTitle = other.querySelector('.ct-ac-title');
+                    if (otherTitle) {
+                        otherTitle.classList.remove('active');
+                        const otherTrigger = otherTitle.querySelector('.ct-ac-title-text') || otherTitle;
+                        otherTrigger.setAttribute('aria-expanded', 'false');
+                    }
+                });
+
+                if (!isActive) {
+                    item.classList.add('active');
+                    title.classList.add('active');
+                    trigger.setAttribute('aria-expanded', 'true');
+                }
+            });
+        });
+    });
+}
+
+// ==========================================
 // 7B. CURSOR SEGUIDOR OFICIAL (.ct-cursor)
 // ==========================================
 function initCustomCursor() {
@@ -646,6 +688,7 @@ async function loadAllComponents() {
     initCounters();
     initTestimonialsCarousel();
     initLocalCarousel();
+    initAccordions();
     initCustomCursor();
 }
 

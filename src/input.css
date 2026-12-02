@@ -2030,3 +2030,196 @@ body.page-mision-vision #mision-vision .mision-vision-intro {
 .local-dot.active::after {
   opacity: 1;
 }
+
+/* ==========================================================================
+   ELEMENTOR ITFIRM THEME: .ct-accordion1.style2 & Tablas Admisión 2026
+   ========================================================================== */
+.ct-accordion1 .ct-accordion-item + .ct-accordion-item {
+  margin-top: 20px;
+}
+
+.ct-accordion1 .ct-ac-title {
+  position: relative;
+  font-family: 'Fira Sans', sans-serif;
+}
+
+.ct-accordion1 .ct-ac-title .ct-ac-title-text {
+  position: relative;
+  display: block;
+  padding: 13px 20px 13px 44px;
+  border: 1px solid #888888;
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #666666;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.ct-accordion1.style2 .ct-ac-title .ct-ac-title-text {
+  background-color: #fafafa;
+  border-color: #eaeaea;
+  font-size: 18px;
+  font-weight: 600;
+  color: #08203a;
+}
+
+.ct-accordion1.style2 .ct-ac-title.active .ct-ac-title-text,
+.ct-accordion1.style2 .ct-ac-title:hover .ct-ac-title-text {
+  color: #ffffff;
+  background-color: #0f67f6;
+  border-color: #0f67f6;
+}
+
+.ct-accordion1 .ct-accordion-icon-plus {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  width: 14px;
+  height: 14px;
+  transform: translateY(-50%);
+}
+
+.ct-accordion1 .ct-accordion-icon-plus::before,
+.ct-accordion1 .ct-accordion-icon-plus::after {
+  content: '';
+  position: absolute;
+  background-color: #333333;
+  border-radius: 3px;
+  transition: transform 0.3s cubic-bezier(0.24, 0.74, 0.58, 1), opacity 0.3s cubic-bezier(0.24, 0.74, 0.58, 1), background-color 0.25s ease;
+}
+
+.ct-accordion1 .ct-accordion-icon-plus::before {
+  width: 2px;
+  height: 14px;
+  top: 0;
+  left: 6px;
+}
+
+.ct-accordion1 .ct-accordion-icon-plus::after {
+  width: 14px;
+  height: 2px;
+  top: 6px;
+  left: 0;
+}
+
+.ct-accordion1 .ct-ac-title.active .ct-ac-title-text .ct-accordion-icon-plus::before,
+.ct-accordion1 .ct-ac-title:hover .ct-ac-title-text .ct-accordion-icon-plus::before {
+  transform: rotate(90deg);
+  opacity: 0;
+}
+
+.ct-accordion1 .ct-ac-title.active .ct-ac-title-text .ct-accordion-icon-plus::before,
+.ct-accordion1 .ct-ac-title.active .ct-ac-title-text .ct-accordion-icon-plus::after,
+.ct-accordion1 .ct-ac-title:hover .ct-ac-title-text .ct-accordion-icon-plus::before,
+.ct-accordion1 .ct-ac-title:hover .ct-ac-title-text .ct-accordion-icon-plus::after {
+  background-color: #ffffff;
+}
+
+.ct-accordion1 .ct-ac-content {
+  display: none;
+  padding-top: 20px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #666666;
+}
+
+.ct-accordion1 .ct-accordion-item.active .ct-ac-content {
+  display: block;
+}
+
+.admision-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #383838;
+}
+
+.admision-table th,
+.admision-table td {
+  border: 1px solid #ececf0;
+  padding: 13px 14px;
+  vertical-align: middle;
+}
+
+.admision-table-compact th,
+.admision-table-compact td {
+  font-size: 13px;
+  line-height: 1.45;
+  padding: 12px 10px;
+}
+
+.admision-btn-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fira Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff !important;
+  padding: 14px 36px;
+  line-height: 1.4;
+  border: none;
+  border-radius: 0;
+  background-image: linear-gradient(90deg, #006cff 0%, #1227b8 50%, #006cff);
+  background-size: 200% 100%;
+  background-position: 0% 0%;
+  transition: background-position 0.25s linear, transform 0.2s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.admision-btn-cta:hover {
+  background-position: 100% 0%;
+}
+
+/* ==========================================================================
+   HEADER OFICIAL: Gradiente dinámico por página + Tipografía 16px Bold
+   - Landing (/): Púrpura <-> Azul (#1475F7 -> #7114EF)
+   - Páginas internas (/pages/): Azul oficial (#006cff -> #1227b8)
+   ========================================================================== */
+:root {
+  --header-brand-from: #1475F7;
+  --header-brand-to: #7114EF;
+  --header-bar-from: #7114EF;
+  --header-bar-to: #1475F7;
+}
+
+html.is-inner-page {
+  --header-brand-from: #006cff;
+  --header-brand-to: #1227b8;
+  --header-bar-from: #006cff;
+  --header-bar-to: #1227b8;
+}
+
+.header-logo-trapecio {
+  background-image: linear-gradient(to right, var(--header-brand-from), var(--header-brand-to));
+  clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 100%, 0 100%);
+}
+
+.header-hover-bar {
+  background-image: linear-gradient(to right, var(--header-bar-from), var(--header-bar-to));
+}
+
+html.is-inner-page .header-topbar-icon {
+  background-image: none !important;
+  -webkit-text-fill-color: #006CFF !important;
+  color: #006CFF !important;
+}
+
+.header-nav-link {
+  font-family: 'Poppins', sans-serif;
+  font-size: 15.5px;
+  font-weight: 500;
+  color: #101130;
+  padding: 8px 10px;
+}
+
+@media (min-width: 1400px) {
+  .header-nav-link {
+    padding: 8px 14px;
+  }
+}

@@ -122,9 +122,11 @@ La página principal replica exactamente las secciones de `https://iesphuanta.ed
   * `pages/plana-jerarquica.html` — *Plana jerárquica* (Director General `director-esau.png` + directorio de 12 autoridades y coordinadores).
   * `pages/plana-docente.html` — *Plana docente* (6 tablas zebra por programa/área con colores oficiales y enlaces `Ver` a CVs).
   * `pages/local.html` — *Locales* (`h3-bg-slider1.jpg`, subrayado ondulado `.ct-highlight-wave` y carrusel `#local-gallery-carousel`).
+  * `pages/admision.html` — *Admisión 2026* (5 tarjetas `.ct-fancy-box-layout5`, requisitos en 2 columnas, tabla de costos, acordeón `.ct-accordion1.style2`, cuadro de vacantes, cronograma y CTA sobre `team-bg-section.png`).
+  * `pages/matricula.html` — *Matrícula* (definición, requisitos `.ct-fancy-box-layout1.style2`, tarifario de matrícula, reserva de matrícula sobre `team-bg-section.png` y aviso de fechas).
+  * `pages/becas-y-creditos.html` — *Becas y Créditos* (introducción, 5 bloques `.ct-fancy-box-layout1.style2` + tablas de becados por primeros puestos y banda inferior `team-bg-section.png`).
 * **Pendientes / Por alinear con el sitio oficial** (siguiente fase para continuar):
   * *Programas de estudios* (`pages/carreras.html` o páginas individuales por carrera)
-  * *Admisión y Matrícula* (`pages/admision.html`, `pages/matricula.html`)
   * *Transparencia* (`pages/transparencia.html`)
   * *Trámite* (`pages/tramites.html`)
   * *Contáctanos* (`pages/contacto.html`)
@@ -214,7 +216,10 @@ IESPH-VANILLA/
 │   ├── plana-jerarquica.html (completada)
 │   ├── plana-docente.html   (completada)
 │   ├── local.html           (completada)
-│   └── (admision, carreras, contacto, eventos, galeria, matricula, noticias, servicios, tramites, transparencia)
+│   ├── admision.html        (completada)
+│   ├── matricula.html       (completada)
+│   ├── becas-y-creditos.html (completada)
+│   └── (carreras, contacto, eventos, galeria, noticias, servicios, tramites, transparencia)
 ├── scripts/
 │   └── build.js             # Compilador e inyector de componentes para /dist
 ├── src/
