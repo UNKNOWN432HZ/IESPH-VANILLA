@@ -287,6 +287,19 @@ h6,
   -webkit-text-fill-color: #32DA12;
 }
 
+.ct-fancy-box-biblioteca .item--icon i {
+  background-image: linear-gradient(to right, #006cff, #1227b8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.ct-fancy-box-biblioteca .item--inner {
+  padding: 36px 24px;
+  box-shadow: 0 12px 45px rgba(3, 0, 44, 0.08);
+}
+
 /* ==========================================================================
    ELEMENTOR ITFIRM THEME: ct-video-button style1 & ct-counter-layout2 style1
    Fiel al código de producción oficial del IESPH
@@ -699,6 +712,98 @@ h6,
   }
   .ct-sub-line-right span::before {
     width: 48px;
+  }
+}
+
+.ct-fancy-box-layout1 .item--inner {
+  display: flex;
+  flex-wrap: nowrap;
+}
+
+.ct-fancy-box-layout1 .item--icon {
+  line-height: 1;
+  min-width: 50px;
+  margin-right: 24px;
+}
+
+.ct-fancy-box-layout1 .item--icon i {
+  font-size: 50px;
+}
+
+.ct-fancy-box-layout1 .item--title {
+  margin-bottom: 6px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #08203a;
+  font-family: 'Poppins', sans-serif;
+}
+
+.ct-fancy-box-layout1 .item--description {
+  font-size: 15px;
+  line-height: 25px;
+  color: #666666;
+}
+
+.ct-fancy-box-layout1.style1 .item--inner {
+  align-items: flex-start;
+}
+
+.ct-fancy-box-layout1.style1 .item--icon i {
+  background-color: transparent;
+  background-image: linear-gradient(to right, #006cff, #1227b8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  display: inline-block;
+}
+
+.ct-contact-heading-wrap {
+  padding: 0;
+}
+
+@media (min-width: 1025px) {
+  .ct-contact-heading-wrap {
+    padding: 0 5% 0 8%;
+  }
+}
+
+.ct-contact-cards-col {
+  width: 100%;
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .ct-contact-cards-col {
+    width: 38%;
+  }
+}
+
+.ct-contact-card {
+  background-color: #EDF2FAB3;
+  padding: 33px 50px 57px 50px;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ct-contact-card--first {
+  padding-bottom: 32px;
+}
+
+.ct-contact-card:hover {
+  background-color: #EDF2FA;
+  box-shadow: 0 10px 25px rgba(15, 34, 58, 0.06);
+}
+
+@media (max-width: 1024px) {
+  .ct-contact-card,
+  .ct-contact-card--first {
+    padding: 20px;
+  }
+  .ct-fancy-box-layout1.style1 .item--icon {
+    min-width: 36px;
+    margin-right: 16px;
+  }
+  .ct-fancy-box-layout1.style1 .item--icon i {
+    font-size: 36px;
   }
 }
 
@@ -2655,4 +2760,163 @@ html.is-inner-page .header-topbar-icon {
 .stats-table thead th {
   font-weight: 600;
   color: #333333;
+}
+
+/* ==========================================================================
+   ELEMENTOR ITFIRM THEME: ct-blog-grid / ct-blog-carousel-layout1 (Noticias)
+   Sin colisión hacia arriba cuando los títulos son extensos
+   ========================================================================== */
+.ct-blog-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 24px;
+}
+
+.ct-blog-card .item--featured {
+  position: relative;
+  overflow: hidden;
+  border-radius: 3px;
+  aspect-ratio: 600 / 413;
+}
+
+.ct-blog-card .item--featured img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.ct-blog-card:hover .item--featured img {
+  transform: scale(1.05);
+}
+
+.ct-blog-card .item--holder-wrap {
+  position: relative;
+  margin: -42px 15px 0 15px;
+  z-index: 10;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.ct-blog-card .item--holder {
+  position: relative;
+  flex: 1 1 auto;
+  padding: 32px 20px 26px;
+  transition: transform 0.3s cubic-bezier(0.24, 0.74, 0.58, 1);
+}
+
+.ct-blog-card .item--holder::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: #ffffff;
+  clip-path: polygon(0 14px, 100% 0, 100% 100%, 0 100%);
+  -webkit-clip-path: polygon(0 14px, 100% 0, 100% 100%, 0 100%);
+  transition: opacity 0.3s cubic-bezier(0.24, 0.74, 0.58, 1);
+}
+
+.ct-blog-card .item--holder::after {
+  content: '';
+  position: absolute;
+  inset: 14px 0 0 0;
+  z-index: -2;
+  box-shadow: 0 10px 25px rgba(12, 12, 12, 0.08);
+}
+
+.ct-blog-card .item--holder-hover {
+  position: absolute;
+  inset: 0;
+  padding: 32px 20px 36px;
+  z-index: 2;
+  opacity: 0;
+  transform: scaleY(0);
+  transform-origin: bottom center;
+  transition: transform 0.3s cubic-bezier(0.24, 0.74, 0.58, 1), opacity 0.3s cubic-bezier(0.24, 0.74, 0.58, 1);
+}
+
+.ct-blog-card .item--holder-hover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: linear-gradient(to right, #7114EF, #1475F7);
+  opacity: 0.94;
+  clip-path: polygon(0 14px, 100% 0, 100% 100%, 0 100%);
+  -webkit-clip-path: polygon(0 14px, 100% 0, 100% 100%, 0 100%);
+}
+
+.ct-blog-card:hover .item--holder-hover {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+.ct-blog-card .item--meta {
+  list-style: none;
+  margin: 0 0 8px 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 13px;
+  color: #888888;
+}
+
+.ct-blog-card .item--meta i {
+  margin-right: 5px;
+  color: #888888;
+}
+
+.ct-blog-card .item--title {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #08203a;
+}
+
+.ct-blog-card .item--holder-hover .item--title {
+  color: #ffffff;
+}
+
+.ct-blog-card .item--readmore {
+  position: absolute;
+  left: 50%;
+  bottom: -44px;
+  transform: translateX(-50%);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s cubic-bezier(0.24, 0.74, 0.58, 1);
+  z-index: 20;
+}
+
+.ct-blog-card:hover .item--readmore {
+  opacity: 1;
+  visibility: visible;
+  bottom: -20px;
+}
+
+.ct-blog-card .btn-readmore {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 24px;
+  line-height: 42px;
+  border-radius: 5px;
+  background-color: #9f60f4;
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(159, 96, 244, 0.35);
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.ct-blog-card .btn-readmore:hover {
+  background-color: #7114EF;
+  transform: translateY(-2px);
 }

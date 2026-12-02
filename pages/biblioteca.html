@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca — IESPH</title>
+    <meta name="description"
+        content="Biblioteca Virtual del Instituto de Educación Superior Público 'Huanta' (IESPH): acceso a Biblioteca IES HUANTA y Biblioteca DREA.">
+
+    <!-- Google Fonts: Fira Sans, Roboto, Nunito, Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700;800&family=Nunito:wght@300;400;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Flaticon Icon Fonts Locales -->
+    <link rel="stylesheet" href="../css/flaticon.css">
+    <link rel="stylesheet" href="../css/flaticon2.css">
+
+    <!-- Tailwind Compiled CSS -->
+    <link rel="stylesheet" href="../css/styles.css">
+
+    <link rel="icon" type="image/png" href="/assets/logo.png">
+</head>
+
+<body class="bg-white text-[#383838] antialiased">
+
+    <!-- NAVBAR COMPONENT REUTILIZABLE -->
+    <div data-include="/components/navbar.html"></div>
+
+    <main>
+        <!-- PAGE TITLE BANNER OFICIAL -->
+        <section id="ct-pagetitle" style="background-image: url('/assets/images/pagetitle-bg.jpg');">
+            <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div class="ct-page-title-holder">
+                    <h1 class="ct-page-title">Biblioteca</h1>
+                </div>
+                <ul class="ct-breadcrumb" aria-label="Breadcrumb">
+                    <li><a class="breadcrumb-entry" href="/index.html">Home</a></li>
+                    <li><span class="breadcrumb-separator" aria-hidden="true"><i class="fa-solid fa-angles-right"></i></span></li>
+                    <li><span class="breadcrumb-entry">Biblioteca</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SECCIÓN INTRODUCTORIA: BIBLIOTECA VIRTUAL -->
+        <section class="bg-white pt-[60px] pb-[130px]">
+            <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <span class="block text-[#1475F7] font-['Poppins'] font-bold text-[15px] tracking-wide mb-1">
+                        Biblioteca
+                    </span>
+                    <h2 class="font-['Poppins'] font-bold text-[32px] sm:text-[38px] lg:text-[42px] leading-[1.2] text-[#08203a]">
+                        Virtual
+                    </h2>
+                    <div class="w-[60px] h-[2px] bg-[#0F67F6] mx-auto mt-[12px] mb-[26px]"></div>
+                </div>
+
+                <p class="font-['Nunito'] text-[#383838] text-[15px] leading-[1.75] text-justify">
+                    La Biblioteca del Instituto de Educación Superior Público Huanta es un espacio destinado a facilitar el
+                    acceso a recursos y conocimientos que enriquecen la formación académica y profesional de sus
+                    estudiantes y egresados. Esta biblioteca desempeña un papel esencial en el aprendizaje y desarrollo
+                    de los alumnos, brindando recursos para investigaciones, estudios y proyectos, y contribuyendo a la
+                    difusión de la información y el conocimiento. Además, colabora con la comunidad educativa al ofrecer
+                    servicios y asesoramiento en la búsqueda de materiales bibliográficos relevantes para su crecimiento
+                    académico.
+                </p>
+            </div>
+        </section>
+
+        <!-- BANDA INFERIOR CON TRAMA DE CIRCUITOS Y 2 TARJETAS FLOTANTES (.ct-fancy-box-layout5) -->
+        <section class="relative flow-root bg-bottom bg-no-repeat bg-cover pt-[0px] pb-[85px]"
+            style="background-image: url('/assets/images/team-bg-section.png'), url('https://iesphuanta.edu.pe/wp-content/uploads/2021/10/team-bg-section.png');">
+            <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 -mt-[86px] relative z-10">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-[30px]">
+
+                    <!-- Tarjeta 1: Biblioteca IES HUANTA -->
+                    <div class="ct-fancy-box ct-fancy-box-layout5 ct-fancy-box-biblioteca">
+                        <div class="item--inner">
+                            <div class="item--icon" aria-hidden="true">
+                                <i class="fas fa-book-open"></i>
+                            </div>
+                            <h3 class="item--title font-['Poppins']">
+                                Biblioteca IES HUANTA
+                            </h3>
+                            <a class="item--link" href="https://biblioteca.iestphuanta.edu.pe/login/" target="_blank"
+                                rel="noopener noreferrer" aria-label="Ingresar a Biblioteca IES HUANTA"></a>
+                            <div class="item--overlay"></div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 2: Biblioteca DREA -->
+                    <div class="ct-fancy-box ct-fancy-box-layout5 ct-fancy-box-biblioteca">
+                        <div class="item--inner">
+                            <div class="item--icon" aria-hidden="true">
+                                <i class="fas fa-book-open"></i>
+                            </div>
+                            <h3 class="item--title font-['Poppins']">
+                                Biblioteca DREA
+                            </h3>
+                            <a class="item--link" href="https://ayacucho.tubiblioteca.com.pe/login" target="_blank"
+                                rel="noopener noreferrer" aria-label="Ingresar a Biblioteca DREA"></a>
+                            <div class="item--overlay"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER COMPONENT REUTILIZABLE -->
+    <div data-include="/components/footer.html"></div>
+
+    <!-- SCRIPT LOADER -->
+    <script src="../js/app.js"></script>
+
+</body>
+
+</html>

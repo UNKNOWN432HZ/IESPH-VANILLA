@@ -136,12 +136,17 @@ La página principal replica exactamente las secciones de `https://iesphuanta.ed
   * `pages/libro-de-reclamaciones.html` — *Libro de reclamaciones* (Menú *Transparencia*: definición de reclamo/queja según Ley N° 29571, horario de atención y correo electrónico institucional sobre banda inferior `team-bg-section.png`).
   * `pages/licenciamiento.html` — *Licenciamiento* (Menú *Transparencia*: insignia institucional, declaración de licenciamiento de los 5 programas y botón `.ct-btn-doc` a la RM N° 371-2025-MINEDU).
   * `pages/tramites.html` — *Tupa* (Menú *Tramite*: Texto Único de Procedimientos Administrativos y botón `.ct-btn-doc` al PDF `TUPA.pdf` sobre banda inferior `team-bg-section.png`).
+  * `pages/contacto.html` — *Contáctanos* (fondo `bg-section-contact.jpg`, `.svg-right`, título `Contáctenos` en `#122ABA`, 3 tarjetas `.ct-fancy-box-layout1.style1` sobre `#EDF2FAB3` con Flaticon y mapa Google Maps full-width).
+  * `pages/biblioteca.html` — *Biblioteca* (Menú *Servicios*: encabezado `Biblioteca / Virtual`, divisor azul `#0F67F6`, 2 tarjetas `.ct-fancy-box-layout5` superpuestas con `-mt-[86px]` hacia `Biblioteca IES HUANTA` y `Biblioteca DREA` sobre `team-bg-section.png`).
+  * `pages/servicios-complementarios.html` — *Servicios complementarios* (Menú *Servicios*: encabezado centrado, grilla 2×2 con `.ct-sub-line-right`, cajas `.ct-fancy-box-layout1.style2` y banda inferior `team-bg-section.png`).
+  * `pages/bolsa-laboral.html` — *Bolsa Laboral* (Menú *Servicios*: encabezado `Bolsa / Laboral`, divisor azul `#0F67F6`, tarjeta `.ct-fancy-box-layout5` full-width superpuesta con `-mt-[86px]` hacia `bolsalaboral2024.iestphuanta.edu.pe` sobre `team-bg-section.png`).
+  * `pages/links-institucionales.html` — *Links Institucionales* (Menú *Otras páginas*: 4 logos oficiales de Sistemas del MINEDU y 5 botones `.ct-btn-doc` de Sistemas Institucionales).
+  * `pages/noticias.html` — *Noticias* (Menú *Otras páginas*: encabezado `Noticias / IES – HUANTA`, divisor `#0F67F6` y grilla 4 columnas `.ct-blog-card` con tarjetas diagonales e imágenes oficiales locales sin superposición de texto).
 * **Pendientes / Por alinear con el sitio oficial** (siguiente fase para continuar):
   * *Programas de estudios — vista general* (`pages/carreras.html`)
   * *Transparencia* (`pages/transparencia.html`)
-  * *Contáctanos* (`pages/contacto.html`)
   * *Servicios* (`pages/servicios.html`)
-  * *Otras páginas* (`pages/noticias.html`, `pages/eventos.html`, `pages/galeria.html`)
+  * *Otras páginas* (`pages/eventos.html`, `pages/galeria.html`)
 
 ---
 
