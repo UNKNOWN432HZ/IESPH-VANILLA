@@ -147,7 +147,8 @@ En el archivo `package.json` dispones de los siguientes comandos:
 | Comando | Acción |
 | :--- | :--- |
 | `npm start` | Inicia el servidor local (`scripts/server.js`) en [http://localhost:3000](http://localhost:3000). |
-| `npm run dev` | Compila Tailwind CSS hacia `css/styles.css` observando cambios en tiempo real (`--watch`). |
+| `npm run dev` | Levanta simultáneamente el servidor web (`http://localhost:3000`) y el observador Tailwind CSS (`--watch`) vía `scripts/dev.js`. |
+| `npm run dev:css` | Compila Tailwind CSS hacia `css/styles.css` en modo `--watch`. |
 | `npm run build:css` | Compila y minifica únicamente `src/input.css` hacia `css/styles.css`. |
 | `npm run build` | **Compilación para producción (`scripts/build.js`):** inyecta componentes estáticamente, genera `dist/css/bundle.min.css`, `dist/js/bundle.min.js`, copia `assets/` y `fonts/`, y minifica los HTML. |
 | `npm run serve:dist` | Levanta el servidor local sirviendo `dist/` en el puerto 8080. |

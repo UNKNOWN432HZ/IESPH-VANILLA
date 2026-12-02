@@ -142,11 +142,7 @@ La página principal replica exactamente las secciones de `https://iesphuanta.ed
   * `pages/bolsa-laboral.html` — *Bolsa Laboral* (Menú *Servicios*: encabezado `Bolsa / Laboral`, divisor azul `#0F67F6`, tarjeta `.ct-fancy-box-layout5` full-width superpuesta con `-mt-[86px]` hacia `bolsalaboral2024.iestphuanta.edu.pe` sobre `team-bg-section.png`).
   * `pages/links-institucionales.html` — *Links Institucionales* (Menú *Otras páginas*: 4 logos oficiales de Sistemas del MINEDU y 5 botones `.ct-btn-doc` de Sistemas Institucionales).
   * `pages/noticias.html` — *Noticias* (Menú *Otras páginas*: encabezado `Noticias / IES – HUANTA`, divisor `#0F67F6` y grilla 4 columnas `.ct-blog-card` con tarjetas diagonales e imágenes oficiales locales sin superposición de texto).
-* **Pendientes / Por alinear con el sitio oficial** (siguiente fase para continuar):
-  * *Programas de estudios — vista general* (`pages/carreras.html`)
-  * *Transparencia* (`pages/transparencia.html`)
-  * *Servicios* (`pages/servicios.html`)
-  * *Otras páginas* (`pages/eventos.html`, `pages/galeria.html`)
+  * *(Estandarizadas con `#ct-pagetitle`, `flaticon.css` y favicon local `/assets/logo.png`: `carreras.html`, `transparencia.html`, `servicios.html`, `galeria.html`, `eventos.html`; pendientes solo si se requiere réplica visual adicional)*
 
 ---
 
@@ -251,6 +247,7 @@ IESPH-VANILLA/
 │   └── (pendientes por alinear: carreras, servicios, transparencia, eventos, galeria)
 ├── scripts/
 │   ├── build.js             # Compilador, inyector de componentes y minificador para /dist
+│   ├── dev.js               # Lanzador combinado de servidor web local + Tailwind --watch
 │   ├── server.js            # Servidor HTTP local para desarrollo y /dist
 │   └── validate.js          # Validación automática de enlaces, includes, assets y dist/
 ├── src/
@@ -263,14 +260,19 @@ IESPH-VANILLA/
 
 ## 7. Comandos Operativos del Repositorio
 
-* **Iniciar Servidor Local**:
+* **Modo Desarrollo Completo (Servidor Web + Watch CSS)**:
+  ```bash
+  npm run dev
+  # Levanta http://localhost:3000 junto con compilación continua Tailwind v4 (--watch)
+  ```
+* **Iniciar Solo Servidor Local**:
   ```bash
   npm start
   # Servidor disponible en http://localhost:3000
   ```
-* **Compilación de Estilos (Modo Observador / Watch)**:
+* **Compilación de Estilos (Solo Watch CSS)**:
   ```bash
-  npm run dev
+  npm run dev:css
   # Compila Tailwind v4 en vivo desde src/input.css a css/styles.css
   ```
 * **Compilación Rápida de CSS (Tras cada cambio puntual)**:

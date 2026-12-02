@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node scripts/server.js",
     "serve:dist": "node scripts/server.js --dist",
-    "dev": "tailwindcss -i ./src/input.css -o ./css/styles.css --watch",
+    "dev": "node scripts/dev.js",
     "build": "node scripts/build.js",
     "build:css": "tailwindcss -i ./src/input.css -o ./css/styles.css --minify",
     "dev:css": "tailwindcss -i ./src/input.css -o ./css/styles.css --watch",
