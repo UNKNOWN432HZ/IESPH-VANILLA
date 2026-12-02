@@ -54,14 +54,14 @@ for (const filePath of htmlFiles) {
     }
 }
 
-// 3. Verificar fuentes Flaticon y estilos compilados
-for (const reqFile of ['css/styles.css', 'css/flaticon.css', 'css/flaticon2.css', 'fonts/flaticon.woff2', 'fonts/flaticon2.woff2']) {
+// 3. Verificar fuentes Flaticon, estilos compilados y SEO básico
+for (const reqFile of ['css/styles.css', 'css/flaticon.css', 'css/flaticon2.css', 'fonts/flaticon.woff2', 'fonts/flaticon2.woff2', 'robots.txt', 'sitemap.xml']) {
     checkExists(reqFile, 'estructura base');
 }
 
-// 4. Si existe dist/, validar que esté completo (incluidas fuentes)
+// 4. Si existe dist/, validar que esté completo (incluidas fuentes y SEO)
 if (fs.existsSync(path.join(ROOT, 'dist'))) {
-    for (const distReq of ['dist/index.html', 'dist/css/bundle.min.css', 'dist/js/bundle.min.js', 'dist/fonts/flaticon.woff2', 'dist/fonts/flaticon2.woff2']) {
+    for (const distReq of ['dist/index.html', 'dist/css/bundle.min.css', 'dist/js/bundle.min.js', 'dist/fonts/flaticon.woff2', 'dist/fonts/flaticon2.woff2', 'dist/robots.txt', 'dist/sitemap.xml']) {
         checkExists(distReq, 'build dist/');
     }
 }

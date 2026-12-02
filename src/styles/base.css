@@ -1,0 +1,139 @@
+/* Tokens Oficiales Institucionales IESPH (Extraídos del tema ITFirm oficial) */
+:root {
+  --primary-color: #7114ef;
+  --secondary-color: #1475f7;
+  --third-color: #08d9ff;
+  --surface-dark: #0f223a;
+  --surface-navy: #0a1626;
+  --bg-light: #f8fafc;
+  --card-bg: #ffffff;
+  --text-title: #000001;
+  --text-body: #383838;
+  --text-muted: #666666;
+  --gradient-brand: linear-gradient(90deg, #7114ef 0%, #1475f7 50%, #7114ef);
+  --gradient-brand-smooth: linear-gradient(135deg, #7114ef 0%, #1475f7 100%);
+}
+
+/* Tipografía base conforme al tema institucional */
+body {
+  font-family: 'Poppins', sans-serif;
+  color: var(--text-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-heading {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  color: var(--text-title);
+}
+
+/* Fondos de gradiente institucionales */
+.bg-gradient-brand {
+  background-color: #7114ef;
+  background-image: linear-gradient(90deg, #7114ef 0%, #1475f7 50%, #7114ef);
+  background-size: 200% auto;
+  transition: background-position 0.4s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bg-gradient-brand:hover {
+  background-position: right center;
+}
+
+.bg-gradient-brand-smooth {
+  background-color: #7114ef;
+  background-image: linear-gradient(135deg, #7114ef 0%, #1475f7 100%);
+}
+
+.bg-gradient-brand-reverse {
+  background-color: #1475f7;
+  background-image: linear-gradient(135deg, #1475f7 0%, #7114ef 100%);
+}
+
+/* Gradientes de texto compatibles con todos los navegadores */
+.text-gradient-brand {
+  background-image: linear-gradient(135deg, #7114ef 0%, #1475f7 100%);
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  display: inline;
+}
+
+.text-gradient-cyan {
+  background-image: linear-gradient(135deg, #08d9ff 0%, #1475f7 100%);
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  display: inline;
+}
+
+/* Blindaje para utilitarios bg-clip-text */
+.bg-clip-text {
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent;
+}
+
+.shadow-brand {
+  box-shadow: 0 10px 25px -5px rgba(113, 20, 239, 0.3), 0 8px 10px -6px rgba(20, 117, 247, 0.3);
+}
+
+.shadow-brand-hover:hover {
+  box-shadow: 0 20px 35px -10px rgba(113, 20, 239, 0.38), 0 12px 15px -8px rgba(20, 117, 247, 0.38);
+}
+
+/* Efecto de onda pulsante para botón de video */
+@keyframes pulse-wave {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(113, 20, 239, 0.7);
+  }
+
+  70% {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 20px rgba(113, 20, 239, 0);
+  }
+
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(113, 20, 239, 0);
+  }
+}
+
+.btn-video-pulse {
+  animation: pulse-wave 2s infinite;
+}
+
+/* Estilo para items de menú con línea activa inferior */
+.nav-link-item {
+  position: relative;
+  transition: color 0.25s ease;
+}
+
+.nav-link-item::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #7114ef, #1475f7);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateX(-50%);
+  border-radius: 9999px;
+}
+
+.nav-link-item:hover::after {
+  width: 80%;
+}
+

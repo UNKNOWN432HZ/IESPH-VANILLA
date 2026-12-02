@@ -154,6 +154,12 @@ async function runBuild() {
         fs.cpSync(FONTS_DIR, path.join(DIST_DIR, 'fonts'), { recursive: true });
         console.log('   + Fuentes copiadas: dist/fonts/');
     }
+    for (const seoFile of ['robots.txt', 'sitemap.xml']) {
+        const seoSrc = path.join(ROOT_DIR, seoFile);
+        if (fs.existsSync(seoSrc)) {
+            fs.copyFileSync(seoSrc, path.join(DIST_DIR, seoFile));
+        }
+    }
 
     const duration = ((Date.now() - startTime) / 1000).toFixed(2);
 

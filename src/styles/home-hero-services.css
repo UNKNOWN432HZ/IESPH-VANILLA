@@ -1,0 +1,523 @@
+/* ==========================================================================
+   ELEMENTOR ITFIRM THEME: ct-fancy-box-layout5 (5 Cajas Destacadas de Carreras)
+   Fiel al código de producción del tema ITFirm oficial del IESPH
+   ========================================================================== */
+.ct-fancy-box-layout5 {
+  position: relative;
+  height: 100%;
+}
+
+.ct-fancy-box-layout5 .item--inner {
+  text-align: center;
+  background-color: #ffffff;
+  padding: 30px 20px;
+  border-radius: 0;
+  box-shadow: 0 0 74px rgba(3, 0, 44, 0.24);
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  transition: all 0.3s cubic-bezier(0.24, 0.74, 0.58, 1);
+}
+
+.ct-fancy-box-layout5 .item--icon {
+  line-height: 1;
+  display: inline-block;
+  margin-bottom: 25px;
+  position: relative;
+}
+
+.ct-fancy-box-layout5 .item--icon i {
+  font-size: 60px;
+  transition: all 0.2s cubic-bezier(0.24, 0.74, 0.58, 1);
+  display: inline-block;
+  line-height: 1;
+}
+
+.ct-fancy-box-layout5 .item--title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #101130;
+  transition: color 0.3s cubic-bezier(0.24, 0.74, 0.58, 1);
+}
+
+.ct-fancy-box-layout5 .item--inner .item--overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  transition: transform 0.35s cubic-bezier(0.37, 0.31, 0.2, 0.85);
+  transform-origin: right center;
+  transform: scale(0, 1);
+  background-image: linear-gradient(to right, #1475F7, #7114EF);
+}
+
+.ct-fancy-box-layout5 .item--inner .item--overlay::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('/assets/images/overlay-shape1.png');
+  background-repeat: no-repeat;
+  background-position: top right;
+  opacity: 0.7;
+}
+
+.ct-fancy-box-layout5 .item--inner:hover {
+  box-shadow: none;
+}
+
+.ct-fancy-box-layout5 .item--inner:hover .item--overlay {
+  transform-origin: left center;
+  transform: scale(1, 1);
+}
+
+.ct-fancy-box-layout5 .item--inner:hover .item--title {
+  color: #ffffff !important;
+}
+
+.ct-fancy-box-layout5 .item--inner:hover .item--icon i {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background-image: none !important;
+  transform: rotateY(360deg);
+}
+
+.ct-fancy-box-layout5 .item--inner .item--link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 20;
+}
+
+/* Colores de íconos oficiales ITFirm */
+.ct-fancy-box-web .item--icon i {
+  background-image: linear-gradient(to left, #7114EF, #1475F7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.ct-fancy-box-enfermeria .item--icon i {
+  color: #52ACE9;
+  -webkit-text-fill-color: #52ACE9;
+}
+
+.ct-fancy-box-meca .item--icon i {
+  background-image: linear-gradient(to left, #7114EF, #1475F7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.ct-fancy-box-alimentos .item--icon i {
+  color: #EFC814;
+  -webkit-text-fill-color: #EFC814;
+}
+
+.ct-fancy-box-agro .item--icon i {
+  color: #32DA12;
+  -webkit-text-fill-color: #32DA12;
+}
+
+.ct-fancy-box-biblioteca .item--icon i {
+  background-image: linear-gradient(to right, #006cff, #1227b8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.ct-fancy-box-biblioteca .item--inner {
+  padding: 36px 24px;
+  box-shadow: 0 12px 45px rgba(3, 0, 44, 0.08);
+}
+
+/* ==========================================================================
+   ELEMENTOR ITFIRM THEME: ct-video-button style1 & ct-counter-layout2 style1
+   Fiel al código de producción oficial del IESPH
+   ========================================================================== */
+@keyframes pulse-border2 {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.ct-video-button.style1 {
+  width: 60px;
+  height: 60px;
+  line-height: 60px;
+  color: #ffffff;
+  font-size: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+}
+
+.ct-video-button.style1::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(to right, #2439FF, #9000FF);
+  border-radius: 9999px;
+  z-index: -1;
+  transition: transform 0.25s ease;
+}
+
+.ct-video-button.style1:hover::before {
+  transform: scale(1.06);
+}
+
+.ct-video-button.style1::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: #7114EF;
+  border-radius: 9999px;
+  animation: pulse-border2 1500ms ease-out infinite;
+  z-index: -2;
+  opacity: 0.65;
+}
+
+.ct-counter-line1 {
+  position: relative;
+}
+
+.ct-counter-line1::before {
+  content: '';
+  width: 3px;
+  height: 80px;
+  background-color: #e7e7e7;
+  position: absolute;
+  top: 50%;
+  right: -1px;
+  transform: translateY(-50%);
+}
+
+@media screen and (max-width: 1279px) {
+  .ct-counter-line1::before {
+    display: none;
+  }
+}
+
+.ct-counter-layout2.style1 .ct-counter-inner {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+.ct-counter-layout2.style1 .ct-counter-icon {
+  width: 92px;
+  min-width: 92px;
+  height: 92px;
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin-right: 16px;
+}
+
+.ct-counter-layout2.style1 .ct-counter-icon i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 44px;
+  line-height: 1;
+  background-image: linear-gradient(to left, #2439FF, #9000FF);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.ct-counter-layout2.style1 .ct-counter-icon i.flaticon-result {
+  font-size: 38px;
+}
+
+.ct-counter-layout2.style1 .ct-counter-hexagon {
+  background: transparent;
+  overflow: hidden;
+  margin: 0 auto;
+  width: 83.232px;
+  height: 96.12px;
+  transform: rotate(0deg) skewY(30deg) scale(0.95);
+  z-index: -2;
+  position: absolute;
+  top: 0;
+  left: 4px;
+}
+
+.ct-counter-layout2.style1 .ct-counter-hexagon::before {
+  content: '';
+  display: block;
+  width: inherit;
+  height: inherit;
+  transform: skewY(-30deg) rotate(60deg) translate(0);
+  background-image: linear-gradient(to left, #2439FF, #9000FF);
+  background-size: cover;
+}
+
+.ct-counter-layout2.style1 .ct-counter-hexagon.hexagon-main {
+  z-index: -1;
+  transform: rotate(0deg) skewY(30deg) scale(0.9);
+}
+
+.ct-counter-layout2.style1 .ct-counter-hexagon.hexagon-main::before {
+  background: #ebeaff;
+}
+
+.ct-counter-layout2.style1 .ct-counter-hexagon.hexagon-bg {
+  z-index: -3;
+  transform: rotate(90deg) skewY(30deg) scale(1.02);
+}
+
+.ct-counter-layout2.style1 .ct-counter-hexagon.hexagon-bg::before {
+  background: #ebeaff;
+}
+
+.ct-counter-layout2.style1 .ct-counter-number {
+  display: flex;
+  align-items: baseline;
+  white-space: nowrap;
+  line-height: 1;
+  font-family: 'Poppins', sans-serif;
+  font-size: 40px;
+  font-weight: 700;
+  color: #08203a;
+  margin-bottom: 8px;
+}
+
+.ct-counter-layout2.style1 .ct-counter-title {
+  font-size: 16px;
+  font-weight: 400;
+  color: #444444;
+  line-height: 1.35;
+}
+
+/* ==========================================================================
+   ELEMENTOR ITFIRM THEME: ct-service-external1 (Servicios Destacados)
+   Fiel al código de producción oficial del IESPH
+   ========================================================================== */
+.ct-service-sub-pill {
+  display: inline-block;
+  background-color: #ffffff;
+  border-radius: 46px;
+  box-shadow: 0 11px 27px rgba(0, 9, 71, 0.13);
+  margin-bottom: 28px;
+}
+
+.ct-service-sub-pill span {
+  line-height: 46px;
+  padding: 0 30px;
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.ct-service-external1 .item--inner {
+  text-align: center;
+  margin-top: 50px;
+  margin-bottom: 24px;
+  padding: 75px 24px 44px;
+  position: relative;
+  z-index: 1;
+}
+
+.ct-service-external1 .item--inner::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #ffffff;
+  border-radius: 60px 8px 8px 8px;
+  box-shadow: 0 0 10px rgba(1, 25, 59, 0.06);
+  transition: all 0.3s cubic-bezier(0.24, 0.74, 0.58, 1);
+  z-index: -1;
+}
+
+.ct-service-external1 .item--overlay {
+  background-image: linear-gradient(to left, #7114EF, #1475F7);
+  height: 152px;
+  width: 100%;
+  position: absolute;
+  top: -44px;
+  left: 0;
+  z-index: -1;
+  border-radius: 8px 60px 0px 0px;
+  opacity: 0;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.24, 0.74, 0.58, 1);
+  pointer-events: none;
+}
+
+.ct-service-external1 .item--overlay::before {
+  content: '';
+  z-index: 88;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-position: center bottom;
+  background-image: url('/assets/images/overlay-shape2.png');
+  background-size: cover;
+}
+
+.ct-service-external1 .item--overlay::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 32px;
+  z-index: 99;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath fill='%23ffffff' d='M0 0 C50 100 50 100 100 0 L100 100 0 100 Z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+.ct-service-external1 .item--icon {
+  min-width: 76px;
+  width: 76px;
+  height: 76px;
+  line-height: 76px;
+  z-index: 1;
+  display: inline-block;
+  position: absolute;
+  top: -38px;
+  left: 0;
+  right: 0;
+  margin: auto;
+  transition: all 0.3s cubic-bezier(0.24, 0.74, 0.58, 1);
+}
+
+.ct-service-external1 .item--icon::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: linear-gradient(to left, #7114EF, #1475F7);
+  border-radius: 25px;
+  box-shadow: 0 6px 6px rgba(113, 20, 239, 0.3);
+  z-index: -1;
+  transform: rotate(45deg);
+  transition: all 0.3s cubic-bezier(0.24, 0.74, 0.58, 1);
+}
+
+.ct-service-external1 .item--icon i {
+  font-size: 42px;
+  color: #ffffff;
+  line-height: 1;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: all 0.3s cubic-bezier(0.24, 0.74, 0.58, 1);
+}
+
+.ct-service-external1 .item--title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #101130;
+  padding-bottom: 24px;
+  margin-bottom: 25px;
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.24, 0.74, 0.58, 1);
+}
+
+@media screen and (max-width: 991px) {
+  .ct-service-external1 .item--title {
+    font-size: 18px;
+  }
+}
+
+.ct-service-external1 .item--title::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: auto;
+  height: 4px;
+  width: 88px;
+  background-image: linear-gradient(to right, #7114EF, #1475F7);
+  transition: all 0.3s cubic-bezier(0.24, 0.74, 0.58, 1);
+}
+
+.ct-service-external1 .item--description {
+  font-family: 'Nunito', sans-serif;
+  color: #57586d;
+  font-size: 14.5px;
+  line-height: 1.5;
+  transition: all 0.3s cubic-bezier(0.24, 0.74, 0.58, 1);
+}
+
+.ct-service-external1 .item--inner:hover::before {
+  box-shadow: 0 34px 32px rgba(1, 25, 59, 0.14);
+  border-radius: 8px 60px 8px 8px;
+  height: calc(100% + 44px);
+}
+
+.ct-service-external1 .item--inner:hover .item--overlay {
+  opacity: 1;
+}
+
+.ct-service-external1 .item--inner:hover .item--icon {
+  top: -8px;
+}
+
+.ct-service-external1 .item--inner:hover .item--icon::before {
+  background: #ffffff !important;
+  box-shadow: 0 6px 14px rgba(1, 25, 59, 0.12);
+}
+
+.ct-service-external1 .item--inner:hover .item--icon i {
+  background-image: linear-gradient(to left, #7114EF, #1475F7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.ct-service-external1 .item--inner:hover .item--title {
+  transform: translateY(60px);
+}
+
+.ct-service-external1 .item--inner:hover .item--title::before {
+  transform: scaleX(0);
+}
+
+.ct-service-external1 .item--inner:hover .item--description {
+  opacity: 0;
+  transform: translateY(20px);
+}
+

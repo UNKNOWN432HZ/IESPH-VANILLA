@@ -251,7 +251,10 @@ IESPH-VANILLA/
 │   ├── server.js            # Servidor HTTP local para desarrollo y /dist
 │   └── validate.js          # Validación automática de enlaces, includes, assets y dist/
 ├── src/
-│   └── input.css            # Directivas Tailwind v4 + clases oficiales ITFirm
+│   ├── input.css            # Entrada Tailwind v4 (@theme + @import de parciales)
+│   └── styles/              # Parciales modulares (base, home-hero-services, home-sections, layout-and-pages, careers-and-modules)
+├── robots.txt               # Reglas de rastreo SEO
+├── sitemap.xml              # Mapa de URLs públicas del portal
 ├── index.html               # Landing page principal
 └── package.json             # Scripts (start, serve:dist, dev, build, build:css, test)
 ```
