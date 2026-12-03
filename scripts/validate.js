@@ -54,14 +54,37 @@ for (const filePath of htmlFiles) {
     }
 }
 
-// 3. Verificar fuentes Flaticon, estilos compilados y SEO básico
-for (const reqFile of ['css/styles.css', 'src/styles/flaticon.css', 'src/styles/flaticon2.css', 'fonts/flaticon.woff2', 'fonts/flaticon2.woff2', 'robots.txt', 'sitemap.xml']) {
+// 3. Verificar fuentes Flaticon, estilos compilados, datos y SEO básico
+for (const reqFile of ['css/styles.css', 'src/styles/flaticon.css', 'src/styles/flaticon2.css', 'src/styles/aviso-plane.css', 'assets/data/avisos.json', 'fonts/flaticon.woff2', 'fonts/flaticon2.woff2', 'robots.txt', 'sitemap.xml']) {
     checkExists(reqFile, 'estructura base');
 }
 
-// 4. Si existe dist/, validar que esté completo (incluidas fuentes y SEO)
+// 3b. Validar JSON de avisos y sus archivos locales
+const avisosPath = path.join(ROOT, 'assets', 'data', 'avisos.json');
+if (fs.existsSync(avisosPath)) {
+    try {
+        const aviso = JSON.parse(fs.readFileSync(avisosPath, 'utf-8'));
+        if (aviso.tipo && !['aviso', 'completo', 'imagen', 'pdf'].includes(aviso.tipo)) {
+            errors.push(`[INVALID TIPO] assets/data/avisos.json: tipo="${aviso.tipo}" debe ser aviso, imagen o pdf`);
+        }
+        if (aviso.imagen && !aviso.imagen.startsWith('http')) {
+            checkExists(aviso.imagen, 'assets/data/avisos.json');
+        }
+        if (aviso.pdf && !aviso.pdf.startsWith('http')) {
+            checkExists(aviso.pdf, 'assets/data/avisos.json');
+        }
+        const redirectUrl = aviso.url_redireccion || aviso.url;
+        if (redirectUrl && redirectUrl.startsWith('/')) {
+            checkExists(redirectUrl, 'assets/data/avisos.json');
+        }
+    } catch (err) {
+        errors.push(`[INVALID JSON] assets/data/avisos.json: ${err.message}`);
+    }
+}
+
+// 4. Si existe dist/, validar que esté completo (incluidas fuentes, avisos y SEO)
 if (fs.existsSync(path.join(ROOT, 'dist'))) {
-    for (const distReq of ['dist/index.html', 'dist/css/bundle.min.css', 'dist/js/bundle.min.js', 'dist/fonts/flaticon.woff2', 'dist/fonts/flaticon2.woff2', 'dist/robots.txt', 'dist/sitemap.xml']) {
+    for (const distReq of ['dist/index.html', 'dist/css/bundle.min.css', 'dist/js/bundle.min.js', 'dist/fonts/flaticon.woff2', 'dist/fonts/flaticon2.woff2', 'dist/assets/data/avisos.json', 'dist/robots.txt', 'dist/sitemap.xml']) {
         checkExists(distReq, 'build dist/');
     }
 }

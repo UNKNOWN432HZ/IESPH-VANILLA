@@ -769,7 +769,355 @@ function initInteractions() {
 }
 
 // ==========================================
-// 9. CARGA Y ARRANQUE DE LA APLICACIÓN
+// 10. AVISO INSTITUCIONAL ANIMADO (AVIÓN DE PAPEL)
+// ==========================================
+function escapeAvisoHtml(str) {
+    return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+function initAvisoPaperPlane() {
+    const startFetch = async () => {
+        try {
+            const resp = await fetch('/assets/data/avisos.json', { cache: 'no-cache' });
+            if (!resp.ok) return;
+            const aviso = await resp.json();
+            if (!aviso || !aviso.activo) return;
+            mountAvisoController(aviso);
+        } catch (err) {
+            console.warn('[AvisoPaperPlane] No se pudo cargar avisos.json:', err);
+        }
+    };
+
+    if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(startFetch, { timeout: 1200 });
+    } else {
+        setTimeout(startFetch, 300);
+    }
+}
+
+function mountAvisoController(aviso) {
+    if (document.getElementById('aviso-fab')) return;
+
+    const storageKey = 'iesph_aviso_visto_' + (aviso.titulo || '1').slice(0, 32);
+    const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isSeen = Boolean(sessionStorage.getItem(storageKey));
+
+    const fab = document.createElement('button');
+    fab.type = 'button';
+    fab.id = 'aviso-fab';
+    fab.className = 'aviso-fab' + (isSeen ? ' is-seen' : '');
+    fab.setAttribute('aria-label', 'Ver comunicado');
+    fab.innerHTML = `
+        <span class="aviso-fab-dot" aria-hidden="true"></span>
+        <i class="fa-solid fa-paper-plane text-xs" aria-hidden="true"></i>
+        <span class="hidden sm:inline">Comunicado</span>
+    `;
+    document.body.appendChild(fab);
+
+    let modalRoot = null;
+    let timers = [];
+    let currentPhase = 'closed';
+
+    function clearPhaseTimers() {
+        timers.forEach(clearTimeout);
+        timers = [];
+    }
+
+    function buildCardHtml() {
+        const tipo = ['imagen', 'pdf', 'aviso', 'completo'].includes(aviso.tipo) ? aviso.tipo : 'aviso';
+        const redirectUrl = aviso.url_redireccion || aviso.url || '';
+        const titulo = escapeAvisoHtml(aviso.titulo || 'Comunicado');
+        const subtitulo = escapeAvisoHtml(aviso.subtitulo || 'Comunicado Oficial');
+        const descripcion = aviso.descripcion ? `<p class="text-xs sm:text-sm text-[#383838] leading-relaxed m-0">${escapeAvisoHtml(aviso.descripcion)}</p>` : '';
+        const closeBtnHtml = `
+            <button type="button" id="aviso-close-btn" data-aviso-close aria-label="Cerrar comunicado"
+                class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 flex items-center justify-center transition-colors cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1475F7]">
+                <i class="fa-solid fa-xmark text-sm" aria-hidden="true"></i>
+            </button>
+        `;
+
+        if (tipo === 'imagen') {
+            const imgNode = `
+                <img src="${escapeAvisoHtml(aviso.imagen)}"
+                    alt="${titulo}"
+                    class="block w-auto max-w-full max-h-[76vh] h-auto object-contain mx-auto">
+            `;
+            const wrappedImg = redirectUrl
+                ? `<a href="${escapeAvisoHtml(redirectUrl)}" class="block">${imgNode}</a>`
+                : imgNode;
+
+            return {
+                stageClass: 'aviso-card-stage is-mode-imagen',
+                inner: `
+                    <div class="aviso-card">
+                        <div class="h-1 w-full bg-gradient-brand shrink-0"></div>
+                        <button type="button" id="aviso-close-btn" data-aviso-close aria-label="Cerrar comunicado"
+                            class="aviso-close-floating focus:outline-none focus-visible:ring-2 focus-visible:ring-[#08D9FF]">
+                            <i class="fa-solid fa-xmark text-sm" aria-hidden="true"></i>
+                        </button>
+                        <div class="p-3 sm:p-4 overflow-y-auto bg-slate-50 flex items-center justify-center">
+                            <div class="rounded-lg overflow-hidden border border-slate-200/80 bg-white">
+                                ${wrappedImg}
+                            </div>
+                        </div>
+                        <div class="px-4 py-3 bg-white border-t border-slate-100 flex items-center justify-end gap-2.5 shrink-0">
+                            <button type="button" data-aviso-close
+                                class="px-4 py-2 rounded-full border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+                                Cerrar
+                            </button>
+                            ${redirectUrl ? `
+                                <a href="${escapeAvisoHtml(redirectUrl)}"
+                                    class="bg-gradient-brand text-white text-xs sm:text-sm font-bold px-5 py-2 rounded-full shadow-brand hover:shadow-brand-hover inline-flex items-center gap-2 transition-transform hover:scale-105">
+                                    <span>Ver más</span>
+                                    <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+                                </a>
+                            ` : ''}
+                        </div>
+                        <div class="aviso-flap aviso-flap-left" aria-hidden="true"></div>
+                        <div class="aviso-flap aviso-flap-right" aria-hidden="true"></div>
+                    </div>
+                `
+            };
+        }
+
+        if (tipo === 'pdf') {
+            const pdfHref = escapeAvisoHtml(aviso.pdf || redirectUrl || '#');
+            const isLocalPdf = Boolean(aviso.pdf && !/^https?:\/\//i.test(aviso.pdf));
+            return {
+                stageClass: 'aviso-card-stage is-mode-pdf',
+                inner: `
+                    <div class="aviso-card">
+                        <div class="h-1 w-full bg-gradient-brand shrink-0"></div>
+                        <div class="px-5 sm:px-6 pt-4 pb-3.5 flex items-start justify-between gap-4 border-b border-slate-100 shrink-0">
+                            <div>
+                                <span class="block text-[11px] font-bold uppercase tracking-wider text-[#1475F7]">
+                                    ${subtitulo}
+                                </span>
+                                <h2 class="text-base sm:text-lg font-bold text-[#08203a] leading-snug font-heading mt-0.5 mb-0">
+                                    ${titulo}
+                                </h2>
+                            </div>
+                            ${closeBtnHtml}
+                        </div>
+                        <div class="p-4 sm:p-5 space-y-3.5 overflow-y-auto">
+                            ${isLocalPdf ? `
+                                <div class="hidden md:block rounded-xl overflow-hidden border border-slate-200 bg-slate-100 h-[58vh]">
+                                    <iframe src="${pdfHref}#toolbar=1&navpanes=0" title="${titulo}" class="w-full h-full border-0 block"></iframe>
+                                </div>
+                            ` : ''}
+                            <div class="${isLocalPdf ? 'flex md:hidden' : 'flex'} items-center gap-4 p-4 rounded-xl border border-slate-200 bg-slate-50">
+                                <div class="w-12 h-12 rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0 border border-red-100">
+                                    <i class="fa-solid fa-file-pdf text-2xl" aria-hidden="true"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="text-sm font-bold text-[#08203a] m-0">Documento PDF oficial</p>
+                                    <p class="text-xs text-[#666666] mt-0.5 mb-0">Ábrelo en una pestaña nueva para leerlo o descargarlo.</p>
+                                </div>
+                            </div>
+                            ${descripcion}
+                        </div>
+                        <div class="px-5 sm:px-6 py-3.5 bg-slate-50/70 border-t border-slate-100 flex flex-wrap items-center justify-end gap-2.5 shrink-0">
+                            <button type="button" data-aviso-close
+                                class="px-4 py-2 rounded-full border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+                                Cerrar
+                            </button>
+                            <a href="${pdfHref}" target="_blank" rel="noopener noreferrer"
+                                class="bg-gradient-brand text-white text-xs sm:text-sm font-bold px-5 py-2 rounded-full shadow-brand hover:shadow-brand-hover inline-flex items-center gap-2 transition-transform hover:scale-105">
+                                <i class="fa-solid fa-file-pdf text-xs" aria-hidden="true"></i>
+                                <span>Abrir PDF</span>
+                            </a>
+                        </div>
+                        <div class="aviso-flap aviso-flap-left" aria-hidden="true"></div>
+                        <div class="aviso-flap aviso-flap-right" aria-hidden="true"></div>
+                    </div>
+                `
+            };
+        }
+
+        return {
+            stageClass: 'aviso-card-stage',
+            inner: `
+                <div class="aviso-card">
+                    <div class="h-1 w-full bg-gradient-brand shrink-0"></div>
+                    <div class="px-5 sm:px-6 pt-4 pb-3.5 flex items-start justify-between gap-4 border-b border-slate-100 shrink-0">
+                        <div>
+                            <span class="block text-[11px] font-bold uppercase tracking-wider text-[#1475F7]">
+                                ${subtitulo}
+                            </span>
+                            <h2 class="text-base sm:text-lg font-bold text-[#08203a] leading-snug font-heading mt-0.5 mb-0">
+                                ${titulo}
+                            </h2>
+                        </div>
+                        ${closeBtnHtml}
+                    </div>
+                    <div class="p-4 sm:p-5 space-y-3.5 overflow-y-auto">
+                        ${aviso.imagen ? `
+                            <div class="rounded-xl overflow-hidden bg-slate-50 border border-slate-200/80 flex items-center justify-center">
+                                <img src="${escapeAvisoHtml(aviso.imagen)}"
+                                    alt="${titulo}"
+                                    class="block w-auto max-w-full max-h-[55vh] h-auto object-contain">
+                            </div>
+                        ` : ''}
+                        ${descripcion}
+                    </div>
+                    <div class="px-5 sm:px-6 py-3.5 bg-slate-50/70 border-t border-slate-100 flex flex-wrap items-center justify-end gap-2.5 shrink-0">
+                        <button type="button" data-aviso-close
+                            class="px-4 py-2 rounded-full border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+                            Cerrar
+                        </button>
+                        ${redirectUrl ? `
+                            <a href="${escapeAvisoHtml(redirectUrl)}"
+                                class="bg-gradient-brand text-white text-xs sm:text-sm font-bold px-5 py-2 rounded-full shadow-brand hover:shadow-brand-hover inline-flex items-center gap-2 transition-transform hover:scale-105">
+                                <span>Ver noticias</span>
+                                <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+                            </a>
+                        ` : ''}
+                    </div>
+                    <div class="aviso-flap aviso-flap-left" aria-hidden="true"></div>
+                    <div class="aviso-flap aviso-flap-right" aria-hidden="true"></div>
+                </div>
+            `
+        };
+    }
+
+    function ensureModalDom() {
+        if (modalRoot) return modalRoot;
+
+        modalRoot = document.createElement('div');
+        modalRoot.id = 'aviso-modal';
+        modalRoot.className = 'aviso-modal-root hidden';
+        modalRoot.setAttribute('role', 'dialog');
+        modalRoot.setAttribute('aria-modal', 'true');
+        modalRoot.setAttribute('aria-label', aviso.titulo || 'Comunicado');
+        modalRoot.setAttribute('tabindex', '-1');
+        modalRoot.setAttribute('data-phase', 'closed');
+
+        const cardLayout = buildCardHtml();
+
+        modalRoot.innerHTML = `
+            <div class="aviso-backdrop" data-aviso-close aria-hidden="true"></div>
+
+            <div class="aviso-plane-wrap" aria-hidden="true">
+                <svg width="240" height="240" viewBox="0 0 240 240" class="w-44 h-44 sm:w-52 sm:h-52">
+                    <defs>
+                        <linearGradient id="aviso-left-wing" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ffffff" />
+                            <stop offset="100%" stop-color="#f1f5f9" />
+                        </linearGradient>
+                        <linearGradient id="aviso-right-wing" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#e2e8f0" />
+                            <stop offset="100%" stop-color="#cbd5e1" />
+                        </linearGradient>
+                        <linearGradient id="aviso-keel-shadow" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#94a3b8" stop-opacity="0.8" />
+                            <stop offset="100%" stop-color="#64748b" stop-opacity="0.95" />
+                        </linearGradient>
+                    </defs>
+                    <g transform="translate(120, 120)">
+                        <polygon points="0,-105 -5,80 0,95 5,80" fill="url(#aviso-keel-shadow)" />
+                        <polygon points="0,-105 -88,72 -20,60" fill="url(#aviso-left-wing)" stroke="#e2e8f0" stroke-width="0.75" />
+                        <polygon points="0,-105 -20,60 0,90" fill="#e8ecf2" stroke="#cbd5e1" stroke-width="0.5" />
+                        <polygon points="0,-105 0,90 20,60" fill="#cbd5e1" stroke="#94a3b8" stroke-width="0.5" />
+                        <polygon points="0,-105 20,60 88,72" fill="url(#aviso-right-wing)" stroke="#cbd5e1" stroke-width="0.75" />
+                        <line x1="0" y1="-105" x2="0" y2="90" stroke="#94a3b8" stroke-width="1" stroke-linecap="round" />
+                    </g>
+                </svg>
+            </div>
+
+            <div class="${cardLayout.stageClass}">
+                ${cardLayout.inner}
+            </div>
+        `;
+
+        document.body.appendChild(modalRoot);
+
+        modalRoot.addEventListener('click', (e) => {
+            if (e.target.closest('[data-aviso-close]')) {
+                closeAvisoModal();
+            }
+        });
+
+        return modalRoot;
+    }
+
+    function setPhase(phase) {
+        currentPhase = phase;
+        if (modalRoot) modalRoot.setAttribute('data-phase', phase);
+    }
+
+    function finishClose() {
+        clearPhaseTimers();
+        setPhase('closed');
+        if (modalRoot) modalRoot.classList.add('hidden');
+        document.body.style.overflow = '';
+        document.body.classList.remove('has-aviso-open');
+    }
+
+    function openAvisoModal() {
+        ensureModalDom();
+        clearPhaseTimers();
+        sessionStorage.setItem(storageKey, 'true');
+        fab.classList.add('is-seen');
+
+        modalRoot.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        document.body.classList.add('has-aviso-open');
+
+        if (isReducedMotion) {
+            setPhase('open');
+            modalRoot.focus({ preventScroll: true });
+            return;
+        }
+
+        setPhase('flight-in');
+        timers.push(setTimeout(() => setPhase('unfolding'), 750));
+        timers.push(setTimeout(() => {
+            setPhase('open');
+            modalRoot.focus({ preventScroll: true });
+        }, 1230));
+    }
+
+    function closeAvisoModal() {
+        if (!modalRoot || currentPhase === 'closed' || currentPhase === 'flight-out' || currentPhase === 'folding') {
+            return;
+        }
+        clearPhaseTimers();
+
+        if (isReducedMotion || currentPhase === 'flight-in') {
+            finishClose();
+            return;
+        }
+
+        setPhase('folding');
+        timers.push(setTimeout(() => setPhase('flight-out'), 380));
+        timers.push(setTimeout(finishClose, 980));
+    }
+
+    fab.addEventListener('click', openAvisoModal);
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && currentPhase !== 'closed') {
+            closeAvisoModal();
+        }
+    });
+
+    window.openAvisoModal = openAvisoModal;
+
+    const path = window.location.pathname;
+    const isHome = path === '/' || path === '/index.html' || path === '/index';
+    const hasHash = window.location.hash === '#comunicado' || window.location.hash === '#aviso';
+
+    if (hasHash || (isHome && !isSeen)) {
+        setTimeout(openAvisoModal, hasHash ? 250 : 1200);
+    }
+}
+
+// ==========================================
+// 11. CARGA Y ARRANQUE DE LA APLICACIÓN
 // ==========================================
 async function loadAllComponents() {
     const elements = document.querySelectorAll('[data-include]');
@@ -786,6 +1134,7 @@ async function loadAllComponents() {
     initAccordions();
     initCareerTabsAndToggles();
     initCustomCursor();
+    initAvisoPaperPlane();
 }
 
 document.addEventListener('DOMContentLoaded', loadAllComponents);

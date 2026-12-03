@@ -1,0 +1,287 @@
+/* ==========================================================================
+   SISTEMA DE AVISOS ANIMADO: AVIÓN DE PAPEL + SOBRE ORIGAMI 3D
+   Animaciones GPU puras sin dependencias externas (respeta reduced-motion)
+   ========================================================================== */
+@keyframes avisoPlaneIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(-82vw, 36vh, 0) scale(0.35) rotate(68deg);
+  }
+  45% {
+    opacity: 1;
+    transform: translate3d(-40vw, 14vh, 0) scale(0.78) rotate(65deg);
+  }
+  80% {
+    opacity: 1;
+    transform: translate3d(-12vw, 2vh, 0) scale(1.02) rotate(63deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(60deg);
+  }
+}
+
+@keyframes avisoPlaneOut {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(0.95) rotate(50deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(95vw, -85vh, 0) scale(0.35) rotate(50deg);
+  }
+}
+
+@keyframes avisoCardPopIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.aviso-modal-root {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  overflow: hidden;
+}
+
+.aviso-modal-root.hidden {
+  display: none;
+}
+
+.aviso-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(2, 6, 23, 0.72);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  cursor: pointer;
+}
+
+.aviso-modal-root[data-phase="flight-in"] .aviso-backdrop,
+.aviso-modal-root[data-phase="flight-out"] .aviso-backdrop {
+  opacity: 0.42;
+}
+
+.aviso-modal-root[data-phase="unfolding"] .aviso-backdrop,
+.aviso-modal-root[data-phase="open"] .aviso-backdrop,
+.aviso-modal-root[data-phase="folding"] .aviso-backdrop {
+  opacity: 1;
+}
+
+.aviso-plane-wrap {
+  position: absolute;
+  z-index: 30;
+  pointer-events: none;
+  display: none;
+  filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.5));
+}
+
+.aviso-modal-root[data-phase="flight-in"] .aviso-plane-wrap {
+  display: block;
+  animation: avisoPlaneIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.aviso-modal-root[data-phase="flight-out"] .aviso-plane-wrap {
+  display: block;
+  animation: avisoPlaneOut 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.aviso-card-stage {
+  position: relative;
+  z-index: 20;
+  width: fit-content;
+  min-width: min(92vw, 340px);
+  max-width: min(92vw, 700px);
+  perspective: 1200px;
+  display: none;
+}
+
+.aviso-card-stage.is-mode-imagen {
+  max-width: min(94vw, 820px);
+}
+
+.aviso-card-stage.is-mode-pdf {
+  width: min(92vw, 820px);
+  max-width: 92vw;
+}
+
+.aviso-close-floating {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 25;
+  width: 2.125rem;
+  height: 2.125rem;
+  border-radius: 9999px;
+  background-color: rgba(15, 23, 42, 0.72);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.aviso-close-floating:hover {
+  background-color: rgba(15, 23, 42, 0.92);
+  transform: scale(1.06);
+}
+
+.aviso-modal-root[data-phase="unfolding"] .aviso-card-stage,
+.aviso-modal-root[data-phase="open"] .aviso-card-stage,
+.aviso-modal-root[data-phase="folding"] .aviso-card-stage {
+  display: block;
+}
+
+.aviso-modal-root[data-phase="unfolding"] .aviso-card-stage {
+  animation: avisoCardPopIn 0.3s ease-out forwards;
+}
+
+.aviso-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  border-radius: 1rem;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+
+body.has-aviso-open .ct-cursor {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+@keyframes avisoFlapLeftOpen {
+  0% { transform: rotateY(0deg); }
+  100% { transform: rotateY(-175deg); }
+}
+
+@keyframes avisoFlapRightOpen {
+  0% { transform: rotateY(0deg); }
+  100% { transform: rotateY(175deg); }
+}
+
+@keyframes avisoFlapLeftClose {
+  0% { transform: rotateY(-175deg); }
+  100% { transform: rotateY(0deg); }
+}
+
+@keyframes avisoFlapRightClose {
+  0% { transform: rotateY(175deg); }
+  100% { transform: rotateY(0deg); }
+}
+
+.aviso-flap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  z-index: 40;
+  pointer-events: none;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.22);
+}
+
+.aviso-flap-left {
+  left: 0;
+  transform-origin: left center;
+  background: linear-gradient(to right, #f1f5f9, #e2e8f0);
+  border-right: 1px solid #cbd5e1;
+}
+
+.aviso-flap-right {
+  right: 0;
+  transform-origin: right center;
+  background: linear-gradient(to left, #f1f5f9, #e2e8f0);
+  border-left: 1px solid #cbd5e1;
+}
+
+.aviso-modal-root[data-phase="unfolding"] .aviso-flap-left {
+  animation: avisoFlapLeftOpen 0.48s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.aviso-modal-root[data-phase="unfolding"] .aviso-flap-right {
+  animation: avisoFlapRightOpen 0.48s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.aviso-modal-root[data-phase="folding"] .aviso-flap-left {
+  animation: avisoFlapLeftClose 0.38s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.aviso-modal-root[data-phase="folding"] .aviso-flap-right {
+  animation: avisoFlapRightClose 0.38s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.aviso-modal-root[data-phase="open"] .aviso-flap {
+  display: none;
+}
+
+/* Botón flotante discreto (esquina inferior izquierda para no chocar con #scroll-to-top) */
+.aviso-fab {
+  position: fixed;
+  bottom: 1rem;
+  left: 1rem;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  border-radius: 9999px;
+  background-image: linear-gradient(135deg, #7114ef 0%, #1475f7 100%);
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  box-shadow: 0 10px 25px -5px rgba(20, 117, 247, 0.45);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.aviso-fab:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 14px 30px -5px rgba(113, 20, 239, 0.5);
+}
+
+.aviso-fab-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: #08d9ff;
+  box-shadow: 0 0 0 3px rgba(8, 217, 255, 0.3);
+}
+
+.aviso-fab.is-seen .aviso-fab-dot {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aviso-modal-root[data-phase="flight-in"] .aviso-plane-wrap,
+  .aviso-modal-root[data-phase="flight-out"] .aviso-plane-wrap {
+    display: none;
+  }
+  .aviso-flap {
+    display: none !important;
+  }
+  .aviso-modal-root[data-phase="unfolding"] .aviso-card-stage {
+    animation: none;
+  }
+}

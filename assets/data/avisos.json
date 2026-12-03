@@ -1,0 +1,10 @@
+{
+  "activo": true,
+  "tipo": "aviso",
+  "subtitulo": "Comunicado",
+  "titulo": "Convocatoria — Encargatura de Gestión Pedagógica",
+  "descripcion": "Revisa los detalles, requisitos y cronograma de esta convocatoria en la sección oficial de noticias del IESPH.",
+  "imagen": "/assets/images/comunicado-4.webp",
+  "pdf": "",
+  "url_redireccion": "/pages/noticias.html"
+}
