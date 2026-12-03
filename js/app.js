@@ -108,6 +108,7 @@ function initHeroSlider() {
         const activeDot = document.querySelector(`.slider-dot[data-index="${n}"]`);
 
         if (activeSlide) {
+            void activeSlide.offsetWidth;
             activeSlide.classList.remove('opacity-0', 'pointer-events-none');
             activeSlide.classList.add('opacity-100', 'active', 'pointer-events-auto');
         }
@@ -810,10 +811,9 @@ function mountAvisoController(aviso) {
     const fab = document.createElement('button');
     fab.type = 'button';
     fab.id = 'aviso-fab';
-    fab.className = 'aviso-fab' + (isSeen ? ' is-seen' : '');
+    fab.className = 'aviso-fab';
     fab.setAttribute('aria-label', 'Ver comunicado');
     fab.innerHTML = `
-        <span class="aviso-fab-dot" aria-hidden="true"></span>
         <i class="fa-solid fa-paper-plane text-xs" aria-hidden="true"></i>
         <span class="hidden sm:inline">Comunicado</span>
     `;
@@ -1062,7 +1062,6 @@ function mountAvisoController(aviso) {
         ensureModalDom();
         clearPhaseTimers();
         sessionStorage.setItem(storageKey, 'true');
-        fab.classList.add('is-seen');
 
         modalRoot.classList.remove('hidden');
         document.body.style.overflow = 'hidden';

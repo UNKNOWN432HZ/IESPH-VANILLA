@@ -261,18 +261,6 @@ body.has-aviso-open .ct-cursor {
   box-shadow: 0 14px 30px -5px rgba(113, 20, 239, 0.5);
 }
 
-.aviso-fab-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 9999px;
-  background-color: #08d9ff;
-  box-shadow: 0 0 0 3px rgba(8, 217, 255, 0.3);
-}
-
-.aviso-fab.is-seen .aviso-fab-dot {
-  display: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .aviso-modal-root[data-phase="flight-in"] .aviso-plane-wrap,
   .aviso-modal-root[data-phase="flight-out"] .aviso-plane-wrap {
